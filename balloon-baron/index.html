@@ -6,107 +6,127 @@
 <meta property="og:image" content="https://cudlabs.com/img/bb-flight.webp">
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
-body{background:var(--dusk);color:#F2ECFF}
-.lift{position:relative;height:100svh;min-height:620px;overflow:hidden;
-  background:linear-gradient(180deg,#1F1B36 0%,#4A3D66 30%,#A9707A 58%,#E6A784 80%,#F3CDA8 100%)}
+body{background:var(--dusk);color:var(--ivory)}
 #stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none}
-.lift{cursor:pointer}
-.ground{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
-.sun{position:absolute;left:50%;bottom:14%;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,#FFE9B0 0 45%,rgba(255,200,120,0) 70%);transform:translateY(60%);transition:transform 3.2s cubic-bezier(.2,.7,.2,1)}
-.lift.up .sun{transform:translateY(0)}
-.title{position:absolute;left:0;right:0;bottom:16%;text-align:center;z-index:5;pointer-events:none;color:#fff}
-.title h1{font-size:clamp(56px,10vw,150px);line-height:.9;font-weight:330;text-shadow:0 6px 40px rgba(60,20,60,.35);opacity:0;transform:translateY(60px);transition:opacity 1s ease 1.9s,transform 1.4s cubic-bezier(.2,.8,.2,1) 1.9s}
-.title p{margin:18px auto 0;font-size:20px;opacity:0;transition:opacity 1s ease 2.5s}
-.lift.up .title h1{opacity:1;transform:none}.lift.up .title p{opacity:1}
-.cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:5;font-size:14px;color:rgba(255,255,255,.8);background:none;border:0;font-family:var(--body);cursor:pointer;padding:8px 14px}
-.cue:hover{color:#fff;text-decoration:underline}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,#1F1B36 0%,#4A3D66 30%,#A9707A 58%,#E6A784 80%,#F3CDA8 100%)}
+.sun{position:absolute;left:68%;bottom:15%;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:radial-gradient(circle,#FFE9B0 0 42%,rgba(255,200,120,0) 70%);transform:translateY(55%);transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}
+.hero.up .sun{transform:none}
+.ground{position:absolute;left:0;right:0;bottom:0;width:100%;height:30vh;pointer-events:none}
+.hero .copy{position:relative;z-index:5;height:100%;display:flex;flex-direction:column;justify-content:center;padding-top:40px;pointer-events:none}
+.hero .copy>*{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:14px;color:rgba(246,242,234,.75)}
+.eyebrow img{width:56px;height:56px;border-radius:13px}
+.hero h1{font-size:clamp(54px,8.4vw,124px);line-height:.92;font-weight:340;max-width:8.5ch}
+.hero p{margin:24px 0 30px;font-size:18px;max-width:36ch;color:rgba(246,242,234,.85)}
+.hero .btn{color:var(--ivory)}.hero .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}.hero .btn.solid:hover{background:#fff}
+.again{position:absolute;right:28px;bottom:22px;z-index:5;background:none;border:0;font:500 13px var(--body);color:rgba(246,242,234,.7);cursor:pointer;padding:8px}
+.again:hover{color:#fff;text-decoration:underline}
 
-.intro{padding:110px 0 40px}
-.intro .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:center}
-.intro h2{margin-bottom:28px}
-#pad{height:min(620px,70vh)}
-.intro h2{font-size:clamp(40px,5vw,72px);color:#fff;max-width:14ch}
-.intro p{font-size:20px;color:#DCD3F5;margin-bottom:28px}
-.intro .btn{color:#fff}.intro .btn.solid{background:#fff;color:var(--dusk);border-color:#fff}.intro .btn.solid:hover{background:var(--flame);border-color:var(--flame);color:var(--ink)}
-.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:26px;font-size:15px;color:#CFC4F0}
+section.sec{padding:96px 0}
+section.sec+section.sec{padding-top:0}
+.intro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.intro h2{font-size:clamp(40px,4.6vw,68px);max-width:13ch}
+.intro p{margin:22px 0 30px;font-size:18px;color:rgba(246,242,234,.78)}
+dl.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:6px 40px;padding-top:22px;border-top:1px solid rgba(246,242,234,.16)}
+dl.stats dt{font-family:var(--display);font-size:30px;font-weight:350;letter-spacing:-.02em}
+dl.stats dd{font-size:13px;color:rgba(246,242,234,.6)}
+#pad{height:min(560px,64vh)}
 
-.shots{padding:60px 0 120px;overflow-x:auto;scrollbar-width:thin}
-.shots .row{display:flex;gap:22px;padding:0 max(24px,calc((100vw - 1180px)/2))}
-.shots figure{flex:none;width:250px}
-.shots .live-flight{border-radius:34px;overflow:hidden;border:8px solid #0E0C1A;box-shadow:0 24px 50px rgba(8,4,30,.4)}.shots .live-flight img{border:0;border-radius:0;box-shadow:none}
-.shots img{border-radius:34px;border:8px solid #0E0C1A;box-shadow:0 24px 50px rgba(8,4,30,.4)}
-.shots figcaption{margin-top:14px;font-size:15px;color:#CFC4F0}
+.play .wrap{display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:center}
+.play .live-flight{border-radius:40px;overflow:hidden;border:9px solid #0E0C1A;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(5,3,20,.55)}
+.play h2{font-size:clamp(36px,4vw,58px);margin-bottom:12px}
+.play .lead{font-size:18px;color:rgba(246,242,234,.78);margin-bottom:36px}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px}
+.feats div{border-top:1px solid rgba(246,242,234,.16);padding-top:18px}
+.feats h3{font-size:24px;font-weight:400;margin-bottom:8px}
+.feats p{font-size:15.5px;color:rgba(246,242,234,.7)}
 
-.features{padding:40px 0 120px}
-.features .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 64px}
-.features h3{font-size:34px;font-weight:360;color:#fff;margin-bottom:12px}
-.features p{color:#DCD3F5}
-.features div{border-top:1px solid rgba(246,242,234,.2);padding-top:26px}
+.strip{overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
+.strip .row{display:flex;gap:20px;padding:0 max(28px,calc((100vw - 1200px)/2))}
+.strip figure{flex:none;width:230px}
+.strip img{border-radius:30px;border:7px solid #0E0C1A;box-shadow:0 24px 50px rgba(5,3,20,.45)}
+.strip figcaption{margin-top:12px;font-size:14px;color:rgba(246,242,234,.65)}
 
-.regions{background:#F6EFE4;color:var(--ink);padding:110px 0}
-.regions h2{font-size:clamp(38px,4.6vw,64px);margin-bottom:16px}
-.regions > .wrap > p{font-size:19px;margin-bottom:44px}
-.map{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.map div{border-radius:6px;border:1px solid var(--line);padding:22px 18px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;background:#fff}
-.map b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:-.01em;line-height:1.05}
-.map span{font-size:14px;color:#6d6275}
-.map .free{background:var(--dusk);color:#fff}.map .free span{color:#CFC4F0}
-.help{padding:100px 0}
-.help .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:center}
-.help h2{font-size:clamp(34px,4vw,52px);color:#fff}
-.help .btn{color:#fff}
-footer{color:#CFC4F0}footer .wrap{border-color:rgba(255,255,255,.3)}
-@media (max-width:900px){#pad{height:min(440px,60vh)}.intro .wrap,.features .wrap{grid-template-columns:1fr}.map{grid-template-columns:1fr 1fr}}
+.regions .wrap{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
+.regions h2{font-size:clamp(34px,3.6vw,52px)}
+.regions p{margin-top:14px;font-size:16px;color:rgba(246,242,234,.72)}
+.map{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(246,242,234,.16)}
+.map div{padding:20px 16px 0 0}
+.map b{display:block;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1.1;margin-bottom:6px}
+.map span{font-size:13px;color:rgba(246,242,234,.6)}
+.map .free b{color:var(--gold)}
+.help .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;padding:30px 0;border-block:1px solid rgba(246,242,234,.16)}
+.help h2{font-size:28px;font-weight:400}
+.help .btn{color:var(--ivory)}
+footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
+@media (max-width:900px){
+  .intro .wrap,.play .wrap,.regions .wrap{grid-template-columns:1fr}
+  .play .live-flight{width:100%;max-width:300px;margin:0 auto}
+  .feats{grid-template-columns:1fr}
+  .map{grid-template-columns:1fr 1fr}
+  dl.stats{grid-template-columns:repeat(2,auto)}
+  .hero .copy{justify-content:flex-end;padding-bottom:16vh}
+  #pad{height:min(380px,55vh)}
+}
 </style></head>
 <body>
+<canvas id="stage" aria-hidden="true"></canvas>
 <header class="nav on-dark"><div class="wrap">
   <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
   <ul><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="support.html">Support</a></li><li class="hide-s"><a href="privacy-policy.html">Privacy</a></li></ul>
 </div></header>
 
-<canvas id="stage" aria-hidden="true"></canvas>
-<section class="lift" id="lift" aria-label="A hot air balloon fires its burner and lifts off. Click to fire the burner.">
-  <div class="sun"></div><div class="grain"></div>
+<section class="hero" id="lift" aria-label="A hot air balloon fires its burner and lifts off. Click the sky to fire the burner.">
+  <div class="sun"></div>
   <svg class="ground" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#9C6A6E" opacity=".7" d="M0 170 C140 150 220 180 320 160 L346 84 Q362 46 378 84 L398 166 C500 176 560 140 650 156 L676 64 Q692 26 708 64 L726 160 C820 172 900 132 1010 158 L1036 96 Q1052 62 1068 96 L1088 164 C1200 176 1300 144 1440 156 V300 H0Z"/>
     <path fill="#6E4A5E" d="M0 226 C200 204 300 236 480 216 L500 176 Q514 152 528 176 L546 222 C700 238 840 206 980 226 L1002 182 Q1016 160 1030 182 L1048 228 C1200 240 1320 214 1440 222 V300 H0Z"/>
-    <path fill="#2B2350" d="M0 270 C320 258 600 280 900 266 C1120 256 1300 272 1440 264 V300 H0Z"/>
+    <path fill="#1F1B36" d="M0 270 C320 258 600 280 900 266 C1120 256 1300 272 1440 264 V300 H0Z"/>
   </svg>
-  <div class="title"><h1>Balloon Baron</h1><p>Cappadocia</p></div>
-  <button class="cue" id="again" type="button">Fly again</button>
+  <div class="grain"></div>
+  <div class="wrap copy">
+    <div class="eyebrow"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon">New on iPhone and iPad</div>
+    <h1>Balloon Baron: Cappadocia</h1>
+    <p>Start at sunrise with one small basket over the fairy chimneys. A few seasons later, half the sky is yours.</p>
+    <div class="btns"><a class="btn solid" href="https://apps.apple.com/app/id6826829538"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a></div>
+  </div>
+  <button class="again" id="again" type="button">Fly again</button>
 </section>
 
-<section class="intro"><div class="wrap">
+<section class="sec intro"><div class="wrap">
   <div>
     <h2>One basket at sunrise. Half the sky by autumn.</h2>
-    <p>A hot air balloon tycoon game for iPhone and iPad. Buy balloons, set your ticket price, sign hotels and tour agencies, and grow a little office into a whole town.</p>
-    <div class="btns">
-      <a class="btn solid" href="https://apps.apple.com/app/id6826829538"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
-    </div>
-    <div class="facts"><span>Free to play</span><span>No ads</span><span>No energy timers</span><span>7 languages</span></div>
+    <p>A hot air balloon tycoon game you can fly yourself. Buy balloons, set your ticket price, sign hotels and tour agencies, and grow a little office into a whole town.</p>
+    <dl class="stats"><div><dt>Free</dt><dd>whole Cappadocia campaign</dd></div><div><dt>0</dt><dd>ads or energy timers</dd></div><div><dt>5</dt><dd>skies to win</dd></div><div><dt>7</dt><dd>languages</dd></div></dl>
   </div>
   <div id="pad" aria-hidden="true"></div>
 </div></section>
 
-<section class="shots" aria-label="Screenshots"><div class="row">
+<section class="sec play"><div class="wrap">
+  <div class="live-flight"><img src="/img/bb-flight.webp" alt="Flying over Cappadocia. Hold the burner button to climb." loading="lazy"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
+  <div>
+    <h2>Hold the burner. Watch it climb.</h2>
+    <p class="lead">Each wind layer blows a different way. Climb into the one you need, drop out of it on time and set the basket down on the field.</p>
+    <div class="feats">
+      <div><h3>Fly it yourself at dawn</h3><p>Proposal flights, photo flights and precision landings pay extra.</p></div>
+      <div><h3>Every pilot is a character</h3><p>Careful, daredevil or loyal. Train them, and keep your best one when a rival calls.</p></div>
+      <div><h3>Days roll by, cash rolls in</h3><p>Once you're baron, the days can play themselves. The game calls you when it needs you.</p></div>
+      <div><h3>Nothing in the way</h3><p>No ads, no energy, no timers. Your save follows you through iCloud.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec strip" aria-label="Screenshots"><div class="row">
   <figure><img src="/img/bb-intro.webp" alt="The opening at sunrise" loading="lazy"><figcaption>Name your company at sunrise.</figcaption></figure>
-  <figure><div class="live-flight"><img src="/img/bb-flight.webp" alt="Flying over the valleys. Press the burner button to fire the burner." loading="lazy"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div><figcaption>Hold the burner. Try it.</figcaption></figure>
   <figure><img src="/img/bb-home.webp" alt="The town" loading="lazy"><figcaption>Your office grows into a town.</figcaption></figure>
   <figure><img src="/img/bb-proposal.webp" alt="A marriage proposal flight" loading="lazy"><figcaption>Proposal flights pay extra.</figcaption></figure>
   <figure><img src="/img/bb-hotels.webp" alt="Hotel deals" loading="lazy"><figcaption>Sign deals with hotels.</figcaption></figure>
   <figure><img src="/img/bb-winter.webp" alt="The town in winter" loading="lazy"><figcaption>Seasons change the sky.</figcaption></figure>
 </div></section>
 
-<section class="features"><div class="wrap">
-  <div><h3>Fly it yourself at dawn</h3><p>Take the controls whenever you like. Fire the burner, catch the right wind layer and set the basket down on the field.</p></div>
-  <div><h3>Every pilot is a character</h3><p>Careful, daredevil or loyal. Hire them, train them, make them seniors, and keep your best one when a rival comes calling.</p></div>
-  <div><h3>Days roll by, cash rolls in</h3><p>Once you're Baron of Cappadocia, the days can play themselves. The game stops and calls you when a decision needs you.</p></div>
-  <div><h3>Nothing in the way</h3><p>No ads cover the screen, no energy runs out, no timer makes you wait. Your save follows you through iCloud.</p></div>
-</div></section>
-
-<section class="regions"><div class="wrap">
-  <h2>Five skies to win</h2>
-  <p>Cappadocia is free from start to finish. The Grand Tour opens the rest, one region at a time as you become baron of the last.</p>
+<section class="sec regions"><div class="wrap">
+  <div><h2>Five skies to win</h2><p>Cappadocia is free from start to finish. The Grand Tour opens the rest, one region at a time.</p></div>
   <div class="map">
     <div class="free"><b>Cappadocia</b><span>Free campaign</span></div>
     <div><b>Albuquerque</b><span>Grand Tour</span></div>
@@ -116,13 +136,13 @@ footer{color:#CFC4F0}footer .wrap{border-color:rgba(255,255,255,.3)}
   </div>
 </div></section>
 
-<section class="help"><div class="wrap">
+<section class="sec help"><div class="wrap">
   <h2>Lost a purchase or found a bug?</h2>
   <div class="btns"><a class="btn" href="support.html">Get support</a><a class="btn" href="privacy-policy.html">Privacy policy</a></div>
 </div></section>
 
 <footer><div class="wrap"><span>© 2026 cud.labs</span><nav><a href="/">cud.labs</a><a href="/sprachsnack/">SprachSnack</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></nav></div></footer>
-
+<script src="/live-phone.js"></script>
 <script type="module">
 import {THREE,createBalloon,makeRenderer,lights,reduced,DESIGNS} from '/balloon.js';
 const sec=document.getElementById('lift'),canvas=document.getElementById('stage'),pad=document.getElementById('pad');
@@ -131,17 +151,18 @@ const cam=new THREE.PerspectiveCamera(FOV,1,.1,100);cam.position.set(0,0,DIST);
 lights(scene,{fog:'#B9807A'});
 const b=createBalloon(DESIGNS.baron);scene.add(b);
 const far=[createBalloon(DESIGNS.ivory),createBalloon(DESIGNS.dusk)];
-const farBase=[[-5,-8],[6,-10]];far.forEach((f,i)=>{f.scale.setScalar(.7);f.position.set(farBase[i][0],-1.8,farBase[i][1]);scene.add(f)});
+const farBase=[[1.2,-14],[7.5,-9]];far.forEach((f,i)=>{f.scale.setScalar(.7);f.position.set(farBase[i][0],-1.8,farBase[i][1]);scene.add(f)});
 let W=1,H=1;
 function size(){W=innerWidth;H=innerHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 // world units per CSS pixel on a plane at depth z
 const k=z=>2*Math.tan(FOV*Math.PI/360)*(DIST-z)/H;
 // timeline: idle on the ground, three burner pulses with a shudder, lift off, then follow the page down to the next band
-const GROUND=-0.72,HIGH=1.2;let t0=0,clickBurn=0,arrived=false;
+const GROUND=-0.72,HIGH=0.85;let t0=0,clickBurn=0,arrived=false;
 const clock=new THREE.Clock();
 function start(){t0=clock.getElapsedTime();arrived=false;sec.classList.remove('up');requestAnimationFrame(()=>setTimeout(()=>sec.classList.add('up'),900));}
 document.getElementById('again').onclick=e=>{e.stopPropagation();scrollTo({top:0,behavior:'smooth'});start();};
+const heroX=()=>W<900?0:(W*.68-W/2)*k(0);
 sec.addEventListener('click',()=>{clickBurn=clock.getElapsedTime()+1.2});
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
@@ -151,15 +172,16 @@ function frame(){
   // hero pose
   const rise=ease((s-1.9)/3.2);
   const shake=s>.4&&s<1.9?Math.sin(s*60)*.014:0;
-  const heroY=GROUND+(HIGH-GROUND)*rise+(s>5?Math.sin(s*.7)*.12:0);
+  const mob=W<900,hi=mob?HIGH+.95:HIGH;far.forEach(f=>f.visible=!mob);
+  const heroY=GROUND+(hi-GROUND)*rise+(s>5?Math.sin(s*.7)*.12:0);
   // pad pose: centre of the landing area, in world units at z=0
   const pr=pad.getBoundingClientRect(),kk=k(0);
   const padX=(pr.left+pr.width/2-W/2)*kk, padY=-(pr.top+pr.height*.58-H/2)*kk;
   const sEnd=Math.max(1,pr.top+sy+pr.height/2-H/2);
   const p=smooth(Math.min(1,sy/sEnd))*rise; // only glide once airborne
-  b.position.x=shake+(padX)*p;
+  b.position.x=shake+heroX()+(padX-heroX())*p;
   b.position.y=heroY+(padY-heroY)*p;
-  b.scale.setScalar((1.25-.2*rise)*(1-.12*p));
+  b.scale.setScalar((1.25-.2*rise)*(1-.12*p)*(mob?.62+.38*p:1));
   const vx=b.position.x-prevX;prevX=b.position.x;
   b.rotation.z+=((-vx*2.2+Math.sin(s*.8)*.03*rise)-b.rotation.z)*.1;
   b.rotation.y=s*.25;
@@ -177,5 +199,4 @@ function frame(){
 if(reduced){t0=-10;sec.classList.add('up');frame();addEventListener('scroll',frame,{passive:true});}
 else{start();r.setAnimationLoop(frame);}
 </script>
-<script src="/live-phone.js"></script>
 </body></html>
