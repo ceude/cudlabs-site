@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ragnar · Aboneliğini uzat</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin">
+<meta name="theme-color" content="#0a0d12">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/ragnar/helmet.svg" type="image/svg+xml">
+<link rel="preload" href="/ragnar/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/ragnar/fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/ragnar/ragnar.css">
+<style>
+html,body{min-height:100%}
+body{min-height:100dvh;display:flex;flex-direction:column;background:
+  radial-gradient(700px 520px at 100% -10%,#f0b23a24,transparent 62%),
+  radial-gradient(700px 600px at -20% 110%,#1b2636,transparent 65%),
+  var(--bg) no-repeat fixed}
+.top{width:min(560px,100%);margin-inline:auto}
+main{flex:1;width:min(520px,100%);margin-inline:auto;padding:6px max(20px,env(safe-area-inset-left)) 0}
+h1{font:500 clamp(36px,9vw,46px)/1 var(--fo);text-transform:uppercase;margin:14px 0 10px;letter-spacing:.005em}
+.sub{color:var(--mut);margin:0 0 26px;font-size:15.5px}
+
+.blk{background:linear-gradient(180deg,#151a22,#10141a);border-radius:16px;box-shadow:0 0 0 1px #ffffff0f inset;padding:18px 18px}
+.blk+.blk{margin-top:12px}
+.lbl{display:block;font:700 11.5px/1 var(--fb);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:0 0 12px}
+
+/* TV code */
+.dev{display:flex;align-items:center;gap:14px}
+.dev .ic{width:44px;height:44px;border-radius:12px;background:#f0b23a14;display:grid;place-items:center;color:var(--acc);flex:none}
+.dev .ic svg{width:24px}
+.dev .cd{font:600 30px/1 var(--fo);letter-spacing:.18em;color:var(--acc)}
+.dev small{display:block;color:var(--mut);font-size:13px;margin-top:6px}
+.dev .chg{margin-left:auto;background:none;border:0;color:var(--mut);font-weight:700;font-size:13.5px;cursor:pointer;padding:10px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ffffff33}
+#code{width:100%;background:#0a0d12;border:1px solid var(--line);border-radius:12px;padding:14px 12px;font:600 32px/1 var(--fo);letter-spacing:.32em;text-indent:.32em;text-align:center;color:var(--acc);outline:none;transition:border-color .15s,box-shadow .15s}
+#code::placeholder{color:#3a414d}
+#code:focus{border-color:var(--acc);box-shadow:0 0 0 3px #f0b23a2e}
+.hint{color:var(--dim);font-size:13px;margin:10px 2px 0}
+.err{color:#ff8a8d}
+
+/* plan */
+.plan{position:relative;display:flex;align-items:center;gap:14px;border-radius:14px;padding:16px;background:#0a0d12;box-shadow:0 0 0 2px var(--acc) inset}
+.plan .rd{width:22px;height:22px;border-radius:50%;border:2px solid var(--acc);display:grid;place-items:center;flex:none}
+.plan .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
+.plan b{display:block;font-weight:800;font-size:16px}
+.plan small{color:var(--mut);font-size:13px}
+.plan .pr{margin-left:auto;text-align:right;font:600 22px/1 var(--fo);letter-spacing:.02em}
+.plan .pr i{display:block;font:600 12px/1.6 var(--fb);font-style:normal;color:var(--mut);letter-spacing:0}
+.inc{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;color:#cdd0d6;font-size:14px}
+.inc li{display:flex;gap:10px;align-items:center}
+.inc svg{width:16px;color:var(--acc);flex:none}
+
+/* email */
+.fld input{width:100%;background:#0a0d12;border:1px solid var(--line);border-radius:12px;padding:14px 14px;font:600 16px/1.2 var(--fb);outline:none;transition:border-color .15s,box-shadow .15s}
+.fld input::placeholder{color:#4a515d}
+.fld input:focus{border-color:var(--acc);box-shadow:0 0 0 3px #f0b23a2e}
+
+/* summary + pay */
+.sum{margin:22px 2px 0;display:grid;gap:10px;font-size:14.5px;color:var(--mut)}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .tot{padding-top:14px;border-top:1px solid var(--line);color:var(--tx);font-weight:800;font-size:16px;align-items:baseline}
+.sum .tot span:last-child{font:600 26px/1 var(--fo);letter-spacing:.02em;color:var(--acc)}
+.bar{position:sticky;bottom:0;z-index:4;margin:18px calc(-1 * max(20px,env(safe-area-inset-left))) 0;padding:14px max(20px,env(safe-area-inset-left)) calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 70%,#0a0d1200)}
+.pay{width:100%;min-height:58px;font-size:16.5px;border-radius:14px}
+.pay svg{width:18px}
+.pay[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.pay .sp{width:18px;height:18px;border-radius:50%;border:2.5px solid #0a0d1240;border-top-color:var(--acc-ink);animation:spin .8s linear infinite;display:none}
+.pay.busy .sp{display:block}.pay.busy svg{display:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.safe{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-size:12.5px;margin:12px 0 0;text-align:center}
+.safe svg{width:14px;flex:none}
+
+/* notices and result */
+.notice{display:none;margin:0 0 14px;padding:14px 16px;border-radius:14px;font-size:14.5px;background:#f0b23a12;box-shadow:0 0 0 1px #f0b23a40 inset;color:#f3e2bf}
+.notice.on{display:block}
+.notice b{color:var(--acc)}
+.notice.bad{background:#e5484d14;box-shadow:0 0 0 1px #e5484d55 inset;color:#ffc9cb}
+.done{display:none;text-align:center;padding:30px 0 10px}
+.done.on{display:block}
+.ring{width:96px;height:96px;margin:10px auto 26px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px var(--acc) inset,0 0 60px #f0b23a33;color:var(--acc)}
+.ring svg{width:42px}
+.done h1{margin-top:14px}
+.done .cd{font:600 22px/1 var(--fo);letter-spacing:.18em;color:var(--acc);margin:16px 0 26px}
+body.ok #form{display:none}
+
+footer{width:min(520px,100%);margin:28px auto 0;padding:18px max(20px,env(safe-area-inset-left)) calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;border-top:1px solid #ffffff0a}
+footer a{color:var(--mut);text-decoration:none}
+
+@media (min-width:700px){
+  main{padding-top:24px}
+  .bar{position:static;margin:18px 0 0;padding:0;background:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="helm" viewBox="0 0 200 270"><path fill="#e0a028" d="M95 10C66 14 44 40 38 86L36 104L95 113Z"/><path fill="#c98a1c" d="M105 10C134 14 156 40 162 86L164 104L105 113Z"/><path fill="#f2b84a" d="M96 3L104 3L109 113L104 160L100 170L96 160L91 113Z"/><path fill="#e0a028" d="M35 109L90 119L90 137L75 147L49 142L35 127Z"/><path fill="#000" d="M49 121L88 130L83 137L54 130Z"/><path fill="#c98a1c" d="M165 109L110 119L110 137L125 147L151 142L165 127Z"/><path fill="#000" d="M151 121L112 130L117 137L146 130Z"/><path fill="#e0a028" d="M33 131L49 146L57 198L51 208L39 186L31 147Z"/><path fill="#c98a1c" d="M167 131L151 146L143 198L149 208L161 186L169 147Z"/><path fill="#f2b84a" d="M62 157L90 148L100 157L110 148L138 157L129 180L110 164L100 170L90 164L71 180Z"/><path fill="#e0a028" d="M59 173L76 171L81 228L68 240Z"/><path fill="#e0a028" d="M80 174L92 176L94 252L83 239Z"/><path fill="#f2b84a" d="M96 177L104 177L104 258L100 268L96 258Z"/><path fill="#c98a1c" d="M108 176L120 174L117 239L106 252Z"/><path fill="#c98a1c" d="M124 171L141 173L132 240L119 228Z"/></symbol>
+  <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></g></symbol>
+  <symbol id="tvg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7"/></g></symbol>
+</svg>
+
+<header class="top">
+  <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tr" aria-pressed="true">TR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+</header>
+
+<main id="main">
+  <form id="form" novalidate>
+    <div class="eyebrow" data-t="ey">Abonelik</div>
+    <h1 data-t="h1">Aboneliğini uzat</h1>
+    <p class="sub" data-t="sub">Televizyonunu doğrula, yıllık paketi onayla, öde. Hepsi bu.</p>
+
+    <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+    <div class="blk">
+      <span class="lbl" data-t="tvL">Televizyon</span>
+      <div class="dev" id="devView" hidden>
+        <span class="ic"><svg aria-hidden="true"><use href="#tvg"/></svg></span>
+        <div><div class="cd tnum" id="devCode">000 000</div><small data-t="tvOk">Ragnar’daki kod</small></div>
+        <button type="button" class="chg" id="chg" data-t="chg">Değiştir</button>
+      </div>
+      <div id="devEdit">
+        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" aria-label="Televizyondaki 6 haneli kod" data-ta="codeA" aria-describedby="codeHint">
+        <p class="hint" id="codeHint" data-t="codeH">Kodu Ragnar’da Hesap ekranında, QR’ın altında görürsün.</p>
+      </div>
+    </div>
+
+    <div class="blk">
+      <span class="lbl" data-t="plL">Paket</span>
+      <div class="plan" role="radio" aria-checked="true" tabindex="0">
+        <span class="rd" aria-hidden="true"></span>
+        <div><b data-t="plN">Yıllık paket</b><small data-t="plD">12 ay, tüm özellikler</small></div>
+        <div class="pr tnum"><span id="pAmt">0.00</span> EUR<i data-t="plPer">yılda bir</i></div>
+      </div>
+      <ul class="inc">
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="i1">Kalan süren korunur, üzerine 12 ay eklenir</span></li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="i2">Otomatik yenileme yok, sürpriz ödeme yok</span></li>
+      </ul>
+    </div>
+
+    <div class="blk fld">
+      <label class="lbl" for="mail" data-t="mL">E-posta (makbuz için)</label>
+      <input id="mail" name="email" type="email" inputmode="email" autocomplete="email" spellcheck="false" placeholder="ornek@eposta.com" data-tp="mP">
+    </div>
+
+    <div class="sum" aria-live="polite">
+      <div><span data-t="sP">Yıllık paket</span><span class="tnum"><span id="sAmt">0.00</span> EUR</span></div>
+      <div><span data-t="sU">Yeni bitiş</span><span id="sEnd" data-t="sEndV">mevcut süre + 12 ay</span></div>
+      <div class="tot"><span data-t="sT">Toplam</span><span class="tnum"><span id="tAmt">0.00</span> EUR</span></div>
+    </div>
+
+    <div class="bar">
+      <button class="btn btn-gold pay" id="pay" type="submit"><svg aria-hidden="true"><use href="#lock"/></svg><i class="sp" aria-hidden="true"></i><span id="payT">Öde · 0.00 EUR</span></button>
+      <p class="safe"><span data-t="safe">Ödeme, güvenli ödeme sağlayıcısının sayfasında tamamlanır. Kart bilgilerin Ragnar’a ulaşmaz.</span></p>
+    </div>
+  </form>
+
+  <section class="done" id="done" aria-live="polite">
+    <div class="ring"><svg aria-hidden="true"><use href="#ok"/></svg></div>
+    <div class="eyebrow" data-t="dEy">Teşekkürler</div>
+    <h1 data-t="dH">Aboneliğin uzatıldı</h1>
+    <p class="sub" data-t="dP">Televizyonun birkaç saniye içinde güncellenir. Güncellenmezse Ragnar’ı kapatıp yeniden aç.</p>
+    <div class="cd tnum" id="doneCode"></div>
+    <a class="btn btn-ghost" href="/ragnar/" data-t="dB">Ragnar’a dön</a>
+  </section>
+</main>
+
+<footer>
+  <span>CUD Apps · © 2026</span>
+  <span data-t="help">Yardım: <a href="mailto:support@cudlabs.com">support@cudlabs.com</a></span>
+</footer>
+
+<script src="/ragnar/i18n.js"></script>
+<script>
+/* Payment setup. Fill in when the payment provider is chosen:
+   provider: null keeps the page in "coming soon" mode.
+   createCheckout(order) must return a hosted checkout URL; the provider sends the customer back to
+   /ragnar/payment/?c=<code>&status=success|cancel and confirms the payment to the backend by webhook. */
+window.RAGNAR_PAY={
+  currency:'EUR',
+  plans:{yearly:{months:12,amount:0}},
+  provider:null,
+  createCheckout:null // async function(order){ return 'https://checkout.example/...' }
+};
+(function(){
+  var $=function(s){return document.querySelector(s)},P=RAGNAR_PAY,plan='yearly',code='';
+  var qs=new URLSearchParams(location.search);
+  function fmtCode(v){var d=String(v||'').replace(/\D/g,'').slice(0,6);return d.length>3?d.slice(0,3)+' '+d.slice(3):d}
+  function money(n){return Number(n).toFixed(2)}
+  function setDev(c){code=c;$('#devCode').textContent=fmtCode(c);$('#devView').hidden=false;$('#devEdit').hidden=true}
+  function editDev(){$('#devView').hidden=true;$('#devEdit').hidden=false;$('#code').value=fmtCode(code);$('#code').focus()}
+    var TRM={payBtn:'Öde',eCode:'Televizyondaki 6 haneli kodu gir.',eMail:'E-posta adresini kontrol et.',soon:'<b>Ödeme sistemi çok yakında.</b> Sayfa hazır; ödeme altyapısı bağlandığında buradan tek dokunuşla ödeyebileceksin.',eFail:'Ödeme başlatılamadı. Lütfen tekrar dene.',cancel:'Ödeme tamamlanmadı. Hazır olduğunda tekrar deneyebilirsin.'};
+  function tt(k){return RG.t(k,TRM[k])}
+  function say(k,bad){var n=$('#notice');n.dataset.k=k;n.innerHTML=tt(k);n.className='notice on'+(bad?' bad':'');var r=n.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-150)n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+  function hush(){$('#notice').className='notice'}
+  function price(){var a=money(P.plans[plan].amount);['#pAmt','#sAmt','#tAmt'].forEach(function(s){$(s).textContent=a});$('#payT').textContent=tt('payBtn')+' · '+a+' '+P.currency}
+
+  var c0=(qs.get('c')||qs.get('code')||'').replace(/\D/g,'');
+  if(/^\d{6}$/.test(c0))setDev(c0);
+  $('#code').addEventListener('input',function(e){e.target.value=fmtCode(e.target.value);code=e.target.value.replace(/\D/g,'');$('#code').classList.remove('err');if(code.length===6){hush();$('#code').blur();setDev(code)}});
+  $('#chg').addEventListener('click',editDev);
+
+  $('#form').addEventListener('submit',async function(e){
+    e.preventDefault();
+    if(!/^\d{6}$/.test(code)){$('#devView').hidden=true;$('#devEdit').hidden=false;$('#code').focus();say('eCode',1);return}
+    var mail=$('#mail').value.trim();
+    if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){$('#mail').focus();say('eMail',1);return}
+    if(!P.provider||typeof P.createCheckout!=='function'){say('soon');if(navigator.vibrate)navigator.vibrate(12);return}
+    var b=$('#pay');b.classList.add('busy');b.disabled=true;hush();
+    try{
+      var url=await P.createCheckout({code:code,plan:plan,months:P.plans[plan].months,amount:P.plans[plan].amount,currency:P.currency,email:mail||null,lang:RG.lang});
+      location.href=url;
+    }catch(err){b.classList.remove('busy');b.disabled=false;say('eFail',1)}
+  });
+  
+  RG.init({
+    __title:'Ragnar · Extend your subscription',
+    ey:'Subscription',h1:'Extend your subscription',sub:'Confirm your TV, check the yearly plan, pay. That’s it.',
+    tvL:'TV',tvOk:'Code shown in Ragnar',chg:'Change',codeA:'6-digit code on your TV',codeH:'You’ll find the code in Ragnar’s Account screen, below the QR.',
+    plL:'Plan',plN:'Yearly plan',plD:'12 months, every feature',plPer:'once a year',
+    i1:'Your remaining time is kept; 12 months are added on top',i2:'No auto-renewal, no surprise charges',
+    mL:'Email (for your receipt)',mP:'you@example.com',
+    sP:'Yearly plan',sU:'New end date',sEndV:'current period + 12 months',sT:'Total',
+    payBtn:'Pay',safe:'Payment is completed on our secure payment provider’s page. Your card details never reach Ragnar.',
+    dEy:'Thank you',dH:'Subscription extended',dP:'Your TV updates within a few seconds. If it doesn’t, close Ragnar and open it again.',dB:'Back to Ragnar',
+    help:'Help: <a href="mailto:support@cudlabs.com">support@cudlabs.com</a>',
+    eCode:'Enter the 6-digit code shown on your TV.',eMail:'Please check your email address.',
+    soon:'<b>Payments are coming very soon.</b> This page is ready; once the payment provider is connected you’ll pay here in one tap.',
+    eFail:'Couldn’t start the payment. Please try again.',cancel:'The payment wasn’t completed. You can try again whenever you’re ready.'
+  });
+  price();document.addEventListener('rg:lang',function(){price();var n=$('#notice');if(n.dataset.k&&n.classList.contains('on'))say(n.dataset.k,n.classList.contains('bad'))});
+
+  var st=qs.get('status');
+  if(st==='success'){document.body.classList.add('ok');$('#done').classList.add('on');$('#doneCode').textContent=code?fmtCode(code):''}
+  else if(st==='cancel'){say('cancel',1)}
+})();
+</script>
+</body>
+</html>
