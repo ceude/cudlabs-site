@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mini · cud.labs</title>
+<meta name="description" content="cud.labs mini: bir akşamda yapılıp her gün kullanılan küçük web uygulamaları.">
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
+<style>
+body{background:var(--paper)}
+.top{padding:150px 0 70px}
+.top .wrap{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end}
+.top h1{font-size:clamp(96px,17vw,250px);line-height:.8;font-weight:300;letter-spacing:-.05em}
+.top h1 img{display:inline-block;width:.42em;height:.42em;vertical-align:.08em;margin-left:.06em}
+.top p{font-size:19px;max-width:34ch;color:#4b4a52;padding-bottom:14px}
+.menu{list-style:none;border-top:1px solid var(--ink)}
+.menu li{border-bottom:1px solid var(--line)}
+.menu a{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) 170px minmax(0,1.3fr) 210px;gap:28px;align-items:baseline;padding:30px 0;text-decoration:none;isolation:isolate}
+.menu a::before{content:"";position:absolute;inset:0 -28px;background:var(--c);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.menu a:hover::before,.menu a:focus-visible::before{transform:scaleY(1)}
+.menu a:hover,.menu a:focus-visible{color:#fff}
+.menu a:hover .desc,.menu a:hover .cat,.menu a:hover .path{color:rgba(255,255,255,.82)}
+.name{display:flex;align-items:baseline;gap:.35em;min-width:0;overflow-wrap:anywhere;font-family:var(--display);font-size:clamp(30px,3.4vw,46px);font-weight:380;letter-spacing:-.025em;line-height:1.05;font-variation-settings:'SOFT' 30,'opsz' 144}
+.name::before{content:"";flex:none;width:.32em;height:.32em;border-radius:50%;background:var(--c);transform:translateY(-.12em);transition:background .3s}
+.menu a:hover .name::before{background:#fff}
+.cat{font-size:14px;color:#6b6a72}
+.desc{font-size:16px;color:#4b4a52;line-height:1.55}
+.path{font-size:13px;color:#8a8992;text-align:right;font-variant-numeric:tabular-nums}
+.note{padding:56px 0 90px;font-size:15px;color:#6b6a72}
+.note a{color:inherit}
+@media (max-width:980px){
+  .top .wrap{grid-template-columns:1fr}
+  .menu a{grid-template-columns:1fr;gap:6px;padding:26px 0}
+  .path{text-align:left}
+  .menu a::before{inset:0 -20px}
+}
+</style></head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="cud.labs ana sayfa"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
+  <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li></ul>
+</div></header>
+<main>
+<section class="top"><div class="wrap">
+  <h1>mini<img src="/logo.svg" alt=""></h1>
+  <p>Bir akşamda yapılıp her gün kullanılan küçük şeyler. Tahmin oyunları, takip panoları, hesaplayıcılar. Kurulum yok, tarayıcıda açılır.</p>
+</div></section>
+<div class="wrap">
+<ul class="menu">
+  <li style="--c:#1E3A8A"><a href="/mini/CL/"><span class="name">Şampiyonlar Ligi Tahmin</span><span class="cat">Futbol · Oyun</span><span class="desc">Şampiyonlar Ligi maçları için skor tahmin oyunu. Arkadaşlarınla yarış, puan topla, sıralamada yüksel.</span><span class="path">cudlabs.com/mini/CL</span></a></li>
+  <li style="--c:#0F766E"><a href="/mini/worldcup/"><span class="name">World Cup Tahmin</span><span class="cat">Futbol · Oyun</span><span class="desc">Dünya Kupası maçları için skor tahmin oyunu. Arkadaşlarınla yarış, puan topla, sıralamada yüksel.</span><span class="path">cudlabs.com/mini/worldcup</span></a></li>
+  <li style="--c:#2F7A3B"><a href="/mini/borsa-pano/"><span class="name">Borsa Pano</span><span class="cat">Borsa · İzleme</span><span class="desc">BIST, DAX ve NASDAQ için gecikmeli izleme listesi, risk hesaplayıcı ve simülatör. Portföyünü takip et, kâğıtta dene.</span><span class="path">cudlabs.com/mini/borsa-pano</span></a></li>
+  <li style="--c:#C26A85"><a href="/mini/ninni/"><span class="name">Ninni</span><span class="cat">Bebek · Anı</span><span class="desc">Bebeğinin ilk yılı için minik defter. Emzirme, uyku, bez ve demir hatırlatıcısı; her küçük kayıt ay sonunda bir mektuba dönüşür.</span><span class="path">cudlabs.com/mini/ninni</span></a></li>
+  <li style="--c:#B91C1C"><a href="/mini/HHBahn/"><span class="name">Wochenendkurztrip</span><span class="cat">Tren · Hafta sonu</span><span class="desc">Hamburg ve Münih çıkışlı ucuz hafta sonu tren biletlerini otomatik tarar, fiyata göre sıralar. Yeni fırsatta mail atar.</span><span class="path">cudlabs.com/mini/HHBahn</span></a></li>
+  <li style="--c:#B7791F"><a href="/mini/izin/"><span class="name">Yıllık İzin Planlayıcı</span><span class="cat">İzin · Niedersachsen</span><span class="desc">Niedersachsen resmi tatillerine göre yıllık izin planı. Köprü günleriyle en verimli takvimi hazırlar; İK için PDF ve Excel çıktısı verir.</span><span class="path">cudlabs.com/mini/izin</span></a></li>
+  <li style="--c:#475569"><a href="/mini/usdtry/"><span class="name">USD/TRY Projeksiyon</span><span class="cat">Döviz · Trend</span><span class="desc">Kurun geçmiş trendini parça parça doğrularla uydurur. “Şu kur hangi tarihte, şu tarihte kur kaç?” sorusunu doğruyu uzatarak yanıtlar.</span><span class="path">cudlabs.com/mini/usdtry</span></a></li>
+  <li style="--c:#6D28D9"><a href="https://claude.ai/artifact/NpiRjeX8iX34Wog4pDqdUU" rel="noopener"><span class="name">Stade Altstadt 3D</span><span class="cat">3D · Stade</span><span class="desc">Stade’nin tarihi Altstadt’ını 3D gez. Arabaya atla sokaklarında sür ya da in ve yaya olarak dolaş. Tarayıcıda çalışır.</span><span class="path">Claude artifact</span></a></li>
+  <li style="--c:#0E7490"><a href="https://gist.github.com/ceude/0afb1f67c63fa84d489167c173cef46d/raw/98ee32b3392fa49f9de5a5ffbe72108838b2a63c/crewmeister-bulk-fill.user.js" rel="noopener"><span class="name">Crewmeister Doldurucu</span><span class="cat">İş · Otomasyon</span><span class="desc">Crewmeister’da çalışma saatlerini tek tek girmek yerine otomatik doldurur. Tarayıcı eklentisiyle çalışan küçük bir betik.</span><span class="path">Userscript</span></a></li>
+</ul>
+<p class="note">Uygulamalar şimdilik eski adreslerinde çalışıyor; buradaki bağlantılar oraya götürür, kayıtlı verilerin yerinde kalır.</p>
+</div>
+</main>
+<footer><div class="wrap"><span>© 2026 cud.labs</span><nav><a href="/">cud.labs</a><a href="/balloon-baron/">Balloon Baron</a><a href="/sprachsnack/">SprachSnack</a></nav></div></footer>
+</body></html>
