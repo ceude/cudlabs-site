@@ -5,14 +5,14 @@
 <meta name="description" content="SprachSnack teaches German vocabulary in small bites: a few new words a day, quick quizzes and streaks. For iPhone.">
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
-body{background:#F7E7CC;color:var(--cocoa)}
+body{background:var(--ivory);color:var(--cocoa)}
 .bite{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:110px 24px 80px}
 .stage{position:relative;width:min(720px,92vw);cursor:pointer}
 .stage svg{width:100%;height:auto;overflow:visible;transform:rotate(-6deg)}
 .bm{transform-box:fill-box;transform-origin:center;transform:scale(0)}
 .crumb{position:absolute;border-radius:3px;pointer-events:none}
 .hello{text-align:center;margin-top:28px}
-.hello h1{font-size:clamp(60px,11vw,160px);color:var(--cocoa);line-height:.9;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.hello h1{font-size:clamp(60px,11vw,160px);font-weight:340;color:var(--cocoa);line-height:.9;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
 .hello p{font-size:21px;margin:18px auto 0;max-width:30ch;opacity:0;transition:opacity .8s ease .3s}
 .done .hello h1{opacity:1;transform:none}.done .hello p{opacity:1}
 .again{margin-top:22px;background:none;border:0;font:500 15px var(--body);color:#8a6a52;cursor:pointer;padding:8px 12px;opacity:0;transition:opacity .6s ease .8s}
@@ -20,18 +20,18 @@ body{background:#F7E7CC;color:var(--cocoa)}
 
 .how{padding:80px 0 110px}
 .how .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.card{background:#FFF8EC;border:3px solid var(--cocoa);border-radius:24px;padding:30px 28px 32px;box-shadow:8px 8px 0 var(--cocoa)}
-.card h3{font-size:30px;margin-bottom:12px}
+.card{border-top:1px solid rgba(59,36,24,.2);padding:28px 0 0}
+.card h3{font-size:32px;font-weight:380;margin-bottom:12px}
 .card p{color:#5b3d2c}
-.flash{display:inline-block;margin-bottom:22px;font-family:var(--display);font-weight:800;font-size:24px;background:var(--caramel);color:#fff;border-radius:12px;padding:8px 16px}
+.flash{display:block;margin-bottom:18px;font-family:var(--display);font-style:italic;font-weight:400;font-size:20px;color:var(--caramel)}
 .deck{background:var(--cocoa);color:#F7E7CC;padding:110px 0}
 .deck .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 .deck h2{font-size:clamp(40px,5vw,72px);color:#fff}
 .deck p{margin-top:20px;font-size:19px}
-.quiz{background:#FFF8EC;color:var(--cocoa);border-radius:28px;padding:32px}
-.quiz .q{font-family:var(--display);font-size:42px;font-weight:800;margin-bottom:6px}
+.quiz{background:var(--paper);color:var(--cocoa);border-radius:8px;padding:36px}
+.quiz .q{font-family:var(--display);font-size:46px;font-weight:400;margin-bottom:6px}
 .quiz small{display:block;margin-bottom:22px;color:#8a6a52;font-size:15px}
-.quiz button{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 18px;border-radius:14px;border:2px solid var(--cocoa);background:#fff;font:600 18px var(--body);color:var(--cocoa);cursor:pointer;transition:background .2s,color .2s}
+.quiz button{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 18px;border-radius:999px;border:1px solid rgba(59,36,24,.35);background:transparent;font:500 17px var(--body);color:var(--cocoa);cursor:pointer;transition:background .2s,color .2s}
 .quiz button:hover{background:#F7E7CC}
 .quiz button.right{background:var(--grass);border-color:var(--grass);color:#fff}
 .quiz button.wrong{background:var(--muzzle);border-color:var(--muzzle-d)}
@@ -63,9 +63,9 @@ footer .wrap{border-color:var(--cocoa)}
       </defs>
       <g mask="url(#m)">
         <rect x="20" y="78" width="600" height="230" rx="16" fill="#B57A35"/>
-        <rect x="20" y="44" width="600" height="230" rx="16" fill="url(#grid)" stroke="#9E6528" stroke-width="6"/>
+        <rect x="20" y="44" width="600" height="230" rx="16" fill="url(#grid)" />
         <g fill="#F7EBD3"><rect x="20" y="282" width="600" height="8"/><rect x="20" y="296" width="600" height="6"/></g>
-        <text x="80" y="186" font-family="Fraunces" font-weight="800" font-size="76" fill="#4A2C1F" opacity=".88">der Snack</text>
+        <text x="80" y="186" font-family="Fraunces" font-weight="500" font-size="76" fill="#4A2C1F" opacity=".88">der Snack</text>
       </g>
     </svg>
   </div>

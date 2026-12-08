@@ -6,82 +6,84 @@
 <meta property="og:title" content="cud.labs"><meta property="og:description" content="Apps worth chewing on."><meta property="og:image" content="https://cudlabs.com/img/bb-flight.webp">
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
-.hero{position:relative;min-height:100svh;overflow:hidden;
-  background:linear-gradient(180deg,#9CC7EE 0%,#CFE2F1 38%,#FCE3C9 72%,#F9C8A4 100%)}
-#sky{position:absolute;inset:0;width:100%;height:100%}
-.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
-.hero-copy{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:150px;pointer-events:none}
-.hero-copy > *{pointer-events:auto}
-.hero h1{font-size:clamp(56px,10.5vw,152px);line-height:.88;max-width:9ch;color:var(--ink)}
-.hero .sub{margin-top:26px;font-size:21px;max-width:34ch}
-.news{display:inline-flex;align-items:center;gap:14px;margin-bottom:28px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(251,250,244,.82);backdrop-filter:blur(8px);text-decoration:none;font-weight:600;font-size:15px;width:max-content;max-width:100%}
-.news img{width:34px;height:34px;border-radius:9px}
-.news:hover{background:#fff}
-.hint{position:absolute;right:24px;bottom:120px;z-index:3;font-size:14px;color:rgba(28,26,23,.6)}
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;
+  background:linear-gradient(180deg,#2A2547 0%,#5B4A6E 26%,#B98479 52%,#E9B892 72%,#F3D7BC 100%)}
+.hero::after{content:"";position:absolute;left:50%;bottom:-18%;width:120vw;height:60vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,214,160,.75),rgba(255,214,160,0));pointer-events:none;z-index:1}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:28vh;z-index:1;pointer-events:none}
+.hero-copy{position:relative;z-index:3;height:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;padding:60px 0 120px;color:var(--ivory);pointer-events:none}
+.hero-copy>*{pointer-events:auto}
+.hero h1{font-size:clamp(54px,9vw,138px);line-height:.92;max-width:8ch;font-weight:340}
+.hero .sub{margin-top:26px;font-size:18px;max-width:36ch;color:rgba(246,242,234,.9);text-shadow:0 1px 18px rgba(60,30,50,.35)}
+.release{align-self:end}
+.release{display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border:1px solid rgba(246,242,234,.35);border-radius:20px;text-decoration:none;background:rgba(31,27,54,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .25s}
+.release:hover{background:rgba(31,27,54,.5)}
+.release img{width:56px;height:56px;border-radius:13px}
+.release b{display:block;font-weight:500;font-size:15px}
+.release span{font-size:13px;opacity:.75}
 
-/* Balloon Baron feature */
-.bb{background:var(--dusk);color:#F6EFFF;padding:200px 0 140px;margin-top:-140px;position:relative;overflow:hidden}
-.bb .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.bb h2{font-size:clamp(44px,6vw,84px);color:#fff}
-.bb .kicker{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-.bb .kicker img{width:64px;height:64px;border-radius:15px}
-.bb .kicker span{font-size:15px;line-height:1.35;color:#CFC4F0}
-.bb p{margin:24px 0 32px;color:#DCD3F5;font-size:19px}
-.bb ul{list-style:none;display:grid;gap:12px;margin:0 0 36px;font-size:17px}
-.bb li{display:flex;gap:12px;align-items:baseline}
-.bb li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--flame);transform:translateY(-2px)}
-.bb .btn{color:#fff}.bb .btn.solid{background:#fff;color:var(--dusk);border-color:#fff}.bb .btn.solid:hover{background:var(--flame);border-color:var(--flame);color:var(--ink)}
-.phones{position:relative;height:620px}
-.phone{position:absolute;width:44%;border-radius:30px;overflow:hidden;border:7px solid #15112b;box-shadow:0 30px 60px rgba(8,4,30,.45)}
-.phone:nth-child(1){left:0;top:70px;transform:rotate(-7deg)}
-.phone:nth-child(2){left:28%;top:0;z-index:2}
-.phone:nth-child(3){right:0;top:90px;transform:rotate(7deg)}
+.bb{background:var(--dusk);color:var(--ivory);padding:220px 0 150px;position:relative}
+.bb .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:34px;font-size:14px;color:rgba(246,242,234,.7)}
+.eyebrow img{width:52px;height:52px;border-radius:12px}
+.bb h2{font-size:clamp(46px,5.6vw,86px)}
+.bb p{margin:26px 0 30px;font-size:18px;color:rgba(246,242,234,.78)}
+.bb dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin:0 0 40px;padding-top:24px;border-top:1px solid rgba(246,242,234,.16)}
+.bb dt{font-family:var(--display);font-size:30px;font-weight:350;letter-spacing:-.02em}
+.bb dd{font-size:13px;color:rgba(246,242,234,.6)}
+.bb .btn{color:var(--ivory)}.bb .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}.bb .btn.solid:hover{background:#fff}
+.phones{position:relative;height:640px}
+.phone{position:absolute;width:42%;border-radius:38px;overflow:hidden;border:9px solid #0E0C1A;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(5,3,20,.55)}
+.phone:nth-child(1){left:2%;top:80px;transform:rotate(-6deg)}
+.phone:nth-child(2){left:29%;top:0;z-index:2}
+.phone:nth-child(3){right:2%;top:100px;transform:rotate(6deg)}
 
-/* SprachSnack feature */
-.ss{background:#F7E7CC;padding:130px 0;position:relative;overflow:hidden}
-.ss .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.ss h2{font-size:clamp(44px,6vw,84px);color:var(--cocoa)}
-.ss p{margin:24px 0 32px;font-size:19px;color:#5b3d2c}
-.ss .words{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
-.ss .words span{background:#fff;border:2px solid var(--cocoa);border-radius:12px;padding:6px 14px;font-weight:600;color:var(--cocoa)}
-.ss .words span em{font-style:normal;color:#9b7a5e;font-weight:400}
-.ss .btn{color:var(--cocoa)}
-.ss .btn.solid{background:var(--cocoa);border-color:var(--cocoa);color:#fff}
-.wafer-art{width:100%;max-width:520px;justify-self:center;transform:rotate(-8deg)}
+.ss{background:var(--ivory);padding:150px 0;position:relative;overflow:hidden}
+.ss .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:72px;align-items:center}
+.ss h2{font-size:clamp(46px,5.6vw,86px);color:#3B2418}
+.ss p{margin:26px 0 30px;font-size:18px;color:#5b4434}
+.ss .words{display:grid;grid-template-columns:auto 1fr;gap:10px 28px;margin:0 0 40px;padding-top:24px;border-top:1px solid var(--line);font-size:16px}
+.ss .words b{font-family:var(--display);font-weight:450;font-size:22px;color:#3B2418;letter-spacing:-.01em}
+.ss .words span{color:#8b7461;align-self:center}
+.ss .btn{color:#3B2418}.ss .btn.solid{background:#3B2418;border-color:#3B2418;color:var(--ivory)}
+.wafer-art{width:100%;max-width:560px;justify-self:center;transform:rotate(-7deg);filter:drop-shadow(0 30px 40px rgba(90,50,20,.18))}
 
-/* studio */
-.studio{padding:140px 0 80px}
-.studio .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
-.studio img{width:min(260px,40vw)}
-.studio h2{font-size:clamp(38px,4.6vw,64px);max-width:16ch}
-.studio p{margin:20px 0 30px;font-size:19px}
+.studio{background:var(--ink);color:var(--ivory);padding:140px 0}
+.studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end}
+.studio h2{font-size:clamp(40px,4.8vw,72px);max-width:12ch}
+.studio p{font-size:18px;color:rgba(246,242,234,.75);margin-bottom:30px}
+.studio .btn{color:var(--ivory)}
+.studio .cow{width:72px;margin-bottom:40px}
+body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-color:rgba(246,242,234,.15)}
 
 @media (max-width:900px){
+  .hero-copy{grid-template-columns:1fr;padding-bottom:110px;gap:28px}
   .bb .wrap,.ss .wrap,.studio .wrap{grid-template-columns:1fr}
-  .phones{height:min(560px,120vw)}
-  .hint{display:none}
-  .hero-copy{padding-bottom:120px}
+  .phones{height:min(600px,125vw)}
+  .bb dl{grid-template-columns:repeat(3,auto);gap:4px 24px}
 }
 </style></head>
 <body>
-<header class="nav"><div class="wrap">
+<header class="nav on-dark"><div class="wrap">
   <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
-  <ul><li><a href="#balloon-baron">Balloon Baron</a></li><li><a href="#sprachsnack">SprachSnack</a></li><li class="hide-s"><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li class="hide-s"><a href="#contact">Contact</a></li></ul>
 </div></header>
 
 <section class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#EDB98E" d="M0 150 C120 120 200 160 300 130 L330 70 Q345 40 360 70 L380 140 C460 150 520 110 600 128 L622 60 Q636 30 650 60 L668 126 C760 140 860 100 960 132 L985 80 Q1000 52 1015 80 L1032 138 C1140 150 1260 112 1440 130 V260 H0Z"/>
-    <path fill="#D9946A" d="M0 200 C160 170 260 210 420 186 L440 150 Q452 128 464 150 L480 190 C640 210 760 170 900 196 L922 156 Q936 134 950 156 L968 198 C1120 214 1260 180 1440 192 V260 H0Z"/>
-    <path fill="#FBFAF4" d="M0 236 C300 224 520 244 760 232 C1000 222 1220 240 1440 230 V260 H0Z"/>
+  <svg class="hills" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#B57E6E" opacity=".55" d="M0 150 C140 130 240 160 340 140 L362 72 Q376 40 390 72 L410 146 C520 156 600 120 700 136 L722 56 Q736 24 750 56 L770 132 C880 146 980 112 1080 138 L1102 84 Q1116 56 1130 84 L1150 142 C1260 152 1360 128 1440 134 V300 H0Z"/>
+    <path fill="#7E5560" opacity=".8" d="M0 212 C180 190 300 220 460 202 L478 160 Q490 140 502 160 L518 206 C680 222 800 194 940 212 L960 170 Q972 150 984 170 L1000 214 C1160 226 1300 200 1440 208 V300 H0Z"/>
+    <path fill="#1F1B36" d="M0 262 C320 250 620 270 900 258 C1120 250 1300 264 1440 256 V300 H0Z"/>
   </svg>
+  <div class="grain"></div>
   <div class="wrap hero-copy">
-    <a class="news" href="/balloon-baron/"><img src="/img/bb-icon.webp" alt="">New: Balloon Baron: Cappadocia is on the App Store</a>
-    <h1>Apps worth chewing on.</h1>
-    <p class="sub">We're cud.labs, a small studio making iOS apps and games you'll want to come back to.</p>
+    <div>
+      <h1>Apps worth chewing on.</h1>
+      <p class="sub">cud.labs is a small independent studio making iOS apps and games with care, and without dark patterns.</p>
+    </div>
+    <a class="release" href="/balloon-baron/"><img src="/img/bb-icon.webp" alt=""><div><b>Balloon Baron: Cappadocia</b><span>Out now on the App Store</span></div></a>
   </div>
-  <p class="hint" aria-hidden="true">Click a balloon to fire its burner</p>
 </section>
 
 <div class="bands" aria-hidden="true">
@@ -91,17 +93,13 @@
 
 <section class="bb" id="balloon-baron"><div class="wrap">
   <div>
-    <div class="kicker"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon"><span>Out now on iPhone and iPad<br>Hot air balloon tycoon game</span></div>
+    <div class="eyebrow"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon">New on iPhone and iPad</div>
     <h2>Balloon Baron: Cappadocia</h2>
-    <p>Start at sunrise with one small basket over the fairy chimneys. A few seasons later half the sky is yours, and your company spans four cities.</p>
-    <ul>
-      <li>Fly at dawn yourself: fire the burner, read the wind, land soft.</li>
-      <li>Hire pilots with real personalities and keep rivals from poaching them.</li>
-      <li>No ads, no energy, no waiting. The whole Cappadocia campaign is free.</li>
-    </ul>
+    <p>Start at sunrise with one small basket over the fairy chimneys. A few seasons later half the sky is yours, and your company spans four cities. A hot air balloon tycoon game you can fly yourself.</p>
+    <dl><div><dt>5</dt><dd>skies to win</dd></div><div><dt>0</dt><dd>ads or energy timers</dd></div><div><dt>7</dt><dd>languages</dd></div></dl>
     <div class="btns">
       <a class="btn solid" href="https://apps.apple.com/app/id6826829538"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
-      <a class="btn" href="/balloon-baron/">See the game</a>
+      <a class="btn" href="/balloon-baron/">Discover the game</a>
     </div>
   </div>
   <div class="phones">
@@ -114,30 +112,31 @@
 <section class="ss" id="sprachsnack"><div class="wrap">
   <svg class="wafer-art" viewBox="0 0 520 300" role="img" aria-label="A bitten wafer bar">
     <defs>
-      <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#E2B06A"/><path d="M0 0H26V26" fill="none" stroke="#C98E43" stroke-width="5"/></pattern>
+      <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#DDB273"/><path d="M0 0H24V24" fill="none" stroke="#C4934E" stroke-width="4"/></pattern>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity=".08"/></linearGradient>
       <mask id="bite0"><rect width="520" height="300" fill="#fff"/><circle cx="500" cy="40" r="56" fill="#000"/><circle cx="470" cy="-6" r="44" fill="#000"/><circle cx="522" cy="100" r="34" fill="#000"/></mask>
     </defs>
     <g mask="url(#bite0)">
-      <rect x="20" y="70" width="480" height="200" rx="14" fill="#B57A35"/>
-      <rect x="20" y="40" width="480" height="200" rx="14" fill="url(#grid)" stroke="#9E6528" stroke-width="5"/>
-      <g fill="#F7EBD3"><rect x="20" y="246" width="480" height="7"/><rect x="20" y="258" width="480" height="5"/></g>
+      <rect x="20" y="70" width="480" height="200" rx="12" fill="#A9733A"/>
+      <rect x="20" y="40" width="480" height="200" rx="12" fill="url(#grid)"/>
+      <rect x="20" y="40" width="480" height="200" rx="12" fill="url(#shade)"/>
+      <g fill="#F4E6CC"><rect x="20" y="246" width="480" height="6"/><rect x="20" y="258" width="480" height="4"/></g>
     </g>
-    <text x="64" y="160" font-family="Fraunces" font-weight="800" font-size="56" fill="#4A2C1F" opacity=".85">der Snack</text>
+    <text x="62" y="160" font-family="Fraunces" font-weight="500" font-size="54" fill="#3B2418" opacity=".85">der Snack</text>
   </svg>
   <div>
     <h2>SprachSnack</h2>
-    <p>German vocabulary in small bites. A few new words a day, quick quizzes that stick, and a streak that keeps you coming back for the next one.</p>
-    <div class="words"><span>der Hunger <em>hunger</em></span><span>knusprig <em>crunchy</em></span><span>lernen <em>to learn</em></span><span>die Pause <em>break</em></span></div>
-    <div class="btns"><a class="btn solid" href="/sprachsnack/">Meet SprachSnack</a><a class="btn" href="/sprachsnack/privacy.html">Privacy policy</a></div>
+    <p>German vocabulary in small bites. A few new words a day, quick quizzes that make them stick, and a streak that brings you back for the next one.</p>
+    <div class="words"><b>der Hunger</b><span>hunger</span><b>knusprig</b><span>crunchy</span><b>lernen</b><span>to learn</span></div>
+    <div class="btns"><a class="btn solid" href="/sprachsnack/">Discover SprachSnack</a><a class="btn" href="/sprachsnack/privacy.html">Privacy policy</a></div>
   </div>
 </div></section>
 
 <section class="studio" id="contact"><div class="wrap">
-  <img src="/logo.svg" alt="The cud.labs cow">
+  <div><img class="cow" src="/logo.svg" alt="The cud.labs cow"><h2>Two apps so far. Plenty more to chew on.</h2></div>
   <div>
-    <h2>Two apps so far. Plenty more to chew on.</h2>
-    <p>cud.labs is an independent studio. We build small, careful apps without dark patterns. Questions, ideas or a bug to report? Write to us and we'll get back to you.</p>
-    <a class="btn solid" href="mailto:urazdemir@gmail.com">Email urazdemir@gmail.com</a>
+    <p>We build small, careful apps and answer every message ourselves. Questions, ideas or a bug to report? Write to us.</p>
+    <a class="btn" href="mailto:urazdemir@gmail.com">urazdemir@gmail.com</a>
   </div>
 </div></section>
 
@@ -148,38 +147,37 @@
 
 <script src="/bands.js"></script>
 <script type="module">
-import {THREE,createBalloon,makeRenderer,lights,reduced} from '/balloon.js';
+import {THREE,createBalloon,makeRenderer,lights,reduced,DESIGNS} from '/balloon.js';
 const canvas=document.getElementById('sky'),hero=canvas.parentElement;
 const renderer=makeRenderer(canvas),scene=new THREE.Scene();
-const cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,0,12);
-lights(scene);
-const palettes=[['#E0473C','#F6C343','#FBFAF4'],['#2F7A3B','#F2A7BC','#FBFAF4'],['#2B2350','#FF8A2B','#F6C343'],['#3E7CC4','#FBFAF4','#E0473C'],['#F2A7BC','#FBFAF4','#D9708F'],['#F6C343','#E0473C','#2B2350']];
-const spots=[[4.2,.2,0,1.3],[1.4,2.7,-5,.95],[8.2,2.6,-8,.95],[7.6,-1.2,-4,.8],[-5.5,4.2,-13,.9],[12,0.8,-16,1.1]];
-const balloons=spots.map((s,i)=>{const b=createBalloon(palettes[i]);b.position.set(s[0],s[1],s[2]);b.scale.setScalar(s[3]);
-  b.userData.base=s[1];b.userData.phase=i*1.7;b.userData.spin=(i%2?1:-1)*(.12+i*.02);b.userData.next=1+i*1.3;b.userData.lift=0;scene.add(b);return b;});
+const cam=new THREE.PerspectiveCamera(32,1,.1,100);cam.position.set(0,0,12);
+lights(scene,{fog:'#C99A8A'});
+// one hero balloon close to the camera, the rest receding into the haze
+const spots=[['baron',3.4,.5,1.5,1],['ivory',-0.2,3.4,-7,1],['dusk',8.5,3.2,-11,1],['rose',-8.5,1.0,-15,1],['sage',13,-0.4,-20,1],['ivory',1.5,4.6,-24,1]];
+const balloons=spots.map(([d,x,y,z],i)=>{const b=createBalloon(DESIGNS[d]);b.position.set(x,y,z);
+  Object.assign(b.userData,{base:y,phase:i*1.9,spin:(i%2?1:-1)*(.05+i*.012),next:2+i*1.7,lift:0});scene.add(b);return b;});
 function size(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
-  cam.position.x=w<800?-1.5:0;cam.updateProjectionMatrix();}
+  const m=w<800;balloons[0].position.x=m?1.7:3.4;balloons[0].userData.base=m?-0.7:.5;balloons[1].position.x=m?-1.8:-0.2;balloons[1].userData.base=m?-2.6:3.4;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-const ray=new THREE.Raycaster(),v=new THREE.Vector2();
-canvas.parentElement.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=canvas.getBoundingClientRect();
+const ray=new THREE.Raycaster(),v=new THREE.Vector2(),clock=new THREE.Clock();
+hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=canvas.getBoundingClientRect();
   v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,cam);
   const hit=ray.intersectObjects(balloons,true)[0];if(!hit)return;let o=hit.object;while(!balloons.includes(o))o=o.parent;
-  o.userData.burnUntil=clock.elapsedTime+1.4;});
-const clock=new THREE.Clock();let visible=true;
-new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
+  o.userData.burnUntil=clock.elapsedTime+1.6;});
+let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
 function frame(){
-  const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta?.()||.016,.05);
+  const t=clock.getElapsedTime();
   for(const b of balloons){const u=b.userData;
-    if(!reduced&&t>u.next){u.burnUntil=t+.7+Math.random()*.8;u.next=t+3+Math.random()*5;}
+    if(!reduced&&t>u.next){u.burnUntil=t+.9+Math.random()*.9;u.next=t+5+Math.random()*7;}
     const burning=t<(u.burnUntil||0);u.burn=burning?1:0;
-    u.lift+=((burning?.5:-.12)-u.lift)*.02;
-    b.position.y=u.base+Math.sin(t*.6+u.phase)*.22+u.lift;
-    b.rotation.y=t*u.spin;b.rotation.z=Math.sin(t*.5+u.phase)*.04;
+    u.lift+=((burning?.35:-.05)-u.lift)*.01;
+    b.position.y=u.base+Math.sin(t*.35+u.phase)*.18+u.lift;
+    b.rotation.y=t*u.spin;b.rotation.z=Math.sin(t*.3+u.phase)*.025;
     u.update(t);}
-  cam.position.y+=(-my*.8-cam.position.y)*.04;cam.rotation.y+=(-mx*.06-cam.rotation.y)*.04;
+  cam.position.x+=(mx*.6-cam.position.x)*.03;cam.position.y+=(-my*.4-cam.position.y)*.03;cam.lookAt(0,.4,0);
   renderer.render(scene,cam);
 }
-if(reduced){frame();}else renderer.setAnimationLoop(()=>{if(visible)frame()});
+if(reduced)frame();else renderer.setAnimationLoop(()=>{if(visible)frame()});
 </script>
 </body></html>

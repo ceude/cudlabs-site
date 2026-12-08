@@ -8,13 +8,13 @@
 <style>
 body{background:var(--dusk);color:#F2ECFF}
 .lift{position:relative;height:100svh;min-height:620px;overflow:hidden;
-  background:linear-gradient(180deg,#3B2F78 0%,#8A5A9E 34%,#F08A6A 66%,#FFC98A 100%)}
+  background:linear-gradient(180deg,#1F1B36 0%,#4A3D66 30%,#A9707A 58%,#E6A784 80%,#F3CDA8 100%)}
 #stage{position:absolute;inset:0;width:100%;height:100%;cursor:pointer;z-index:2}
 .ground{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
 .sun{position:absolute;left:50%;bottom:14%;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:radial-gradient(circle,#FFE9B0 0 45%,rgba(255,200,120,0) 70%);transform:translateY(60%);transition:transform 3.2s cubic-bezier(.2,.7,.2,1)}
 .lift.up .sun{transform:translateY(0)}
 .title{position:absolute;left:0;right:0;bottom:16%;text-align:center;z-index:3;pointer-events:none;color:#fff}
-.title h1{font-size:clamp(52px,10vw,148px);line-height:.9;text-shadow:0 6px 40px rgba(60,20,60,.35);opacity:0;transform:translateY(60px);transition:opacity 1s ease 1.9s,transform 1.4s cubic-bezier(.2,.8,.2,1) 1.9s}
+.title h1{font-size:clamp(56px,10vw,150px);line-height:.9;font-weight:330;text-shadow:0 6px 40px rgba(60,20,60,.35);opacity:0;transform:translateY(60px);transition:opacity 1s ease 1.9s,transform 1.4s cubic-bezier(.2,.8,.2,1) 1.9s}
 .title p{margin:18px auto 0;font-size:20px;opacity:0;transition:opacity 1s ease 2.5s}
 .lift.up .title h1{opacity:1;transform:none}.lift.up .title p{opacity:1}
 .cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;font-size:14px;color:rgba(255,255,255,.8);background:none;border:0;font-family:var(--body);cursor:pointer;padding:8px 14px}
@@ -30,21 +30,21 @@ body{background:var(--dusk);color:#F2ECFF}
 .shots{padding:60px 0 120px;overflow-x:auto;scrollbar-width:thin}
 .shots .row{display:flex;gap:22px;padding:0 max(24px,calc((100vw - 1180px)/2))}
 .shots figure{flex:none;width:250px}
-.shots img{border-radius:26px;border:6px solid #15112b;box-shadow:0 24px 50px rgba(8,4,30,.4)}
+.shots img{border-radius:34px;border:8px solid #0E0C1A;box-shadow:0 24px 50px rgba(8,4,30,.4)}
 .shots figcaption{margin-top:14px;font-size:15px;color:#CFC4F0}
 
 .features{padding:40px 0 120px}
 .features .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:56px 64px}
-.features h3{font-size:32px;color:#fff;margin-bottom:12px}
+.features h3{font-size:34px;font-weight:360;color:#fff;margin-bottom:12px}
 .features p{color:#DCD3F5}
-.features div{border-top:3px solid var(--flame);padding-top:22px}
+.features div{border-top:1px solid rgba(246,242,234,.2);padding-top:26px}
 
 .regions{background:#F6EFE4;color:var(--ink);padding:110px 0}
 .regions h2{font-size:clamp(38px,4.6vw,64px);margin-bottom:16px}
 .regions > .wrap > p{font-size:19px;margin-bottom:44px}
 .map{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-.map div{border-radius:20px;padding:22px 18px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;background:#fff}
-.map b{font-family:var(--display);font-size:24px;letter-spacing:-.01em;line-height:1.05}
+.map div{border-radius:6px;border:1px solid var(--line);padding:22px 18px 20px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between;background:#fff}
+.map b{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:-.01em;line-height:1.05}
 .map span{font-size:14px;color:#6d6275}
 .map .free{background:var(--dusk);color:#fff}.map .free span{color:#CFC4F0}
 .help{padding:100px 0}
@@ -61,11 +61,11 @@ footer{color:#CFC4F0}footer .wrap{border-color:rgba(255,255,255,.3)}
 </div></header>
 
 <section class="lift" id="lift">
-  <div class="sun"></div>
+  <div class="sun"></div><div class="grain"></div>
   <canvas id="stage" aria-label="A hot air balloon fires its burner and lifts off. Click to fire the burner."></canvas>
   <svg class="ground" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-    <path fill="#C9785C" d="M0 170 C140 150 220 180 320 160 L346 84 Q362 46 378 84 L398 166 C500 176 560 140 650 156 L676 64 Q692 26 708 64 L726 160 C820 172 900 132 1010 158 L1036 96 Q1052 62 1068 96 L1088 164 C1200 176 1300 144 1440 156 V300 H0Z"/>
-    <path fill="#A85A48" d="M0 226 C200 204 300 236 480 216 L500 176 Q514 152 528 176 L546 222 C700 238 840 206 980 226 L1002 182 Q1016 160 1030 182 L1048 228 C1200 240 1320 214 1440 222 V300 H0Z"/>
+    <path fill="#9C6A6E" opacity=".7" d="M0 170 C140 150 220 180 320 160 L346 84 Q362 46 378 84 L398 166 C500 176 560 140 650 156 L676 64 Q692 26 708 64 L726 160 C820 172 900 132 1010 158 L1036 96 Q1052 62 1068 96 L1088 164 C1200 176 1300 144 1440 156 V300 H0Z"/>
+    <path fill="#6E4A5E" d="M0 226 C200 204 300 236 480 216 L500 176 Q514 152 528 176 L546 222 C700 238 840 206 980 226 L1002 182 Q1016 160 1030 182 L1048 228 C1200 240 1320 214 1440 222 V300 H0Z"/>
     <path fill="#2B2350" d="M0 270 C320 258 600 280 900 266 C1120 256 1300 272 1440 264 V300 H0Z"/>
   </svg>
   <div class="title"><h1>Balloon Baron</h1><p>Cappadocia</p></div>
@@ -119,12 +119,12 @@ footer{color:#CFC4F0}footer .wrap{border-color:rgba(255,255,255,.3)}
 <footer><div class="wrap"><span>© 2026 cud.labs</span><nav><a href="/">cud.labs</a><a href="/sprachsnack/">SprachSnack</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></nav></div></footer>
 
 <script type="module">
-import {THREE,createBalloon,makeRenderer,lights,reduced} from '/balloon.js';
+import {THREE,createBalloon,makeRenderer,lights,reduced,DESIGNS} from '/balloon.js';
 const sec=document.getElementById('lift'),canvas=document.getElementById('stage');
 const r=makeRenderer(canvas),scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,100);
-cam.position.set(0,0,9);lights(scene,'#ffc9a0');
-const b=createBalloon(['#E0473C','#F6C343','#FBFAF4']);scene.add(b);
-const far=[createBalloon(['#2F7A3B','#F2A7BC','#FBFAF4']),createBalloon(['#3E7CC4','#FBFAF4','#E0473C'])];
+cam.position.set(0,0,9);lights(scene,{fog:'#B9807A'});
+const b=createBalloon(DESIGNS.baron);scene.add(b);
+const far=[createBalloon(DESIGNS.ivory),createBalloon(DESIGNS.dusk)];
 far[0].position.set(-5,-1.6,-8);far[1].position.set(6,-2.2,-10);far.forEach(f=>{f.scale.setScalar(.7);scene.add(f)});
 function size(){const w=sec.clientWidth,h=sec.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
