@@ -219,6 +219,9 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
 ::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
+@media (max-width:360px){
+  .nav ul{gap:12px;font-size:13px}.logo{font-size:19px;gap:6px}.logo img{width:26px;height:26px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* playable flight screenshot */

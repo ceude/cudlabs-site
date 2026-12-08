@@ -68,8 +68,9 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 @media (max-width:900px){
   .hero-copy{grid-template-columns:1fr;padding-bottom:110px;gap:28px}
   .bb .wrap,.ss .wrap,.studio .wrap{grid-template-columns:1fr}
-  .cards{height:min(600px,125vw)}.ss .wrap>div:last-child{order:-1}
-  .phones{height:min(600px,125vw)}
+  .cards{height:min(600px,112vw)}.ss .wrap>div:last-child{order:-1}
+  .phones{height:min(600px,112vw)}
+  .bb{padding:120px 0 56px}.ss{padding:64px 0}
   .bb dl{grid-template-columns:repeat(3,auto);gap:4px 24px}
 }
 
@@ -170,7 +171,7 @@ const balloons=spots.map(([d,x,y,z],i)=>{const b=createBalloon(DESIGNS[d]);b.pos
   Object.assign(b.userData,{base:y,phase:i*1.9,spin:(i%2?1:-1)*(.05+i*.012),next:2+i*1.7,lift:0});scene.add(b);return b;});
 let sw=0,sh=0;
 function size(){const w=hero.clientWidth,h=hero.clientHeight;if(w===sw&&h===sh)return;sw=w;sh=h;renderer.setSize(w,h,false);cam.aspect=w/h;
-  const m=w<800;balloons[0].position.x=m?1.7:3.4;balloons[0].userData.base=m?-0.7:.5;balloons[1].position.x=m?-1.8:-0.2;balloons[1].userData.base=m?-2.6:3.4;cam.updateProjectionMatrix();}
+  const m=w<800;balloons[5].visible=!m;balloons[3].visible=w>=1200;balloons[0].position.x=m?1.7:3.4;balloons[0].userData.base=m?-0.7:.5;balloons[1].position.x=m?-1.8:-0.2;balloons[1].userData.base=m?-2.6:3.4;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const ray=new THREE.Raycaster(),v=new THREE.Vector2(),clock=new THREE.Clock();

@@ -61,14 +61,15 @@ dl.stats dd{font-size:13px;color:rgba(246,242,234,.6)}
 .strip img{border-radius:30px;border:7px solid #0E0C1A;box-shadow:0 24px 50px rgba(5,3,20,.45)}
 .strip figcaption{margin-top:12px;font-size:14px;color:rgba(246,242,234,.65)}
 
-.regions .wrap{display:grid;grid-template-columns:1fr 2fr;gap:64px;align-items:start}
+.regions .wrap{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
 .regions h2{font-size:clamp(34px,3.6vw,52px)}
 .regions p{margin-top:14px;font-size:16px;color:rgba(246,242,234,.72)}
-.map{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(246,242,234,.16)}
+.map{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(246,242,234,.16)}
 .map div{padding:20px 16px 0 0}
 .map b{display:block;font-family:var(--display);font-weight:400;font-size:24px;letter-spacing:-.01em;line-height:1.1;margin-bottom:6px}
 .map span{font-size:13px;color:rgba(246,242,234,.6)}
 .map .free b{color:var(--gold)}
+section.help{padding-bottom:0}
 .help .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:center;padding:30px 0;border-block:1px solid rgba(246,242,234,.16)}
 .help h2{font-size:28px;font-weight:400}
 .help .btn{color:var(--ivory)}
@@ -77,7 +78,7 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
   .intro .wrap,.play .wrap,.regions .wrap{grid-template-columns:1fr}
   .play .live-flight{width:100%;max-width:300px;margin:0 auto}
   .feats{grid-template-columns:1fr}
-  .map{grid-template-columns:1fr 1fr}
+  .map{grid-template-columns:repeat(2,minmax(0,1fr))}.map b{font-size:21px}
   dl.stats{grid-template-columns:repeat(2,auto)}
   .hero .copy{justify-content:flex-end;padding-bottom:16vh}
   #pad{height:min(340px,48vh)}.intro .wrap{gap:8px}
@@ -189,7 +190,7 @@ size();addEventListener('resize',size);
 // world units per CSS pixel on a plane at depth z
 const k=z=>2*Math.tan(FOV*Math.PI/360)*(DIST-z)/H;
 // timeline: idle on the ground, three burner pulses with a shudder, lift off, then follow the page down to the next band
-const GROUND=-0.72,HIGH=0.85;let t0=0,clickBurn=0,arrived=false;
+const GROUND=-0.72,HIGH=0.55;let t0=0,clickBurn=0,arrived=false;
 const clock=new THREE.Clock();
 function start(){t0=clock.getElapsedTime();arrived=false;sec.classList.remove('up');requestAnimationFrame(()=>setTimeout(()=>sec.classList.add('up'),900));}
 document.getElementById('again').onclick=e=>{e.stopPropagation();scrollTo({top:0,behavior:'smooth'});start();};
@@ -203,7 +204,7 @@ function frame(){
   // hero pose
   const rise=ease((s-1.9)/3.2);
   const shake=s>.4&&s<1.9?Math.sin(s*60)*.014:0;
-  const mob=W<900,hi=mob?HIGH+.75:HIGH;far.forEach(f=>f.visible=!mob);
+  const mob=W<900,hi=mob?HIGH+.85:HIGH;far.forEach(f=>f.visible=!mob);
   const heroY=GROUND+(hi-GROUND)*rise+(s>5?Math.sin(s*.7)*.12:0);
   // pad pose: centre of the landing area, in world units at z=0
   const pr=pad.getBoundingClientRect(),kk=k(0);
