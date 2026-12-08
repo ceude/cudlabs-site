@@ -35,7 +35,16 @@ section.sec+section.sec{padding-top:0}
 dl.stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:6px 40px;padding-top:22px;border-top:1px solid rgba(246,242,234,.16)}
 dl.stats dt{font-family:var(--display);font-size:30px;font-weight:350;letter-spacing:-.02em}
 dl.stats dd{font-size:13px;color:rgba(246,242,234,.6)}
-#pad{height:min(560px,64vh)}
+#pad{position:relative;height:min(520px,60vh)}
+.intro{position:relative;padding:40px 0 56px!important;
+  background:linear-gradient(180deg,#1F1B36 0%,#231E3C 50%,#1F1B36 100%)}
+#pad::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-6%;height:62%;pointer-events:none;
+  background:radial-gradient(50% 50% at 50% 62%,rgba(226,140,112,.22),rgba(226,140,112,0) 100%)}
+.field{position:absolute;left:-18%;right:-18%;bottom:0;width:136%;height:auto;pointer-events:none;
+  -webkit-mask-image:radial-gradient(52% 120% at 50% 70%,#000 55%,transparent 100%);mask-image:radial-gradient(52% 120% at 50% 70%,#000 55%,transparent 100%)}
+.field .ring{fill:none;stroke:rgba(246,242,234,.38);stroke-width:1.5;stroke-dasharray:7 7;animation:ring 26s linear infinite}
+@keyframes ring{to{stroke-dashoffset:-140}}
+.field text{font:600 11px var(--body);letter-spacing:.04em;fill:rgba(246,242,234,.5)}
 
 .play .wrap{display:grid;grid-template-columns:320px 1fr;gap:72px;align-items:center}
 .play .live-flight{border-radius:40px;overflow:hidden;border:9px solid #0E0C1A;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(5,3,20,.55)}
@@ -71,7 +80,8 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
   .map{grid-template-columns:1fr 1fr}
   dl.stats{grid-template-columns:repeat(2,auto)}
   .hero .copy{justify-content:flex-end;padding-bottom:16vh}
-  #pad{height:min(380px,55vh)}
+  #pad{height:min(340px,48vh)}.intro .wrap{gap:8px}
+  .intro{padding:24px 0 40px!important}
   .sun{left:82%;bottom:9%;width:150px;height:150px;margin-left:-75px}
 }
 
@@ -111,7 +121,15 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
     <p>A hot air balloon tycoon game you can fly yourself. Buy balloons, set your ticket price, sign hotels and tour agencies, and grow a little office into a whole town.</p>
     <dl class="stats"><div><dt>Free</dt><dd>whole Cappadocia campaign</dd></div><div><dt>0</dt><dd>ads or energy timers</dd></div><div><dt>5</dt><dd>skies to win</dd></div><div><dt>7</dt><dd>languages</dd></div></dl>
   </div>
-  <div id="pad" aria-hidden="true"></div>
+  <div id="pad" aria-hidden="true">
+    <svg class="field" viewBox="0 0 600 130">
+      <path fill="#2E2748" d="M0 92 C70 84 120 90 170 86 L186 40 Q196 18 206 40 L220 84 C300 78 360 86 420 82 L432 52 Q440 36 448 52 L458 84 C520 80 560 86 600 84 V130 H0Z"/>
+      <path fill="#28223F" d="M0 106 C150 98 260 108 380 102 C470 98 540 104 600 102 V130 H0Z"/>
+      <ellipse cx="300" cy="104" rx="70" ry="10" fill="rgba(10,8,22,.45)"/>
+      <ellipse class="ring" cx="300" cy="104" rx="92" ry="14"/>
+      <text x="300" y="127" text-anchor="middle">Landing field</text>
+    </svg>
+  </div>
 </div></section>
 
 <section class="sec play"><div class="wrap">
