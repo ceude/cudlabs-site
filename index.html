@@ -48,10 +48,10 @@
 .ss dd{font-size:13px;color:rgba(255,255,255,.65)}
 .ss .btn{color:#fff}.ss .btn.solid{background:#fff;border-color:#fff;color:#1637A6}.ss .btn.solid:hover{background:#F3B41B;border-color:#F3B41B;color:#252A32}
 .cards{position:relative;height:590px}
-.cards img{position:absolute;width:40%;border-radius:26px;box-shadow:0 40px 80px rgba(5,20,80,.4)}
-.cards img:nth-child(1){left:2%;top:50px;transform:rotate(-6deg)}
-.cards img:nth-child(2){left:30%;top:0;z-index:2}
-.cards img:nth-child(3){right:2%;top:60px;transform:rotate(6deg)}
+.cards>*{position:absolute;width:40%;border-radius:26px;box-shadow:0 40px 80px rgba(5,20,80,.4)}
+.cards>*:nth-child(1){left:2%;top:50px;transform:rotate(-6deg)}
+.cards>*:nth-child(2){left:30%;top:0;z-index:2}
+.cards>*:nth-child(3){right:2%;top:60px;transform:rotate(6deg)}
 
 .studio{background:var(--ink);color:var(--ivory);padding:100px 0}
 .studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end}
@@ -118,7 +118,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 <section class="ss" id="sprachsnack"><div class="wrap">
   <div class="cards">
     <img src="/img/ss-repeat.webp" alt="Never forget a word: smart spaced repetition" loading="lazy">
-    <img src="/img/ss-words.webp" alt="3,500+ TELC German words from A1 to B2" loading="lazy">
+    <div class="live-quiz"><img src="/img/ss-words.webp" alt="SprachSnack quiz: what does entspannend mean? Tap an answer." loading="lazy"><span class="cover"></span><button type="button" class="opt" style="top:64.77%">romantic <i>· romantisch</i></button><button type="button" class="opt" style="top:70.00%">the joy, pleasure <i>· die Freude</i></button><button type="button" class="opt" style="top:75.15%" data-ok>relaxing <i>· entspannend</i></button><button type="button" class="opt" style="top:80.38%">dreamlike, fantastic <i>· traumhaft</i></button><button type="button" class="opt" style="top:85.62%">furious, mad (coll.) <i>· stinksauer (ugs.)</i></button><span class="quiz-hint">Try it: what does it mean?</span></div>
     <img src="/img/ss-grammar.webp" alt="Grammar in every word" loading="lazy">
   </div>
   <div>
@@ -145,6 +145,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 
 <script src="/bands.js"></script>
 <script src="/live-phone.js"></script>
+<script src="/live-quiz.js"></script>
 <script type="module">
 import {THREE,createBalloon,makeRenderer,lights,reduced,DESIGNS} from '/balloon.js';
 const canvas=document.getElementById('sky'),hero=canvas.parentElement;
