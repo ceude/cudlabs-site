@@ -14,6 +14,11 @@ grep -vE '^\s*(#|$)' tools/minis.txt | while read -r slug repo; do
   tar -C "_src/$slug" -cf - --exclude ./.git --exclude ./.github --exclude './README*' --exclude '*.py' --exclude '*.sql' \
     --exclude ./supabase --exclude ./scan --exclude ./scripts --exclude ./test.html --exclude ./requirements.txt . \
     | tar -C "_site/mini/$slug" -xf -
+  # cud.labs top bar on every mini app except Ninni (full-screen app)
+  if [ "$slug" != "ninni" ]; then
+    perl -0pi -e 's{(<body\b[^>]*>)}{$1<script src="/mini/cudbar.js"></script>}i' "_site/mini/$slug/index.html"
+    grep -q 'mini/cudbar.js' "_site/mini/$slug/index.html" || { echo "cudbar not inserted in $slug" >&2; exit 1; }
+  fi
 done
 rm -rf _src
 cat _site/mini/versions.txt
