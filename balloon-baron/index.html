@@ -33,6 +33,7 @@ body{background:var(--dusk);color:#F2ECFF}
 .shots{padding:60px 0 120px;overflow-x:auto;scrollbar-width:thin}
 .shots .row{display:flex;gap:22px;padding:0 max(24px,calc((100vw - 1180px)/2))}
 .shots figure{flex:none;width:250px}
+.shots .live-flight{border-radius:34px;overflow:hidden;border:8px solid #0E0C1A;box-shadow:0 24px 50px rgba(8,4,30,.4)}.shots .live-flight img{border:0;border-radius:0;box-shadow:none}
 .shots img{border-radius:34px;border:8px solid #0E0C1A;box-shadow:0 24px 50px rgba(8,4,30,.4)}
 .shots figcaption{margin-top:14px;font-size:15px;color:#CFC4F0}
 
@@ -89,7 +90,7 @@ footer{color:#CFC4F0}footer .wrap{border-color:rgba(255,255,255,.3)}
 
 <section class="shots" aria-label="Screenshots"><div class="row">
   <figure><img src="/img/bb-intro.webp" alt="The opening at sunrise" loading="lazy"><figcaption>Name your company at sunrise.</figcaption></figure>
-  <figure><img src="/img/bb-flight.webp" alt="Flying over the valleys" loading="lazy"><figcaption>Read the wind layers and land soft.</figcaption></figure>
+  <figure><div class="live-flight"><img src="/img/bb-flight.webp" alt="Flying over the valleys. Press the burner button to fire the burner." loading="lazy"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div><figcaption>Hold the burner. Try it.</figcaption></figure>
   <figure><img src="/img/bb-home.webp" alt="The town" loading="lazy"><figcaption>Your office grows into a town.</figcaption></figure>
   <figure><img src="/img/bb-proposal.webp" alt="A marriage proposal flight" loading="lazy"><figcaption>Proposal flights pay extra.</figcaption></figure>
   <figure><img src="/img/bb-hotels.webp" alt="Hotel deals" loading="lazy"><figcaption>Sign deals with hotels.</figcaption></figure>
@@ -176,4 +177,5 @@ function frame(){
 if(reduced){t0=-10;sec.classList.add('up');frame();addEventListener('scroll',frame,{passive:true});}
 else{start();r.setAnimationLoop(frame);}
 </script>
+<script src="/live-phone.js"></script>
 </body></html>

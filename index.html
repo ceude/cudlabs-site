@@ -22,7 +22,7 @@
 .release b{display:block;font-weight:500;font-size:15px}
 .release span{font-size:13px;opacity:.75}
 
-.bb{background:var(--dusk);color:var(--ivory);padding:220px 0 150px;position:relative}
+.bb{background:var(--dusk);color:var(--ivory);padding:150px 0 90px;position:relative}
 .bb .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
 .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:34px;font-size:14px;color:rgba(246,242,234,.7)}
 .eyebrow img{width:52px;height:52px;border-radius:12px}
@@ -32,13 +32,13 @@
 .bb dt{font-family:var(--display);font-size:30px;font-weight:350;letter-spacing:-.02em}
 .bb dd{font-size:13px;color:rgba(246,242,234,.6)}
 .bb .btn{color:var(--ivory)}.bb .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}.bb .btn.solid:hover{background:#fff}
-.phones{position:relative;height:640px}
+.phones{position:relative;height:600px}
 .phone{position:absolute;width:42%;border-radius:38px;overflow:hidden;border:9px solid #0E0C1A;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(5,3,20,.55)}
 .phone:nth-child(1){left:2%;top:80px;transform:rotate(-6deg)}
 .phone:nth-child(2){left:29%;top:0;z-index:2}
 .phone:nth-child(3){right:2%;top:100px;transform:rotate(6deg)}
 
-.ss{background:linear-gradient(160deg,#4A75F3 0%,#2858E7 45%,#1637A6 100%);color:#fff;padding:150px 0;position:relative;overflow:hidden}
+.ss{background:linear-gradient(160deg,#4A75F3 0%,#2858E7 45%,#1637A6 100%);color:#fff;padding:90px 0;position:relative;overflow:hidden}
 .ss .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
 .ss h2{font-size:clamp(46px,5.6vw,86px)}
 .ss p{margin:26px 0 30px;font-size:18px;color:rgba(255,255,255,.82)}
@@ -47,13 +47,13 @@
 .ss dt{font-family:var(--display);font-size:30px;font-weight:350;letter-spacing:-.02em}
 .ss dd{font-size:13px;color:rgba(255,255,255,.65)}
 .ss .btn{color:#fff}.ss .btn.solid{background:#fff;border-color:#fff;color:#1637A6}.ss .btn.solid:hover{background:#F3B41B;border-color:#F3B41B;color:#252A32}
-.cards{position:relative;height:620px}
-.cards img{position:absolute;width:44%;border-radius:26px;box-shadow:0 40px 80px rgba(5,20,80,.4)}
-.cards img:nth-child(1){left:0;top:80px;transform:rotate(-6deg)}
-.cards img:nth-child(2){left:28%;top:0;z-index:2}
-.cards img:nth-child(3){right:0;top:100px;transform:rotate(6deg)}
+.cards{position:relative;height:590px}
+.cards img{position:absolute;width:40%;border-radius:26px;box-shadow:0 40px 80px rgba(5,20,80,.4)}
+.cards img:nth-child(1){left:2%;top:50px;transform:rotate(-6deg)}
+.cards img:nth-child(2){left:30%;top:0;z-index:2}
+.cards img:nth-child(3){right:2%;top:60px;transform:rotate(6deg)}
 
-.studio{background:var(--ink);color:var(--ivory);padding:140px 0}
+.studio{background:var(--ink);color:var(--ivory);padding:100px 0}
 .studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end}
 .studio h2{font-size:clamp(40px,4.8vw,72px);max-width:12ch}
 .studio p{font-size:18px;color:rgba(246,242,234,.75);margin-bottom:30px}
@@ -110,7 +110,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
   </div>
   <div class="phones">
     <img class="phone" src="/img/bb-home.webp" alt="Your balloon company's town at dawn" loading="lazy">
-    <img class="phone" src="/img/bb-flight.webp" alt="Flying a balloon over Cappadocia" loading="lazy">
+    <div class="phone live-flight"><img src="/img/bb-flight.webp" alt="Flying a balloon over Cappadocia. Press the burner button to fire the burner." loading="lazy"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
     <img class="phone" src="/img/bb-winter.webp" alt="The town in winter" loading="lazy">
   </div>
 </div></section>
@@ -144,6 +144,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 </div></footer>
 
 <script src="/bands.js"></script>
+<script src="/live-phone.js"></script>
 <script type="module">
 import {THREE,createBalloon,makeRenderer,lights,reduced,DESIGNS} from '/balloon.js';
 const canvas=document.getElementById('sky'),hero=canvas.parentElement;
