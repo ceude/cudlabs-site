@@ -1,38 +1,185 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CUD Labs · Apps worth chewing on</title>
-<meta name="description" content="CUD Labs is a small independent studio making iOS apps and games: SprachSnack and Balloon Baron: Cappadocia.">
-<link rel="icon" href="/logo.svg"><meta property="og:title" content="CUD Labs"><meta property="og:description" content="Apps worth chewing on.">
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cud.labs · Apps worth chewing on</title>
+<meta name="description" content="cud.labs is a small independent studio making iOS apps and games: Balloon Baron: Cappadocia and SprachSnack.">
+<meta property="og:title" content="cud.labs"><meta property="og:description" content="Apps worth chewing on."><meta property="og:image" content="https://cudlabs.com/img/bb-flight.webp">
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
-:root{--ink:#16181c;--green:#4caf50;--green-d:#2e7d32;--pink:#f2aec0;--cream:#f3f4ee;--muted:#5d6168}
-*{box-sizing:border-box;margin:0}body{font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--cream);color:var(--ink)}
-a{color:inherit}.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{padding:22px 0}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;font-size:24px;letter-spacing:-.02em}.brand img{width:44px}.brand span{color:var(--green-d)}
-nav{float:right;margin-top:-38px;display:flex;gap:22px;font-weight:600;font-size:15px}nav a{text-decoration:none}nav a:hover{color:var(--green-d)}
-.hero{padding:72px 0 88px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
-h1{font-size:clamp(40px,7vw,72px);line-height:1;letter-spacing:-.035em;font-weight:850}h1 em{font-style:normal;color:var(--green-d)}
-.lead{margin-top:20px;font-size:20px;color:var(--muted);max-width:32ch}.hero img{width:100%;max-width:320px;justify-self:center;filter:drop-shadow(0 18px 30px rgba(0,0,0,.12))}
-h2{font-size:32px;letter-spacing:-.02em;margin-bottom:24px}
-.apps{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:80px}
-.app{background:#fff;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 12px 32px rgba(0,0,0,.05)}
-.icon{width:72px;height:72px;border-radius:18px;display:grid;place-items:center;font-size:36px}
-.app h3{font-size:24px;letter-spacing:-.01em}.app p{color:var(--muted)}.tag{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--green-d)}
-.links{margin-top:auto;display:flex;flex-wrap:wrap;gap:10px;padding-top:8px}
-.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:650;font-size:15px;text-decoration:none;border:2px solid var(--ink)}.btn.primary{background:var(--ink);color:#fff}.btn:hover{background:var(--green);border-color:var(--green);color:#fff}
-.band{background:var(--ink);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:64px}.band p{color:#b9bcc2}.band a.btn{border-color:#fff;color:#fff}
-footer{padding:32px 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
-@media(max-width:760px){.hero{grid-template-columns:1fr;padding:40px 0 56px}.hero img{max-width:200px;order:-1}.apps{grid-template-columns:1fr}nav{float:none;margin:12px 0 0}}
-</style></head><body>
-<div class="wrap">
-<header><a class="brand" href="/"><img src="/logo.svg" alt="">cud<span>labs</span></a>
-<nav><a href="#apps">Apps</a><a href="#contact">Contact</a></nav></header>
-<section class="hero"><div><h1>Apps worth <em>chewing on.</em></h1><p class="lead">CUD Labs is a small independent studio making thoughtful iOS apps and games.</p></div><img src="/logo.svg" alt="CUD Labs cow logo"></section>
-<section id="apps"><h2>Our apps</h2><div class="apps">
-<article class="app" id="sprachsnack"><div class="icon" style="background:var(--pink)">🇩🇪</div><span class="tag">Education · iOS</span><h3>SprachSnack: Deutsche Wörter</h3><p>Bite-sized German vocabulary. Quizzes, streaks and progress that keep you learning a few words every day.</p>
-<div class="links"><a class="btn" href="/sprachsnack/privacy.html">Privacy Policy</a><a class="btn" href="mailto:urazdemir@gmail.com?subject=SprachSnack%20support">Support</a></div></article>
-<article class="app" id="balloon-baron"><div class="icon" style="background:#ffe1b8">🎈</div><span class="tag">Game · iOS</span><h3>Balloon Baron: Cappadocia</h3><p>Build a hot-air balloon company over the fairy chimneys of Cappadocia, then take the Grand Tour around the world. No ads, no energy timers.</p>
-<div class="links"><a class="btn primary" href="https://apps.apple.com/app/id6826829538">App Store</a><a class="btn" href="/balloon-baron/privacy-policy.html">Privacy Policy</a><a class="btn" href="/balloon-baron/support.html">Support</a></div></article>
+.hero{position:relative;min-height:100svh;overflow:hidden;
+  background:linear-gradient(180deg,#9CC7EE 0%,#CFE2F1 38%,#FCE3C9 72%,#F9C8A4 100%)}
+#sky{position:absolute;inset:0;width:100%;height:100%}
+.hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:auto;pointer-events:none}
+.hero-copy{position:relative;z-index:3;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:150px;pointer-events:none}
+.hero-copy > *{pointer-events:auto}
+.hero h1{font-size:clamp(56px,10.5vw,152px);line-height:.88;max-width:9ch;color:var(--ink)}
+.hero .sub{margin-top:26px;font-size:21px;max-width:34ch}
+.news{display:inline-flex;align-items:center;gap:14px;margin-bottom:28px;padding:8px 18px 8px 8px;border-radius:999px;background:rgba(251,250,244,.82);backdrop-filter:blur(8px);text-decoration:none;font-weight:600;font-size:15px;width:max-content;max-width:100%}
+.news img{width:34px;height:34px;border-radius:9px}
+.news:hover{background:#fff}
+.hint{position:absolute;right:24px;bottom:120px;z-index:3;font-size:14px;color:rgba(28,26,23,.6)}
+
+/* Balloon Baron feature */
+.bb{background:var(--dusk);color:#F6EFFF;padding:200px 0 140px;margin-top:-140px;position:relative;overflow:hidden}
+.bb .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
+.bb h2{font-size:clamp(44px,6vw,84px);color:#fff}
+.bb .kicker{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+.bb .kicker img{width:64px;height:64px;border-radius:15px}
+.bb .kicker span{font-size:15px;line-height:1.35;color:#CFC4F0}
+.bb p{margin:24px 0 32px;color:#DCD3F5;font-size:19px}
+.bb ul{list-style:none;display:grid;gap:12px;margin:0 0 36px;font-size:17px}
+.bb li{display:flex;gap:12px;align-items:baseline}
+.bb li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--flame);transform:translateY(-2px)}
+.bb .btn{color:#fff}.bb .btn.solid{background:#fff;color:var(--dusk);border-color:#fff}.bb .btn.solid:hover{background:var(--flame);border-color:var(--flame);color:var(--ink)}
+.phones{position:relative;height:620px}
+.phone{position:absolute;width:44%;border-radius:30px;overflow:hidden;border:7px solid #15112b;box-shadow:0 30px 60px rgba(8,4,30,.45)}
+.phone:nth-child(1){left:0;top:70px;transform:rotate(-7deg)}
+.phone:nth-child(2){left:28%;top:0;z-index:2}
+.phone:nth-child(3){right:0;top:90px;transform:rotate(7deg)}
+
+/* SprachSnack feature */
+.ss{background:#F7E7CC;padding:130px 0;position:relative;overflow:hidden}
+.ss .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.ss h2{font-size:clamp(44px,6vw,84px);color:var(--cocoa)}
+.ss p{margin:24px 0 32px;font-size:19px;color:#5b3d2c}
+.ss .words{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.ss .words span{background:#fff;border:2px solid var(--cocoa);border-radius:12px;padding:6px 14px;font-weight:600;color:var(--cocoa)}
+.ss .words span em{font-style:normal;color:#9b7a5e;font-weight:400}
+.ss .btn{color:var(--cocoa)}
+.ss .btn.solid{background:var(--cocoa);border-color:var(--cocoa);color:#fff}
+.wafer-art{width:100%;max-width:520px;justify-self:center;transform:rotate(-8deg)}
+
+/* studio */
+.studio{padding:140px 0 80px}
+.studio .wrap{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.studio img{width:min(260px,40vw)}
+.studio h2{font-size:clamp(38px,4.6vw,64px);max-width:16ch}
+.studio p{margin:20px 0 30px;font-size:19px}
+
+@media (max-width:900px){
+  .bb .wrap,.ss .wrap,.studio .wrap{grid-template-columns:1fr}
+  .phones{height:min(560px,120vw)}
+  .hint{display:none}
+  .hero-copy{padding-bottom:120px}
+}
+</style></head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
+  <ul><li><a href="#balloon-baron">Balloon Baron</a></li><li><a href="#sprachsnack">SprachSnack</a></li><li class="hide-s"><a href="#contact">Contact</a></li></ul>
+</div></header>
+
+<section class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <svg class="hills" viewBox="0 0 1440 260" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#EDB98E" d="M0 150 C120 120 200 160 300 130 L330 70 Q345 40 360 70 L380 140 C460 150 520 110 600 128 L622 60 Q636 30 650 60 L668 126 C760 140 860 100 960 132 L985 80 Q1000 52 1015 80 L1032 138 C1140 150 1260 112 1440 130 V260 H0Z"/>
+    <path fill="#D9946A" d="M0 200 C160 170 260 210 420 186 L440 150 Q452 128 464 150 L480 190 C640 210 760 170 900 196 L922 156 Q936 134 950 156 L968 198 C1120 214 1260 180 1440 192 V260 H0Z"/>
+    <path fill="#FBFAF4" d="M0 236 C300 224 520 244 760 232 C1000 222 1220 240 1440 230 V260 H0Z"/>
+  </svg>
+  <div class="wrap hero-copy">
+    <a class="news" href="/balloon-baron/"><img src="/img/bb-icon.webp" alt="">New: Balloon Baron: Cappadocia is on the App Store</a>
+    <h1>Apps worth chewing on.</h1>
+    <p class="sub">We're cud.labs, a small studio making iOS apps and games you'll want to come back to.</p>
+  </div>
+  <p class="hint" aria-hidden="true">Click a balloon to fire its burner</p>
+</section>
+
+<div class="bands" aria-hidden="true">
+  <div class="band a"><div class="track" data-dir="-1"></div></div>
+  <div class="band b"><div class="track" data-dir="1"></div></div>
+</div>
+
+<section class="bb" id="balloon-baron"><div class="wrap">
+  <div>
+    <div class="kicker"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon"><span>Out now on iPhone and iPad<br>Hot air balloon tycoon game</span></div>
+    <h2>Balloon Baron: Cappadocia</h2>
+    <p>Start at sunrise with one small basket over the fairy chimneys. A few seasons later half the sky is yours, and your company spans four cities.</p>
+    <ul>
+      <li>Fly at dawn yourself: fire the burner, read the wind, land soft.</li>
+      <li>Hire pilots with real personalities and keep rivals from poaching them.</li>
+      <li>No ads, no energy, no waiting. The whole Cappadocia campaign is free.</li>
+    </ul>
+    <div class="btns">
+      <a class="btn solid" href="https://apps.apple.com/app/id6826829538"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+      <a class="btn" href="/balloon-baron/">See the game</a>
+    </div>
+  </div>
+  <div class="phones">
+    <img class="phone" src="/img/bb-home.webp" alt="Your balloon company's town at dawn" loading="lazy">
+    <img class="phone" src="/img/bb-flight.webp" alt="Flying a balloon over Cappadocia" loading="lazy">
+    <img class="phone" src="/img/bb-winter.webp" alt="The town in winter" loading="lazy">
+  </div>
 </div></section>
-<section class="band" id="contact"><div><h2 style="margin:0 0 6px">Say hello</h2><p>Questions, feedback or a bug report? We read every message.</p></div><a class="btn" href="mailto:urazdemir@gmail.com">urazdemir@gmail.com</a></section>
-<footer><span>© 2026 CUD Labs</span><span><a href="/sprachsnack/privacy.html">SprachSnack Privacy</a> · <a href="/balloon-baron/privacy-policy.html">Balloon Baron Privacy</a></span></footer>
-</div></body></html>
+
+<section class="ss" id="sprachsnack"><div class="wrap">
+  <svg class="wafer-art" viewBox="0 0 520 300" role="img" aria-label="A bitten wafer bar">
+    <defs>
+      <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="26" height="26" fill="#E2B06A"/><path d="M0 0H26V26" fill="none" stroke="#C98E43" stroke-width="5"/></pattern>
+      <mask id="bite0"><rect width="520" height="300" fill="#fff"/><circle cx="500" cy="40" r="56" fill="#000"/><circle cx="470" cy="-6" r="44" fill="#000"/><circle cx="522" cy="100" r="34" fill="#000"/></mask>
+    </defs>
+    <g mask="url(#bite0)">
+      <rect x="20" y="70" width="480" height="200" rx="14" fill="#B57A35"/>
+      <rect x="20" y="40" width="480" height="200" rx="14" fill="url(#grid)" stroke="#9E6528" stroke-width="5"/>
+      <g fill="#F7EBD3"><rect x="20" y="246" width="480" height="7"/><rect x="20" y="258" width="480" height="5"/></g>
+    </g>
+    <text x="64" y="160" font-family="Fraunces" font-weight="800" font-size="56" fill="#4A2C1F" opacity=".85">der Snack</text>
+  </svg>
+  <div>
+    <h2>SprachSnack</h2>
+    <p>German vocabulary in small bites. A few new words a day, quick quizzes that stick, and a streak that keeps you coming back for the next one.</p>
+    <div class="words"><span>der Hunger <em>hunger</em></span><span>knusprig <em>crunchy</em></span><span>lernen <em>to learn</em></span><span>die Pause <em>break</em></span></div>
+    <div class="btns"><a class="btn solid" href="/sprachsnack/">Meet SprachSnack</a><a class="btn" href="/sprachsnack/privacy.html">Privacy policy</a></div>
+  </div>
+</div></section>
+
+<section class="studio" id="contact"><div class="wrap">
+  <img src="/logo.svg" alt="The cud.labs cow">
+  <div>
+    <h2>Two apps so far. Plenty more to chew on.</h2>
+    <p>cud.labs is an independent studio. We build small, careful apps without dark patterns. Questions, ideas or a bug to report? Write to us and we'll get back to you.</p>
+    <a class="btn solid" href="mailto:urazdemir@gmail.com">Email urazdemir@gmail.com</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© 2026 cud.labs</span>
+  <nav><a href="/balloon-baron/support.html">Balloon Baron support</a><a href="/balloon-baron/privacy-policy.html">Balloon Baron privacy</a><a href="/sprachsnack/privacy.html">SprachSnack privacy</a></nav>
+</div></footer>
+
+<script src="/bands.js"></script>
+<script type="module">
+import {THREE,createBalloon,makeRenderer,lights,reduced} from '/balloon.js';
+const canvas=document.getElementById('sky'),hero=canvas.parentElement;
+const renderer=makeRenderer(canvas),scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,.1,100);cam.position.set(0,0,12);
+lights(scene);
+const palettes=[['#E0473C','#F6C343','#FBFAF4'],['#2F7A3B','#F2A7BC','#FBFAF4'],['#2B2350','#FF8A2B','#F6C343'],['#3E7CC4','#FBFAF4','#E0473C'],['#F2A7BC','#FBFAF4','#D9708F'],['#F6C343','#E0473C','#2B2350']];
+const spots=[[4.2,.2,0,1.3],[1.4,2.7,-5,.95],[8.2,2.6,-8,.95],[7.6,-1.2,-4,.8],[-5.5,4.2,-13,.9],[12,0.8,-16,1.1]];
+const balloons=spots.map((s,i)=>{const b=createBalloon(palettes[i]);b.position.set(s[0],s[1],s[2]);b.scale.setScalar(s[3]);
+  b.userData.base=s[1];b.userData.phase=i*1.7;b.userData.spin=(i%2?1:-1)*(.12+i*.02);b.userData.next=1+i*1.3;b.userData.lift=0;scene.add(b);return b;});
+function size(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+  cam.position.x=w<800?-1.5:0;cam.updateProjectionMatrix();}
+size();addEventListener('resize',size);
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const ray=new THREE.Raycaster(),v=new THREE.Vector2();
+canvas.parentElement.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=canvas.getBoundingClientRect();
+  v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,cam);
+  const hit=ray.intersectObjects(balloons,true)[0];if(!hit)return;let o=hit.object;while(!balloons.includes(o))o=o.parent;
+  o.userData.burnUntil=clock.elapsedTime+1.4;});
+const clock=new THREE.Clock();let visible=true;
+new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
+function frame(){
+  const t=clock.getElapsedTime(),dt=Math.min(clock.getDelta?.()||.016,.05);
+  for(const b of balloons){const u=b.userData;
+    if(!reduced&&t>u.next){u.burnUntil=t+.7+Math.random()*.8;u.next=t+3+Math.random()*5;}
+    const burning=t<(u.burnUntil||0);u.burn=burning?1:0;
+    u.lift+=((burning?.5:-.12)-u.lift)*.02;
+    b.position.y=u.base+Math.sin(t*.6+u.phase)*.22+u.lift;
+    b.rotation.y=t*u.spin;b.rotation.z=Math.sin(t*.5+u.phase)*.04;
+    u.update(t);}
+  cam.position.y+=(-my*.8-cam.position.y)*.04;cam.rotation.y+=(-mx*.06-cam.rotation.y)*.04;
+  renderer.render(scene,cam);
+}
+if(reduced){frame();}else renderer.setAnimationLoop(()=>{if(visible)frame()});
+</script>
+</body></html>
