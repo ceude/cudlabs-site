@@ -4,8 +4,13 @@
 <title>cud.labs · Apps worth chewing on</title>
 <meta name="description" content="cud.labs is a small independent studio making iOS apps and games: Balloon Baron: Cappadocia and SprachSnack.">
 <meta property="og:title" content="cud.labs"><meta property="og:description" content="Apps worth chewing on."><meta property="og:image" content="https://cudlabs.com/img/bb-flight.webp">
+<meta name="theme-color" content="#2A2547">
+<link rel="preload" href="/fonts/fraunces-latin-5.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/geist-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/balloon.js"><link rel="modulepreload" href="/vendor/three.min.js">
+<script src="/vendor/lenis.min.js" defer></script><script src="/site.js" defer></script>
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
+:root{--nav-bg:rgba(31,27,54,.72);--nav-fg:var(--ivory);--nav-line:rgba(246,242,234,.08)}
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;
   background:linear-gradient(180deg,#2A2547 0%,#5B4A6E 26%,#B98479 52%,#E9B892 72%,#F3D7BC 100%)}
 .hero::after{content:"";position:absolute;left:50%;bottom:-18%;width:120vw;height:60vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,214,160,.75),rgba(255,214,160,0));pointer-events:none;z-index:1}
@@ -17,7 +22,6 @@
 .hero .sub{margin-top:26px;font-size:18px;max-width:36ch;color:rgba(246,242,234,.9);text-shadow:0 1px 18px rgba(60,30,50,.35)}
 .release{align-self:end}
 .release{display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border:1px solid rgba(246,242,234,.35);border-radius:20px;text-decoration:none;background:rgba(31,27,54,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .25s}
-.release:hover{background:rgba(31,27,54,.5)}
 .release img{width:56px;height:56px;border-radius:13px}
 .release b{display:block;font-weight:500;font-size:15px}
 .release span{font-size:13px;opacity:.75}
@@ -31,7 +35,7 @@
 .bb dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin:0 0 40px;padding-top:24px;border-top:1px solid rgba(246,242,234,.16)}
 .bb dt{font-family:var(--display);font-size:30px;font-weight:350;letter-spacing:-.02em}
 .bb dd{font-size:13px;color:rgba(246,242,234,.6)}
-.bb .btn{color:var(--ivory)}.bb .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}.bb .btn.solid:hover{background:#fff}
+.bb .btn{color:var(--ivory)}.bb .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}
 .phones{position:relative;height:600px}
 .phone{position:absolute;width:42%;border-radius:38px;overflow:hidden;border:9px solid #0E0C1A;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(5,3,20,.55)}
 .phone:nth-child(1){left:2%;top:80px;transform:rotate(-6deg)}
@@ -46,7 +50,7 @@
 .ss dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin:0 0 40px;padding-top:24px;border-top:1px solid rgba(255,255,255,.2)}
 .ss dt{font-family:var(--display);font-size:30px;font-weight:350;letter-spacing:-.02em}
 .ss dd{font-size:13px;color:rgba(255,255,255,.65)}
-.ss .btn{color:#fff}.ss .btn.solid{background:#fff;border-color:#fff;color:#1637A6}.ss .btn.solid:hover{background:#F3B41B;border-color:#F3B41B;color:#252A32}
+.ss .btn{color:#fff}.ss .btn.solid{background:#fff;border-color:#fff;color:#1637A6}
 .cards{position:relative;height:590px}
 .cards>*{position:absolute;width:40%;border-radius:26px;box-shadow:0 40px 80px rgba(5,20,80,.4)}
 .cards>*:nth-child(1){left:2%;top:50px;transform:rotate(-6deg)}
@@ -68,12 +72,19 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
   .phones{height:min(600px,125vw)}
   .bb dl{grid-template-columns:repeat(3,auto);gap:4px 24px}
 }
+
+@media (hover:hover) and (pointer:fine){
+.release:hover{background:rgba(31,27,54,.5)}
+.bb .btn.solid:hover{background:#fff}
+.ss .btn.solid:hover{background:#F3B41B;border-color:#F3B41B;color:#252A32}
+}
 </style></head>
 <body>
 <header class="nav on-dark"><div class="wrap">
-  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
+  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="120" height="120" decoding="async"><span>cud<i>.</i>labs</span></a>
   <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li class="hide-s"><a href="#contact">Contact</a></li></ul>
 </div></header>
+<main>
 
 <section class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -88,7 +99,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
       <h1>Apps worth chewing on.</h1>
       <p class="sub">cud.labs is a small independent studio making iOS apps and games with care, and without dark patterns.</p>
     </div>
-    <a class="release" href="/balloon-baron/"><img src="/img/bb-icon.webp" alt=""><div><b>Balloon Baron: Cappadocia</b><span>Out now on the App Store</span></div></a>
+    <a class="release" href="/balloon-baron/"><img src="/img/bb-icon.webp" alt="" width="256" height="256" decoding="async"><div><b>Balloon Baron: Cappadocia</b><span>Out now on the App Store</span></div></a>
   </div>
 </section>
 
@@ -99,7 +110,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 
 <section class="bb" id="balloon-baron"><div class="wrap">
   <div>
-    <div class="eyebrow"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon">New on iPhone and iPad</div>
+    <div class="eyebrow"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon" width="256" height="256" decoding="async">New on iPhone and iPad</div>
     <h2>Balloon Baron: Cappadocia</h2>
     <p>Start at sunrise with one small basket over the fairy chimneys. A few seasons later half the sky is yours, and your company spans four cities. A hot air balloon tycoon game you can fly yourself.</p>
     <dl><div><dt>5</dt><dd>skies to win</dd></div><div><dt>0</dt><dd>ads or energy timers</dd></div><div><dt>7</dt><dd>languages</dd></div></dl>
@@ -109,20 +120,20 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
     </div>
   </div>
   <div class="phones">
-    <img class="phone" src="/img/bb-home.webp" alt="Your balloon company's town at dawn" loading="lazy">
-    <div class="phone live-flight"><img src="/img/bb-flight.webp" alt="Flying a balloon over Cappadocia. Press the burner button to fire the burner." loading="lazy"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
-    <img class="phone" src="/img/bb-winter.webp" alt="The town in winter" loading="lazy">
+    <img class="phone" src="/img/bb-home.webp" alt="Your balloon company's town at dawn" loading="lazy" width="600" height="1300" decoding="async">
+    <div class="phone live-flight"><img src="/img/bb-flight.webp" alt="Flying a balloon over Cappadocia. Press the burner button to fire the burner." loading="lazy" width="600" height="1300" decoding="async"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
+    <img class="phone" src="/img/bb-winter.webp" alt="The town in winter" loading="lazy" width="600" height="1300" decoding="async">
   </div>
 </div></section>
 
 <section class="ss" id="sprachsnack"><div class="wrap">
   <div class="cards">
-    <img src="/img/ss-repeat.webp" alt="Never forget a word: smart spaced repetition" loading="lazy">
-    <div class="live-quiz"><img src="/img/ss-words.webp" alt="SprachSnack quiz: what does entspannend mean? Tap an answer." loading="lazy"><span class="cover"></span><button type="button" class="opt" style="top:64.77%">romantic <i>· romantisch</i></button><button type="button" class="opt" style="top:70.00%">the joy, pleasure <i>· die Freude</i></button><button type="button" class="opt" style="top:75.15%" data-ok>relaxing <i>· entspannend</i></button><button type="button" class="opt" style="top:80.38%">dreamlike, fantastic <i>· traumhaft</i></button><button type="button" class="opt" style="top:85.62%">furious, mad (coll.) <i>· stinksauer (ugs.)</i></button><span class="quiz-hint">Try it: what does it mean?</span></div>
-    <img src="/img/ss-grammar.webp" alt="Grammar in every word" loading="lazy">
+    <img src="/img/ss-repeat.webp" alt="Never forget a word: smart spaced repetition" loading="lazy" width="598" height="1300" decoding="async">
+    <div class="live-quiz"><img src="/img/ss-words.webp" alt="SprachSnack quiz: what does entspannend mean? Tap an answer." loading="lazy" width="598" height="1300" decoding="async"><span class="cover"></span><button type="button" class="opt" style="top:64.77%">romantic <i>· romantisch</i></button><button type="button" class="opt" style="top:70.00%">the joy, pleasure <i>· die Freude</i></button><button type="button" class="opt" style="top:75.15%" data-ok>relaxing <i>· entspannend</i></button><button type="button" class="opt" style="top:80.38%">dreamlike, fantastic <i>· traumhaft</i></button><button type="button" class="opt" style="top:85.62%">furious, mad (coll.) <i>· stinksauer (ugs.)</i></button><span class="quiz-hint">Try it: what does it mean?</span></div>
+    <img src="/img/ss-grammar.webp" alt="Grammar in every word" loading="lazy" width="598" height="1300" decoding="async">
   </div>
   <div>
-    <div class="eyebrow"><img src="/img/ss-icon.webp" alt="SprachSnack app icon">For iPhone · TELC A1 to B2</div>
+    <div class="eyebrow"><img src="/img/ss-icon.webp" alt="SprachSnack app icon" width="256" height="256" decoding="async">For iPhone · TELC A1 to B2</div>
     <h2>SprachSnack</h2>
     <p>Pass your TELC exam with the words that actually come up. Over 3,500 German words, split into islands you conquer a few minutes a day.</p>
     <dl><div><dt>3,500+</dt><dd>TELC words</dd></div><div><dt>A1–B2</dt><dd>all four levels</dd></div><div><dt>7</dt><dd>app languages</dd></div></dl>
@@ -131,13 +142,14 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 </div></section>
 
 <section class="studio" id="contact"><div class="wrap">
-  <div><img class="cow" src="/logo.svg" alt="The cud.labs cow"><h2>Two apps so far. Plenty more to chew on.</h2></div>
+  <div><img class="cow" src="/logo.svg" alt="The cud.labs cow" width="120" height="120" decoding="async"><h2>Two apps so far. Plenty more to chew on.</h2></div>
   <div>
     <p>We build small, careful apps and answer every message ourselves. Questions, ideas or a bug to report? Write to us.</p>
     <a class="btn" href="mailto:support@cudlabs.com">support@cudlabs.com</a>
   </div>
 </div></section>
 
+</main>
 <footer><div class="wrap">
   <span>© 2026 cud.labs</span>
   <nav><a href="/balloon-baron/support.html">Balloon Baron support</a><a href="/balloon-baron/privacy-policy.html">Balloon Baron privacy</a><a href="/sprachsnack/privacy.html">SprachSnack privacy</a></nav>
@@ -156,7 +168,8 @@ lights(scene,{fog:'#C99A8A'});
 const spots=[['baron',3.4,.5,1.5,1],['ivory',-0.2,3.4,-7,1],['dusk',8.5,3.2,-11,1],['rose',-8.5,1.0,-15,1],['sage',13,-0.4,-20,1],['ivory',1.5,4.6,-24,1]];
 const balloons=spots.map(([d,x,y,z],i)=>{const b=createBalloon(DESIGNS[d]);b.position.set(x,y,z);
   Object.assign(b.userData,{base:y,phase:i*1.9,spin:(i%2?1:-1)*(.05+i*.012),next:2+i*1.7,lift:0});scene.add(b);return b;});
-function size(){const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;
+let sw=0,sh=0;
+function size(){const w=hero.clientWidth,h=hero.clientHeight;if(w===sw&&h===sh)return;sw=w;sh=h;renderer.setSize(w,h,false);cam.aspect=w/h;
   const m=w<800;balloons[0].position.x=m?1.7:3.4;balloons[0].userData.base=m?-0.7:.5;balloons[1].position.x=m?-1.8:-0.2;balloons[1].userData.base=m?-2.6:3.4;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});

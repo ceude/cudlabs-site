@@ -4,10 +4,15 @@
 <title>Balloon Baron: Cappadocia · cud.labs</title>
 <meta name="description" content="Balloon Baron: Cappadocia is a hot air balloon tycoon game for iPhone and iPad. Build a balloon company over the fairy chimneys. No ads, no energy, no waiting.">
 <meta property="og:image" content="https://cudlabs.com/img/bb-flight.webp">
+<meta name="theme-color" content="#1F1B36">
+<link rel="preload" href="/fonts/fraunces-latin-5.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/geist-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="/balloon.js"><link rel="modulepreload" href="/vendor/three.min.js">
+<script src="/vendor/lenis.min.js" defer></script><script src="/site.js" defer></script>
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
+:root{--nav-bg:rgba(31,27,54,.72);--nav-fg:var(--ivory);--nav-line:rgba(246,242,234,.08)}
 body{background:var(--dusk);color:var(--ivory)}
-#stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:4;pointer-events:none}
+#stage{position:fixed;left:0;top:0;width:100%;height:100vh;height:100lvh;z-index:4;pointer-events:none}
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;cursor:pointer;
   background:linear-gradient(180deg,#1F1B36 0%,#4A3D66 30%,#A9707A 58%,#E6A784 80%,#F3CDA8 100%)}
 .sun{position:absolute;left:68%;bottom:15%;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:radial-gradient(circle,#FFE9B0 0 42%,rgba(255,200,120,0) 70%);transform:translateY(55%);transition:transform 3.4s cubic-bezier(.2,.7,.2,1)}
@@ -19,9 +24,8 @@ body{background:var(--dusk);color:var(--ivory)}
 .eyebrow img{width:56px;height:56px;border-radius:13px}
 .hero h1{font-size:clamp(54px,8.4vw,124px);line-height:.92;font-weight:340;max-width:8.5ch}
 .hero p{margin:24px 0 30px;font-size:18px;max-width:36ch;color:rgba(246,242,234,.85)}
-.hero .btn{color:var(--ivory)}.hero .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}.hero .btn.solid:hover{background:#fff}
+.hero .btn{color:var(--ivory)}.hero .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}
 .again{position:absolute;right:28px;bottom:22px;z-index:5;background:none;border:0;font:500 13px var(--body);color:rgba(246,242,234,.7);cursor:pointer;padding:8px}
-.again:hover{color:#fff;text-decoration:underline}
 
 section.sec{padding:96px 0}
 section.sec+section.sec{padding-top:0}
@@ -70,13 +74,19 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
   #pad{height:min(380px,55vh)}
   .sun{left:82%;bottom:9%;width:150px;height:150px;margin-left:-75px}
 }
+
+@media (hover:hover) and (pointer:fine){
+.hero .btn.solid:hover{background:#fff}
+.again:hover{color:#fff;text-decoration:underline}
+}
 </style></head>
 <body>
 <canvas id="stage" aria-hidden="true"></canvas>
 <header class="nav on-dark"><div class="wrap">
-  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
+  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="120" height="120" decoding="async"><span>cud<i>.</i>labs</span></a>
   <ul><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="support.html">Support</a></li><li class="hide-s"><a href="privacy-policy.html">Privacy</a></li></ul>
 </div></header>
+<main>
 
 <section class="hero" id="lift" aria-label="A hot air balloon fires its burner and lifts off. Click the sky to fire the burner.">
   <div class="sun"></div>
@@ -87,7 +97,7 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
   </svg>
   <div class="grain"></div>
   <div class="wrap copy">
-    <div class="eyebrow"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon">New on iPhone and iPad</div>
+    <div class="eyebrow"><img src="/img/bb-icon.webp" alt="Balloon Baron app icon" width="256" height="256" decoding="async">New on iPhone and iPad</div>
     <h1>Balloon Baron: Cappadocia</h1>
     <p>Start at sunrise with one small basket over the fairy chimneys. A few seasons later, half the sky is yours.</p>
     <div class="btns"><a class="btn solid" href="https://apps.apple.com/app/id6826829538"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a></div>
@@ -105,7 +115,7 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
 </div></section>
 
 <section class="sec play"><div class="wrap">
-  <div class="live-flight"><img src="/img/bb-flight.webp" alt="Flying over Cappadocia. Hold the burner button to climb." loading="lazy"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
+  <div class="live-flight"><img src="/img/bb-flight.webp" alt="Flying over Cappadocia. Hold the burner button to climb." loading="lazy" width="600" height="1300" decoding="async"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
   <div>
     <h2>Hold the burner. Watch it climb.</h2>
     <p class="lead">Each wind layer blows a different way. Climb into the one you need, drop out of it on time and set the basket down on the field.</p>
@@ -119,11 +129,11 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
 </div></section>
 
 <section class="sec strip" aria-label="Screenshots"><div class="row">
-  <figure><img src="/img/bb-intro.webp" alt="The opening at sunrise" loading="lazy"><figcaption>Name your company at sunrise.</figcaption></figure>
-  <figure><img src="/img/bb-home.webp" alt="The town" loading="lazy"><figcaption>Your office grows into a town.</figcaption></figure>
-  <figure><img src="/img/bb-proposal.webp" alt="A marriage proposal flight" loading="lazy"><figcaption>Proposal flights pay extra.</figcaption></figure>
-  <figure><img src="/img/bb-hotels.webp" alt="Hotel deals" loading="lazy"><figcaption>Sign deals with hotels.</figcaption></figure>
-  <figure><img src="/img/bb-winter.webp" alt="The town in winter" loading="lazy"><figcaption>Seasons change the sky.</figcaption></figure>
+  <figure><img src="/img/bb-intro.webp" alt="The opening at sunrise" loading="lazy" width="600" height="1300" decoding="async"><figcaption>Name your company at sunrise.</figcaption></figure>
+  <figure><img src="/img/bb-home.webp" alt="The town" loading="lazy" width="600" height="1300" decoding="async"><figcaption>Your office grows into a town.</figcaption></figure>
+  <figure><img src="/img/bb-proposal.webp" alt="A marriage proposal flight" loading="lazy" width="600" height="1300" decoding="async"><figcaption>Proposal flights pay extra.</figcaption></figure>
+  <figure><img src="/img/bb-hotels.webp" alt="Hotel deals" loading="lazy" width="600" height="1300" decoding="async"><figcaption>Sign deals with hotels.</figcaption></figure>
+  <figure><img src="/img/bb-winter.webp" alt="The town in winter" loading="lazy" width="600" height="1300" decoding="async"><figcaption>Seasons change the sky.</figcaption></figure>
 </div></section>
 
 <section class="sec regions"><div class="wrap">
@@ -142,6 +152,7 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
   <div class="btns"><a class="btn" href="support.html">Get support</a><a class="btn" href="privacy-policy.html">Privacy policy</a></div>
 </div></section>
 
+</main>
 <footer><div class="wrap"><span>© 2026 cud.labs</span><nav><a href="/">cud.labs</a><a href="/sprachsnack/">SprachSnack</a><a href="support.html">Support</a><a href="privacy-policy.html">Privacy</a></nav></div></footer>
 <script src="/live-phone.js"></script>
 <script type="module">
@@ -154,7 +165,8 @@ const b=createBalloon(DESIGNS.baron);scene.add(b);
 const far=[createBalloon(DESIGNS.ivory),createBalloon(DESIGNS.dusk)];
 const farBase=[[1.2,-14],[7.5,-9]];far.forEach((f,i)=>{f.scale.setScalar(.7);f.position.set(farBase[i][0],-1.8,farBase[i][1]);scene.add(f)});
 let W=1,H=1;
-function size(){W=innerWidth;H=innerHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();}
+// the canvas is 100lvh tall, so a phone's toolbar sliding in and out does not resize it mid-scroll
+function size(){const w=canvas.clientWidth,h=canvas.clientHeight;if(w===W&&h===H)return;W=w;H=h;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();}
 size();addEventListener('resize',size);
 // world units per CSS pixel on a plane at depth z
 const k=z=>2*Math.tan(FOV*Math.PI/360)*(DIST-z)/H;
@@ -194,8 +206,8 @@ function frame(){
     f.position.y=-1.8+ease((s-2.6-i*.6)/4)*(2.6+i*.8)+Math.sin(t*.6+i)*.1+sy*k(z);
     f.rotation.y=t*.2*(i?1:-1);f.userData.burn=Math.sin(t*1.3+i*2)>.9?1:0;f.userData.update(t)});
   // hide once the balloon has scrolled well out of view
-  const sb=H/2-b.position.y/kk;canvas.style.visibility=sb<-H*.6?'hidden':'visible';
-  r.render(scene,cam);
+  const sb=H/2-b.position.y/kk,off=sb<-H*.6;canvas.style.visibility=off?'hidden':'visible';
+  if(!off)r.render(scene,cam);
 }
 if(reduced){t0=-10;sec.classList.add('up');frame();addEventListener('scroll',frame,{passive:true});}
 else{start();r.setAnimationLoop(frame);}

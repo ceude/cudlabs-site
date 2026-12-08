@@ -3,6 +3,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mini · cud.labs</title>
 <meta name="description" content="cud.labs mini: hızlı yapılıp her gün kullanılan küçük web uygulamaları.">
+<meta name="theme-color" content="#FBF9F4">
+<link rel="preload" href="/fonts/fraunces-latin-5.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/geist-latin-7.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/vendor/lenis.min.js" defer></script><script src="/site.js" defer></script>
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
 body{background:var(--paper)}
@@ -16,14 +19,10 @@ body{background:var(--paper)}
 .menu a{position:relative;flex:1;display:flex;flex-direction:column;gap:12px;padding:30px 28px 26px;border-radius:20px;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .3s}
 .menu a::before{content:"";position:absolute;inset:0;background:var(--c);z-index:-1;transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .menu a::after{content:"";position:absolute;left:28px;right:28px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--c)}
-.menu a:hover,.menu a:focus-visible{color:#fff;border-color:var(--c);transform:translateY(-3px)}
-.menu a:hover::before,.menu a:focus-visible::before{transform:none}
-.menu a:hover .desc,.menu a:hover .cat,.menu a:hover .path,.menu a:focus-visible .desc,.menu a:focus-visible .cat,.menu a:focus-visible .path{color:rgba(255,255,255,.85)}
 .name{font-family:var(--display);font-size:32px;font-weight:400;letter-spacing:-.025em;line-height:1.05;font-variation-settings:'SOFT' 30,'opsz' 144;overflow-wrap:anywhere}
 .cat{order:-1;font-size:13px;color:var(--c);font-weight:500;transition:color .3s}
 .desc{font-size:15.5px;color:#4b4a52;line-height:1.55;flex:1}
 .path{font-size:13px;color:#8a8992;padding-top:14px;border-top:1px solid var(--line)}
-.menu a:hover .path{border-color:rgba(255,255,255,.3)}
 .note{padding:48px 0 90px;font-size:15px;color:#6b6a72}
 .note a{color:inherit}
 @media (max-width:980px){
@@ -31,15 +30,22 @@ body{background:var(--paper)}
   .menu{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:620px){.menu{grid-template-columns:1fr}}
+
+@media (hover:hover) and (pointer:fine){
+.menu a:hover,.menu a:focus-visible{color:#fff;border-color:var(--c);transform:translateY(-3px)}
+.menu a:hover::before,.menu a:focus-visible::before{transform:none}
+.menu a:hover .desc,.menu a:hover .cat,.menu a:hover .path,.menu a:focus-visible .desc,.menu a:focus-visible .cat,.menu a:focus-visible .path{color:rgba(255,255,255,.85)}
+.menu a:hover .path{border-color:rgba(255,255,255,.3)}
+}
 </style></head>
 <body>
 <header class="nav"><div class="wrap">
-  <a class="logo" href="/" aria-label="cud.labs ana sayfa"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
+  <a class="logo" href="/" aria-label="cud.labs ana sayfa"><img src="/logo.svg" alt="" width="120" height="120" decoding="async"><span>cud<i>.</i>labs</span></a>
   <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li></ul>
 </div></header>
 <main>
 <section class="top"><div class="wrap">
-  <h1>mini<img src="/logo.svg" alt=""></h1>
+  <h1>mini<img src="/logo.svg" alt="" width="120" height="120" decoding="async"></h1>
   <p>Hızlı yapılıp her gün kullanılan küçük şeyler. Tahmin oyunları, takip panoları, hesaplayıcılar. Kurulum yok, tarayıcıda açılır.</p>
 </div></section>
 <div class="wrap">

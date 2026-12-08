@@ -1,4 +1,4 @@
-import * as THREE from './vendor/three.module.min.js';
+import * as THREE from './vendor/three.min.js';
 export { THREE };
 export const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
