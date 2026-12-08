@@ -2,7 +2,7 @@
 <html lang="tr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>mini · cud.labs</title>
-<meta name="description" content="cud.labs mini: bir akşamda yapılıp her gün kullanılan küçük web uygulamaları.">
+<meta name="description" content="cud.labs mini: hızlı yapılıp her gün kullanılan küçük web uygulamaları.">
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
 body{background:var(--paper)}
@@ -11,27 +11,26 @@ body{background:var(--paper)}
 .top h1{font-size:clamp(96px,17vw,250px);line-height:.8;font-weight:300;letter-spacing:-.05em}
 .top h1 img{display:inline-block;width:.42em;height:.42em;vertical-align:.08em;margin-left:.06em}
 .top p{font-size:19px;max-width:34ch;color:#4b4a52;padding-bottom:14px}
-.menu{list-style:none;border-top:1px solid var(--ink)}
-.menu li{border-bottom:1px solid var(--line)}
-.menu a{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) 170px minmax(0,1.3fr) 210px;gap:28px;align-items:baseline;padding:30px 0;text-decoration:none;isolation:isolate}
-.menu a::before{content:"";position:absolute;inset:0 -28px;background:var(--c);z-index:-1;transform:scaleY(0);transform-origin:bottom;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.menu a:hover::before,.menu a:focus-visible::before{transform:scaleY(1)}
-.menu a:hover,.menu a:focus-visible{color:#fff}
-.menu a:hover .desc,.menu a:hover .cat,.menu a:hover .path{color:rgba(255,255,255,.82)}
-.name{display:flex;align-items:baseline;gap:.35em;min-width:0;overflow-wrap:anywhere;font-family:var(--display);font-size:clamp(30px,3.4vw,46px);font-weight:380;letter-spacing:-.025em;line-height:1.05;font-variation-settings:'SOFT' 30,'opsz' 144}
-.name::before{content:"";flex:none;width:.32em;height:.32em;border-radius:50%;background:var(--c);transform:translateY(-.12em);transition:background .3s}
-.menu a:hover .name::before{background:#fff}
-.cat{font-size:14px;color:#6b6a72}
-.desc{font-size:16px;color:#4b4a52;line-height:1.55}
-.path{font-size:13px;color:#8a8992;text-align:right;font-variant-numeric:tabular-nums}
-.note{padding:56px 0 90px;font-size:15px;color:#6b6a72}
+.menu{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.menu li{display:flex}
+.menu a{position:relative;flex:1;display:flex;flex-direction:column;gap:12px;padding:30px 28px 26px;border-radius:20px;background:#fff;border:1px solid var(--line);text-decoration:none;overflow:hidden;isolation:isolate;transition:color .3s,border-color .3s,transform .3s}
+.menu a::before{content:"";position:absolute;inset:0;background:var(--c);z-index:-1;transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.menu a::after{content:"";position:absolute;left:28px;right:28px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--c)}
+.menu a:hover,.menu a:focus-visible{color:#fff;border-color:var(--c);transform:translateY(-3px)}
+.menu a:hover::before,.menu a:focus-visible::before{transform:none}
+.menu a:hover .desc,.menu a:hover .cat,.menu a:hover .path,.menu a:focus-visible .desc,.menu a:focus-visible .cat,.menu a:focus-visible .path{color:rgba(255,255,255,.85)}
+.name{font-family:var(--display);font-size:32px;font-weight:400;letter-spacing:-.025em;line-height:1.05;font-variation-settings:'SOFT' 30,'opsz' 144;overflow-wrap:anywhere}
+.cat{order:-1;font-size:13px;color:var(--c);font-weight:500;transition:color .3s}
+.desc{font-size:15.5px;color:#4b4a52;line-height:1.55;flex:1}
+.path{font-size:13px;color:#8a8992;padding-top:14px;border-top:1px solid var(--line)}
+.menu a:hover .path{border-color:rgba(255,255,255,.3)}
+.note{padding:48px 0 90px;font-size:15px;color:#6b6a72}
 .note a{color:inherit}
 @media (max-width:980px){
   .top .wrap{grid-template-columns:1fr}
-  .menu a{grid-template-columns:1fr;gap:6px;padding:26px 0}
-  .path{text-align:left}
-  .menu a::before{inset:0 -20px}
+  .menu{grid-template-columns:repeat(2,1fr)}
 }
+@media (max-width:620px){.menu{grid-template-columns:1fr}}
 </style></head>
 <body>
 <header class="nav"><div class="wrap">
@@ -41,7 +40,7 @@ body{background:var(--paper)}
 <main>
 <section class="top"><div class="wrap">
   <h1>mini<img src="/logo.svg" alt=""></h1>
-  <p>Bir akşamda yapılıp her gün kullanılan küçük şeyler. Tahmin oyunları, takip panoları, hesaplayıcılar. Kurulum yok, tarayıcıda açılır.</p>
+  <p>Hızlı yapılıp her gün kullanılan küçük şeyler. Tahmin oyunları, takip panoları, hesaplayıcılar. Kurulum yok, tarayıcıda açılır.</p>
 </div></section>
 <div class="wrap">
 <ul class="menu">
