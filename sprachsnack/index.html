@@ -2,94 +2,153 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SprachSnack: Deutsche Wörter · cud.labs</title>
-<meta name="description" content="SprachSnack teaches German vocabulary in small bites: a few new words a day, quick quizzes and streaks. For iPhone.">
+<meta name="description" content="SprachSnack: 3,500+ TELC German words from A1 to B2, a few minutes a day. Spaced repetition, full grammar for every word, streaks and a league. For iPhone.">
+<meta property="og:image" content="https://cudlabs.com/img/ss-words.webp">
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
-body{background:var(--ivory);color:var(--cocoa)}
-.bite{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:110px 24px 80px}
-.stage{position:relative;width:min(720px,92vw);cursor:pointer}
-.stage svg{width:100%;height:auto;overflow:visible;transform:rotate(-6deg)}
+:root{--blue:#2858E7;--blue-l:#4A75F3;--blue-d:#1637A6;--gold:#F3B41B;--black:#252A32;--red:#D9322E}
+body{background:var(--ivory);color:var(--black)}
+.bite{position:relative;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:120px 28px 90px;color:#fff;
+  background:radial-gradient(120% 80% at 30% 20%,var(--blue-l) 0%,var(--blue) 45%,var(--blue-d) 100%)}
+.bite .grain{mix-blend-mode:overlay;opacity:.12}
+.inner{position:relative;z-index:3;display:grid;justify-items:center;text-align:center}
+.stage{width:min(640px,88vw);cursor:pointer}
+.stage svg{width:100%;height:auto;overflow:visible;transform:rotate(-8deg);filter:drop-shadow(0 40px 50px rgba(5,20,80,.45))}
 .bm{transform-box:fill-box;transform-origin:center;transform:scale(0)}
-.crumb{position:absolute;border-radius:3px;pointer-events:none}
-.hello{text-align:center;margin-top:28px}
-.hello h1{font-size:clamp(60px,11vw,160px);font-weight:340;color:var(--cocoa);line-height:.9;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
-.hello p{font-size:21px;margin:18px auto 0;max-width:30ch;opacity:0;transition:opacity .8s ease .3s}
-.done .hello h1{opacity:1;transform:none}.done .hello p{opacity:1}
-.again{margin-top:22px;background:none;border:0;font:500 15px var(--body);color:#8a6a52;cursor:pointer;padding:8px 12px;opacity:0;transition:opacity .6s ease .8s}
-.done .again{opacity:1}.again:hover{text-decoration:underline;color:var(--cocoa)}
+.crumb{position:absolute;border-radius:2px;pointer-events:none;z-index:4}
+.hello h1{margin-top:34px;font-size:clamp(64px,11vw,164px);font-weight:340;line-height:.9;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
+.hello p{font-size:20px;margin:22px auto 30px;max-width:34ch;color:rgba(255,255,255,.85);opacity:0;transition:opacity .8s ease .3s}
+.hello .btns{justify-content:center;opacity:0;transition:opacity .8s ease .5s}
+.done .hello h1{opacity:1;transform:none}.done .hello p,.done .hello .btns{opacity:1}
+.hello .btn{color:#fff}.hello .btn.solid{background:#fff;border-color:#fff;color:var(--blue-d)}.hello .btn.solid:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.again{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);z-index:3;background:none;border:0;font:500 14px var(--body);color:rgba(255,255,255,.7);cursor:pointer;padding:8px 12px}
+.again:hover{color:#fff;text-decoration:underline}
 
-.how{padding:80px 0 110px}
-.how .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.card{border-top:1px solid rgba(59,36,24,.2);padding:28px 0 0}
-.card h3{font-size:32px;font-weight:380;margin-bottom:12px}
-.card p{color:#5b3d2c}
-.flash{display:block;margin-bottom:18px;font-family:var(--display);font-style:italic;font-weight:400;font-size:20px;color:var(--caramel)}
-.deck{background:var(--cocoa);color:#F7E7CC;padding:110px 0}
-.deck .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.deck h2{font-size:clamp(40px,5vw,72px);color:#fff}
-.deck p{margin-top:20px;font-size:19px}
-.quiz{background:var(--paper);color:var(--cocoa);border-radius:8px;padding:36px}
-.quiz .q{font-family:var(--display);font-size:46px;font-weight:400;margin-bottom:6px}
-.quiz small{display:block;margin-bottom:22px;color:#8a6a52;font-size:15px}
-.quiz button{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 18px;border-radius:999px;border:1px solid rgba(59,36,24,.35);background:transparent;font:500 17px var(--body);color:var(--cocoa);cursor:pointer;transition:background .2s,color .2s}
-.quiz button:hover{background:#F7E7CC}
-.quiz button.right{background:var(--grass);border-color:var(--grass);color:#fff}
-.quiz button.wrong{background:var(--muzzle);border-color:var(--muzzle-d)}
-.quiz .msg{margin-top:16px;min-height:1.6em;font-weight:600}
-.get{padding:110px 0}
-.get .wrap{display:flex;flex-wrap:wrap;gap:28px 56px;justify-content:space-between;align-items:center}
-.get h2{font-size:clamp(38px,4.6vw,64px);max-width:14ch}
-.get .btn{color:var(--cocoa)}.get .btn.solid{background:var(--cocoa);border-color:var(--cocoa);color:#fff}
-footer .wrap{border-color:var(--cocoa)}
-@media (max-width:900px){.how .wrap,.deck .wrap{grid-template-columns:1fr}}
+.how{padding:130px 0 70px}
+.how h2{font-size:clamp(40px,5vw,72px);max-width:15ch;margin-bottom:56px}
+.how .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.how .cols div{border-top:1px solid var(--line);padding-top:24px}
+.how h3{font-size:30px;font-weight:380;margin-bottom:10px}
+.how .n{display:block;font-family:var(--display);font-style:italic;font-size:19px;color:var(--blue);margin-bottom:14px}
+.how p{color:#555a63}
+
+.gallery{padding:40px 0 130px;overflow-x:auto;scrollbar-width:thin}
+.gallery .row{display:flex;gap:20px;padding:0 max(28px,calc((100vw - 1200px)/2))}
+.gallery img{flex:none;width:260px;border-radius:26px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 50px rgba(30,40,80,.12)}
+
+.word{background:var(--blue-d);color:#fff;padding:130px 0}
+.word .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.word h2{font-size:clamp(40px,5vw,72px)}
+.word p{margin-top:22px;font-size:18px;color:rgba(255,255,255,.8)}
+.card{background:var(--ivory);color:var(--black);border-radius:10px;padding:36px 36px 30px}
+.card .head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.card .art{font-family:var(--display);font-size:28px;color:#2E9E5B}
+.card .w{font-family:var(--display);font-size:52px;font-weight:420;letter-spacing:-.02em}
+.card .en{color:#6b7078;margin-bottom:24px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;padding:20px 0;border-block:1px solid var(--line);font-size:16px}
+.card dt{color:#6b7078}.card dd b{font-weight:600}
+.card blockquote{margin-top:20px;font-family:var(--display);font-size:22px;line-height:1.3}
+.card blockquote small{display:block;margin-top:8px;font:400 15px var(--body);color:#6b7078}
+
+.deck{padding:130px 0}
+.deck .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.deck h2{font-size:clamp(40px,5vw,72px)}
+.deck p{margin-top:20px;font-size:18px;color:#555a63}
+.quiz{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:36px}
+.quiz .q{font-family:var(--display);font-size:46px;font-weight:400;margin-bottom:4px}
+.quiz small{display:block;margin-bottom:22px;color:#6b7078;font-size:15px}
+.quiz button{display:block;width:100%;text-align:left;margin-top:10px;padding:14px 20px;border-radius:999px;border:1px solid rgba(37,42,50,.25);background:transparent;font:500 17px var(--body);color:var(--black);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.quiz button:hover{background:rgba(40,88,231,.06)}
+.quiz button.right{background:#2E9E5B;border-color:#2E9E5B;color:#fff}
+.quiz button.wrong{background:#FBE3E2;border-color:var(--red)}
+.quiz .msg{margin-top:16px;min-height:1.6em;font-weight:500}
+
+.get{background:var(--blue);color:#fff;padding:120px 0}
+.get .wrap{display:flex;flex-wrap:wrap;gap:32px 56px;justify-content:space-between;align-items:end}
+.get h2{font-size:clamp(40px,5vw,72px);max-width:13ch}
+.get p{margin-top:18px;color:rgba(255,255,255,.8)}
+.get .btn{color:#fff}.get .btn.solid{background:#fff;border-color:#fff;color:var(--blue-d)}
+body>footer{background:var(--blue);color:#fff}body>footer .wrap{border-color:rgba(255,255,255,.25)}
+@media (max-width:900px){.how .cols,.word .wrap,.deck .wrap{grid-template-columns:1fr}.gallery img{width:210px}}
 </style></head>
 <body>
-<header class="nav"><div class="wrap">
+<header class="nav on-dark"><div class="wrap">
   <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt=""><span>cud<i>.</i>labs</span></a>
   <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="privacy.html">Privacy</a></li><li class="hide-s"><a href="mailto:urazdemir@gmail.com?subject=SprachSnack">Support</a></li></ul>
 </div></header>
 
 <section class="bite" id="bite">
-  <div>
-  <div class="stage" id="stage" role="img" aria-label="A wafer bar with a German word on it gets bitten three times">
-    <svg viewBox="0 0 640 330">
-      <defs>
-        <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="28" fill="#E2B06A"/><path d="M0 0H28V28" fill="none" stroke="#C98E43" stroke-width="5"/></pattern>
-        <mask id="m" maskUnits="userSpaceOnUse" x="-50" y="-50" width="740" height="430"><rect x="-50" y="-50" width="740" height="430" fill="#fff"/>
-          <g id="b1"><circle class="bm" cx="628" cy="54" r="62"/><circle class="bm" cx="596" cy="4" r="46"/><circle class="bm" cx="648" cy="118" r="38"/></g>
-          <g id="b2"><circle class="bm" cx="560" cy="300" r="56"/><circle class="bm" cx="612" cy="318" r="48"/><circle class="bm" cx="520" cy="338" r="40"/></g>
-          <g id="b3"><circle class="bm" cx="650" cy="200" r="74"/><circle class="bm" cx="590" cy="172" r="40"/></g>
-        </mask>
-      </defs>
-      <g mask="url(#m)">
-        <rect x="20" y="78" width="600" height="230" rx="16" fill="#B57A35"/>
-        <rect x="20" y="44" width="600" height="230" rx="16" fill="url(#grid)" />
-        <g fill="#F7EBD3"><rect x="20" y="282" width="600" height="8"/><rect x="20" y="296" width="600" height="6"/></g>
-        <text x="80" y="186" font-family="Fraunces" font-weight="500" font-size="76" fill="#4A2C1F" opacity=".88">der Snack</text>
-      </g>
-    </svg>
+  <div class="grain"></div>
+  <div class="inner">
+    <div class="stage" id="stage" role="img" aria-label="A wafer in the colours of the German flag gets bitten three times">
+      <svg viewBox="0 0 640 330">
+        <defs>
+          <pattern id="waf" width="30" height="30" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H30V30" fill="none" stroke="#000" stroke-opacity=".22" stroke-width="5"/><path d="M2 2H28" stroke="#fff" stroke-opacity=".12" stroke-width="2"/></pattern>
+          <clipPath id="face"><rect x="20" y="30" width="600" height="240" rx="18"/></clipPath>
+          <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>
+          <mask id="m" maskUnits="userSpaceOnUse" x="-60" y="-60" width="760" height="450"><rect x="-60" y="-60" width="760" height="450" fill="#fff"/>
+            <g id="b1"><circle class="bm" cx="628" cy="44" r="62"/><circle class="bm" cx="590" cy="-6" r="46"/><circle class="bm" cx="650" cy="110" r="38"/></g>
+            <g id="b2"><circle class="bm" cx="566" cy="300" r="56"/><circle class="bm" cx="618" cy="314" r="48"/><circle class="bm" cx="522" cy="336" r="38"/></g>
+            <g id="b3"><circle class="bm" cx="652" cy="196" r="76"/><circle class="bm" cx="594" cy="168" r="40"/></g>
+          </mask>
+        </defs>
+        <g mask="url(#m)">
+          <g transform="translate(0 30)"><rect x="20" y="30" width="600" height="240" rx="18" fill="#8A6410"/>
+            <g clip-path="url(#face)"><rect x="20" y="30" width="600" height="80" fill="#111"/><rect x="20" y="110" width="600" height="80" fill="#8E1C19"/><rect x="20" y="190" width="600" height="80" fill="#9C7208"/></g></g>
+          <g clip-path="url(#face)">
+            <rect x="20" y="30" width="600" height="80" fill="#2B2F36"/><rect x="20" y="110" width="600" height="80" fill="#DD2C28"/><rect x="20" y="190" width="600" height="80" fill="#F3B41B"/>
+            <rect x="20" y="30" width="600" height="240" fill="url(#waf)"/><rect x="20" y="30" width="600" height="240" fill="url(#sheen)"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="hello"><h1>SprachSnack</h1><p>Pass your TELC exam with the words that actually come up. 3,500+ German words, A1 to B2, a few minutes a day.</p>
+      <div class="btns"><a class="btn solid" href="https://apps.apple.com/app/id6755360072"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a></div></div>
   </div>
-  <div class="hello"><h1>SprachSnack</h1><p>German vocabulary in small bites.</p><button class="again" id="again" type="button">Take another bite</button></div>
-  </div>
+  <button class="again" id="again" type="button">Take another bite</button>
 </section>
 
 <section class="how"><div class="wrap">
-  <div class="card"><span class="flash">der Bissen</span><h3>A few words a day</h3><p>Each day brings a short set of new German words with their article, meaning and an example sentence. Small enough to finish on the bus.</p></div>
-  <div class="card"><span class="flash">das Quiz</span><h3>Quizzes that stick</h3><p>Quick rounds bring back the words you're about to forget, so they move from "I've seen that" to "I know that".</p></div>
-  <div class="card"><span class="flash">die Serie</span><h3>A streak to keep</h3><p>Your progress syncs across sessions. Keep the streak going and watch the word count climb.</p></div>
+  <h2>Small bites. Words that stay.</h2>
+  <div class="cols">
+    <div><span class="n">Three right answers</span><h3>Then it sits</h3><p>Answer a word correctly three times and it's yours. Each island of words takes only a few minutes a day.</p></div>
+    <div><span class="n">Spaced repetition</span><h3>Back before you forget</h3><p>Tricky words come back right before they slip away, so they move from "seen it" to "know it".</p></div>
+    <div><span class="n">Your mistakes</span><h3>Turned into wins</h3><p>Every wrong answer is collected automatically, ready for a focused review session.</p></div>
+  </div>
+</div></section>
+
+<section class="gallery" aria-label="Screenshots"><div class="row">
+  <img src="/img/ss-words.webp" alt="3,500+ TELC German words from A1 to B2" loading="lazy">
+  <img src="/img/ss-repeat.webp" alt="Never forget a word: smart spaced repetition" loading="lazy">
+  <img src="/img/ss-play.webp" alt="Learn German by playing: quick quizzes, combos and rewards" loading="lazy">
+  <img src="/img/ss-grammar.webp" alt="Grammar in every word: articles, plurals and example sentences" loading="lazy">
+  <img src="/img/ss-mistakes.webp" alt="Turn mistakes into wins: review tricky words" loading="lazy">
+  <img src="/img/ss-path.webp" alt="Your path to the TELC exam, island by island" loading="lazy">
+  <img src="/img/ss-league.webp" alt="Compete with learners in the league and chat in German" loading="lazy">
+  <img src="/img/ss-habit.webp" alt="Build a daily habit with streaks and goals" loading="lazy">
+</div></section>
+
+<section class="word"><div class="wrap">
+  <div><h2>Every word, fully explained.</h2><p>The article with its colour code, plural, accusative and dative, past forms for verbs, and an example sentence with its translation. All of it searchable in the built-in dictionary.</p></div>
+  <div class="card" aria-label="Example word card">
+    <div class="head"><span class="art">das</span><span class="w">Ergebnis</span></div>
+    <div class="en">the result · B1</div>
+    <dl><dt>Plural</dt><dd><b>die</b> Ergebnisse</dd><dt>Accusative</dt><dd><b>das</b> Ergebnis</dd><dt>Dative</dt><dd><b>dem</b> Ergebnis</dd></dl>
+    <blockquote>„Das Ergebnis des Spiels war sehr knapp.“<small>The result of the game was very close.</small></blockquote>
+  </div>
 </div></section>
 
 <section class="deck"><div class="wrap">
   <div><h2>Try a bite.</h2><p>This is what a SprachSnack round feels like. Pick the English meaning.</p></div>
-  <div class="quiz" id="quiz"><div class="q">knusprig</div><small>adjective</small>
-    <button type="button">soft</button><button type="button" data-ok>crunchy</button><button type="button">sweet</button>
+  <div class="quiz" id="quiz"><div class="q">entspannend</div><small>adjective · B1</small>
+    <button type="button">romantic</button><button type="button">the joy, pleasure</button><button type="button" data-ok>relaxing</button><button type="button">furious, mad</button>
     <div class="msg" aria-live="polite"></div></div>
 </div></section>
 
 <section class="get"><div class="wrap">
-  <h2>Learn German one snack at a time.</h2>
+  <div><h2>Learn German one snack at a time.</h2><p>No account needed. Your progress is saved automatically.<br>App in Turkish, English, French, Spanish, Polish, Russian and Ukrainian.</p></div>
   <div class="btns">
-    <a class="btn solid" href="https://apps.apple.com/app/id6755360072" id="store"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+    <a class="btn solid" href="https://apps.apple.com/app/id6755360072"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
     <a class="btn" href="privacy.html">Privacy policy</a>
   </div>
 </div></section>
@@ -100,35 +159,33 @@ footer .wrap{border-color:var(--cocoa)}
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sec=document.getElementById('bite'),stage=document.getElementById('stage');
 const groups=['b1','b2','b3'].map(id=>[...document.querySelectorAll('#'+id+' .bm')]);
-const crumbColors=['#E2B06A','#C98E43','#B57A35','#F7EBD3'];
+const crumbColors=['#2B2F36','#DD2C28','#F3B41B','#F3B41B'];
 function crumbs(g){
-  const r=stage.getBoundingClientRect(),sr=sec.getBoundingClientRect();
-  const c=g[0].getBoundingClientRect();
-  for(let i=0;i<16;i++){const d=document.createElement('span');d.className='crumb';const s=4+Math.random()*9;
+  const sr=sec.getBoundingClientRect(),c=g[0].getBoundingClientRect();
+  for(let i=0;i<18;i++){const d=document.createElement('span');d.className='crumb';const s=4+Math.random()*9;
     Object.assign(d.style,{width:s+'px',height:s*.8+'px',background:crumbColors[i%4],left:(c.left-sr.left+c.width*Math.random())+'px',top:(c.top-sr.top+c.height*Math.random())+'px'});
     sec.appendChild(d);
-    const dx=(Math.random()-.3)*160,dy=200+Math.random()*260;
-    d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.3,0,.8,1)'}).onfinish=()=>d.remove();}
+    const dx=(Math.random()-.3)*170,dy=220+Math.random()*280;
+    d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.3,0,.8,1)'}).onfinish=()=>d.remove();}
 }
 function bite(i){
   groups[i].forEach((c,k)=>c.animate([{transform:'scale(0)'},{transform:'scale(1.08)'},{transform:'scale(1)'}],{duration:260,delay:k*40,easing:'cubic-bezier(.2,.9,.3,1.3)',fill:'forwards'}));
-  stage.animate([{transform:'translate(0,0)'},{transform:'translate(-6px,4px) rotate(-1deg)'},{transform:'translate(0,0)'}],{duration:240,delay:60});
+  stage.animate([{transform:'translate(0,0)'},{transform:'translate(-7px,5px) rotate(-1deg)'},{transform:'translate(0,0)'}],{duration:240,delay:60});
   setTimeout(()=>crumbs(groups[i]),120);
 }
 let timers=[];
 function run(){
   timers.forEach(clearTimeout);timers=[];sec.classList.remove('done');
-  groups.flat().forEach(c=>{c.getAnimations().forEach(a=>a.cancel());});
+  groups.flat().forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
   [700,1350,2000].forEach((ms,i)=>timers.push(setTimeout(()=>bite(i),ms)));
   timers.push(setTimeout(()=>sec.classList.add('done'),2350));
 }
 if(reduced){groups.flat().forEach(c=>c.style.transform='scale(1)');sec.classList.add('done');}
 else{run();document.getElementById('again').onclick=run;stage.onclick=run;}
-
 document.querySelectorAll('#quiz button').forEach(b=>b.onclick=()=>{
   const ok=b.hasAttribute('data-ok');document.querySelectorAll('#quiz button').forEach(x=>x.classList.remove('right','wrong'));
   b.classList.add(ok?'right':'wrong');
-  document.querySelector('#quiz .msg').textContent=ok?'Richtig! Knusprig means crunchy, like a good wafer.':'Not quite. Try another one.';
+  document.querySelector('#quiz .msg').textContent=ok?'Richtig! Entspannend means relaxing. Two more right answers and it sits.':'Not quite. Try another one.';
 });
 </script>
 </body></html>
