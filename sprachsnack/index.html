@@ -38,15 +38,19 @@ section.sec{padding:96px 0}
 .pts h3{font-size:22px;font-weight:400;margin-bottom:4px}
 .pts p{color:#555a63;font-size:15.5px}
 
-.gallery{overflow-x:auto;scrollbar-width:thin;padding-top:0!important}
-.gallery .row{display:flex;gap:18px;padding:0 max(28px,calc((100vw - 1200px)/2)) 10px}
-.gallery img{flex:none;width:230px;border-radius:26px;box-shadow:0 1px 0 rgba(0,0,0,.04),0 20px 40px rgba(30,40,80,.12)}
-
-.word{background:var(--blue-d);color:#fff}
-.word .wrap{display:grid;grid-template-columns:1fr 280px 1.1fr;gap:56px;align-items:center}
+.deep{background:radial-gradient(90% 60% at 50% 0%,#2448C8 0%,#122C8C 45%,#0C1F66 100%);color:#fff;padding-bottom:110px!important}
+.ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 40px;margin-bottom:40px}
+.ghead h2{font-size:clamp(36px,3.8vw,56px)}
+.ghead p{color:rgba(255,255,255,.72);font-size:17px}
+.gallery{overflow-x:auto;scrollbar-width:none;cursor:grab}
+.gallery::-webkit-scrollbar{display:none}
+.gallery .row{display:flex;gap:22px;padding:10px max(28px,calc((100vw - 1200px)/2)) 50px;width:max-content}
+.gallery img{flex:none;width:250px;border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 30px 60px rgba(3,10,50,.55);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.gallery img:hover{transform:translateY(-8px)}
+.word{display:grid;grid-template-columns:1fr 280px 1.1fr;gap:56px;align-items:center;margin-top:70px;padding-top:70px;border-top:1px solid rgba(255,255,255,.14)}
 .word h2{font-size:clamp(36px,3.8vw,56px)}
 .word p{margin-top:18px;font-size:17px;color:rgba(255,255,255,.8)}
-.word .shot{border-radius:28px;box-shadow:0 40px 70px rgba(5,10,50,.45)}
+.word .shot{border-radius:28px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px rgba(3,10,50,.55)}
 .card{background:var(--ivory);color:var(--black);border-radius:16px;padding:30px 30px 26px;box-shadow:0 30px 60px rgba(5,10,50,.35)}
 .card .head{display:flex;align-items:baseline;gap:12px}
 .card .art{font-family:var(--display);font-size:24px;color:#2E9E5B}
@@ -61,15 +65,15 @@ section.sec{padding:96px 0}
 .get h2{font-size:30px;font-weight:400}
 .get p{margin-top:6px;color:#6b7078;font-size:15px}
 .get .btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}.get .btn.solid:hover{background:var(--blue-d);border-color:var(--blue-d)}
-@media (max-width:1000px){.word .wrap{grid-template-columns:1fr 1fr}.word .wrap>div:first-child{grid-column:1/-1}}
+@media (max-width:1000px){.word{grid-template-columns:1fr 1fr}.word>div:first-child{grid-column:1/-1}}
 @media (max-width:900px){
   .hero{padding:120px 0 72px}.hero .wrap,.how .wrap{grid-template-columns:1fr}
   .stage{max-width:460px;width:100%;margin:0 auto;order:-1}
   .how .live-quiz{width:100%;max-width:300px;margin:0 auto}
   .pts>div{grid-template-columns:1fr;gap:4px}
-  .gallery img{width:200px}
+  .gallery img{width:210px}
 }
-@media (max-width:640px){.word .wrap{grid-template-columns:1fr}.word .shot{max-width:260px;margin:0 auto}}
+@media (max-width:640px){.word{grid-template-columns:1fr}.word .shot{max-width:260px;margin:0 auto}}
 </style></head>
 <body>
 <header class="nav on-dark"><div class="wrap">
@@ -126,16 +130,18 @@ section.sec{padding:96px 0}
   </div>
 </div></section>
 
-<section class="sec gallery" aria-label="Screenshots"><div class="row">
+
+
+<section class="sec deep"><div class="wrap ghead"><h2>Inside the app</h2><p>Islands, streaks, a league and a review list for every mistake.</p></div>
+<div class="gallery" aria-label="Screenshots"><div class="row">
   <img src="/img/ss-repeat.webp" alt="Never forget a word: smart spaced repetition" loading="lazy">
   <img src="/img/ss-play.webp" alt="Learn German by playing: quick quizzes, combos and rewards" loading="lazy">
   <img src="/img/ss-mistakes.webp" alt="Turn mistakes into wins: review tricky words" loading="lazy">
   <img src="/img/ss-path.webp" alt="Your path to the TELC exam, island by island" loading="lazy">
   <img src="/img/ss-league.webp" alt="Compete with learners in the league and chat in German" loading="lazy">
   <img src="/img/ss-habit.webp" alt="Build a daily habit with streaks and goals" loading="lazy">
-</div></section>
-
-<section class="sec word"><div class="wrap">
+</div></div>
+<div class="wrap word">
   <div><h2>Every word, fully explained.</h2><p>Article with its colour code, plural, accusative and dative, past forms for verbs and an example sentence. All searchable in the built-in dictionary.</p></div>
   <img class="shot" src="/img/ss-grammar.webp" alt="Grammar in every word: articles, plurals and example sentences" loading="lazy">
   <div class="card" aria-label="Example word card">
@@ -159,12 +165,15 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sec=document.getElementById('bite'),stage=document.getElementById('stage'),tip=document.getElementById('tip');
 const groups=['b1','b2','b3'].map(id=>[...document.querySelectorAll('#'+id+' .bm')]);
 const crumbColors=['#2B2F36','#DD2C28','#F3B41B','#F3B41B'];
+const svgEl=stage.querySelector('svg');
 function crumbs(g){
-  const sr=sec.getBoundingClientRect(),c=g[0].getBoundingClientRect();
-  for(let i=0;i<18;i++){const d=document.createElement('span');d.className='crumb';const s=4+Math.random()*9;
-    Object.assign(d.style,{width:s+'px',height:s*.8+'px',background:crumbColors[i%4],left:(c.left-sr.left+c.width*Math.random())+'px',top:(c.top-sr.top+c.height*Math.random())+'px'});
+  const sr=sec.getBoundingClientRect(),m=svgEl.getScreenCTM(),pt=svgEl.createSVGPoint();
+  for(let i=0;i<22;i++){const c=g[i%g.length],r=+c.getAttribute('r'),a=Math.random()*Math.PI*2;
+    pt.x=+c.getAttribute('cx')+Math.cos(a)*r*.95;pt.y=+c.getAttribute('cy')+Math.sin(a)*r*.95;const q=pt.matrixTransform(m);
+    const d=document.createElement('span');d.className='crumb';const s=4+Math.random()*9;
+    Object.assign(d.style,{width:s+'px',height:s*.8+'px',background:crumbColors[i%4],left:(q.x-sr.left)+'px',top:(q.y-sr.top)+'px'});
     sec.appendChild(d);
-    const dx=(Math.random()-.3)*170,dy=220+Math.random()*280;
+    const dx=(Math.random()-.2)*160,dy=200+Math.random()*260;
     d.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${dx}px,${dy}px) rotate(${Math.random()*540}deg)`,opacity:0}],{duration:900+Math.random()*700,easing:'cubic-bezier(.3,0,.8,1)'}).onfinish=()=>d.remove();}
 }
 let n=0;
@@ -176,6 +185,11 @@ function bite(){
   n++;tip.textContent=n<3?'Another bite':'All gone. Click for a new one';
 }
 stage.addEventListener('click',bite);
+const gal=document.querySelector('.gallery');let gx=null,gs=0;
+gal.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;gx=e.clientX;gs=gal.scrollLeft;gal.style.cursor='grabbing'});
+addEventListener('pointermove',e=>{if(gx!==null)gal.scrollLeft=gs-(e.clientX-gx)});
+addEventListener('pointerup',()=>{gx=null;gal.style.cursor=''});
+gal.addEventListener('dragstart',e=>e.preventDefault());
 stage.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bite();}});
 if(reduced)show(0,true),n=1,tip.textContent='Another bite';else setTimeout(bite,900);
 </script>
