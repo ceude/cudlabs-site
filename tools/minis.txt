@@ -1,0 +1,8 @@
+# slug        repo
+CL           ceude/CL
+worldcup     ceude/worldcup
+borsa-pano   ceude/borsa-pano
+ninni        ceude/ninni
+HHBahn       ceude/HHBahn
+izin         ceude/izin
+usdtry       ceude/usdtry

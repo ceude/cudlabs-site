@@ -1,0 +1,54 @@
+name: Deploy cudlabs.com
+
+# Rebuilds the site with fresh copies of the mini apps.
+# - push: changes to this repo
+# - repository_dispatch "mini-updated": sent by a mini app repo after it changes
+# - schedule: safety net; skips the deploy when no mini app changed
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [mini-updated]
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build site and copy mini apps
+        run: tools/build.sh
+      - name: Anything new?
+        id: diff
+        run: |
+          if [ "${{ github.event_name }}" != "schedule" ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          live=$(curl -fsS https://cudlabs.com/mini/versions.txt || true)
+          if [ "$live" = "$(cat _site/mini/versions.txt)" ]; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
