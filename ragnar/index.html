@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Ragnar: Samsung ve LG televizyonlar için yeni nesil oynatıcı</title>
-<meta name="description" content="Ragnar, 2023 ve sonrası Samsung (Tizen) ve LG (webOS) televizyonlar için hızlı, sade ve şık bir IPTV oynatıcısı. Canlı TV, rehber, diziler, filmler ve Ambient mod.">
+<title>Ragnar: the new generation player for Samsung and LG TVs</title>
+<meta name="description" content="Ragnar is a fast, quiet IPTV player for Samsung (Tizen) and LG (webOS) TVs from 2023 on. Live TV, guide, series, films and Ambient mode.">
 <meta name="theme-color" content="#0a0d12">
 <meta property="og:title" content="Ragnar: New Generation TV">
 <meta property="og:description" content="A fast, quiet IPTV player for Samsung and LG TVs from 2023 on.">
@@ -13,6 +13,7 @@
 <link rel="preload" href="/ragnar/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ragnar/fonts/manrope-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ragnar/ragnar.css">
+<script>(function(){var l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('rg-lang-site')}catch(e){}if(l==='tr'){var r=document.documentElement;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait')},1500)}})()</script>
 <style>
 body{background:
   radial-gradient(1100px 700px at 88% -8%,#f0b23a1c,transparent 60%),
@@ -25,7 +26,7 @@ body{background:
 
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(24px,6vh,72px) 0 clamp(24px,4vh,48px)}
-.hero h1{font:500 clamp(46px,6.3vw,92px)/.96 var(--fo);text-transform:uppercase;letter-spacing:.005em;margin:22px 0 22px;text-wrap:balance}
+.hero h1{font:500 clamp(46px,6.3vw,92px)/1.02 var(--fo);text-transform:uppercase;letter-spacing:.005em;margin:22px 0 22px;text-wrap:balance}
 .hero h1 em{font-style:normal;color:var(--acc)}
 .lead{color:#c9ccd2;font-size:clamp(16px,1.35vw,18px);max-width:34em;margin:0 0 30px;text-wrap:pretty}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
@@ -57,7 +58,7 @@ body{background:
 
 section{padding:clamp(48px,7vw,96px) 0}
 .hd{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4vw,44px);flex-wrap:wrap}
-h2{font:500 clamp(34px,4.2vw,56px)/1 var(--fo);text-transform:uppercase;margin:14px 0 0;letter-spacing:.005em;text-wrap:balance}
+h2{font:500 clamp(34px,4.2vw,56px)/1.06 var(--fo);text-transform:uppercase;margin:18px 0 0;letter-spacing:.005em;text-wrap:balance}
 .hd p{color:var(--mut);max-width:30em;margin:0}
 
 /* features: cards take TV focus on hover, like the app */
@@ -139,7 +140,7 @@ footer a:hover{color:var(--tx)}
 </style>
 </head>
 <body>
-<a class="skip" href="#main" data-t="skip">İçeriğe geç</a>
+<a class="skip" href="#main" data-t="skip">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="helm" viewBox="0 0 200 270"><path fill="#e0a028" d="M95 10C66 14 44 40 38 86L36 104L95 113Z"/><path fill="#c98a1c" d="M105 10C134 14 156 40 162 86L164 104L105 113Z"/><path fill="#f2b84a" d="M96 3L104 3L109 113L104 160L100 170L96 160L91 113Z"/><path fill="#e0a028" d="M35 109L90 119L90 137L75 147L49 142L35 127Z"/><path fill="#000" d="M49 121L88 130L83 137L54 130Z"/><path fill="#c98a1c" d="M165 109L110 119L110 137L125 147L151 142L165 127Z"/><path fill="#000" d="M151 121L112 130L117 137L146 130Z"/><path fill="#e0a028" d="M33 131L49 146L57 198L51 208L39 186L31 147Z"/><path fill="#c98a1c" d="M167 131L151 146L143 198L149 208L161 186L169 147Z"/><path fill="#f2b84a" d="M62 157L90 148L100 157L110 148L138 157L129 180L110 164L100 170L90 164L71 180Z"/><path fill="#e0a028" d="M59 173L76 171L81 228L68 240Z"/><path fill="#e0a028" d="M80 174L92 176L94 252L83 239Z"/><path fill="#f2b84a" d="M96 177L104 177L104 258L100 268L96 258Z"/><path fill="#c98a1c" d="M108 176L120 174L117 239L106 252Z"/><path fill="#c98a1c" d="M124 171L141 173L132 240L119 228Z"/></symbol>
   <symbol id="ok" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -150,7 +151,7 @@ footer a:hover{color:var(--tx)}
   <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
   <nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tr" aria-pressed="true">TR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
-    <a class="btn btn-gold go" href="/ragnar/payment/" data-t="navPay">Aboneliği uzat</a>
+    <a class="btn btn-gold go" href="/ragnar/payment/" data-t="navPay">Extend subscription</a>
   </nav>
 </header>
 
@@ -158,19 +159,19 @@ footer a:hover{color:var(--tx)}
   <div class="wrap hero">
     <div>
       <div class="eyebrow" lang="en">New Generation TV</div>
-      <h1 data-t="h1">İzlemenin <em>yeni</em> nesli.</h1>
-      <p class="lead" data-t="lead">Ragnar, Samsung ve LG akıllı televizyonlar için hızlı, sade ve şık bir IPTV oynatıcısı. Listeni telefonundan ekle; canlı yayınlar, rehber, diziler ve filmler tek kumandada.</p>
+      <h1 data-t="h1">The <em>new</em> generation of TV.</h1>
+      <p class="lead" data-t="lead">Ragnar is a fast, quiet and beautiful IPTV player for Samsung and LG smart TVs. Add your list from your phone; live channels, the guide, series and films, all on one remote.</p>
       <div class="cta">
-        <a class="btn btn-gold" href="/ragnar/payment/" data-t="ctaPay">Aboneliği uzat</a>
-        <a class="btn btn-ghost" href="#features" data-t="ctaMore">Neler var?</a>
+        <a class="btn btn-gold" href="/ragnar/payment/" data-t="ctaPay">Extend subscription</a>
+        <a class="btn btn-ghost" href="#features" data-t="ctaMore">What’s inside</a>
       </div>
       <div class="devs">
-        <span><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="devS"><b>Samsung</b> Tizen, 2023 ve sonrası</span></span>
-        <span><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="devL"><b>LG</b> webOS, 2023 ve sonrası</span></span>
+        <span><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="devS"><b>Samsung</b> Tizen, 2023 and later</span></span>
+        <span><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="devL"><b>LG</b> webOS, 2023 and later</span></span>
       </div>
     </div>
 
-    <figure class="tv" aria-label="Ragnar Ambient modu: saat, hava durumu ve tablo" data-ta="tvAria" style="margin:0">
+    <figure class="tv" aria-label="Ragnar Ambient mode: clock, weather and a painting" data-ta="tvAria" style="margin:0">
       <div class="glow"></div>
       <div class="set"><div class="scr">
         <img class="on" src="/ragnar/img/theninthwave.webp" alt="" width="1280" height="845" fetchpriority="high" data-cap="Dokuzuncu Dalga|Ivan Aivazovsky, 1850" data-cap-en="The Ninth Wave|Ivan Aivazovsky, 1850">
@@ -180,8 +181,8 @@ footer a:hover{color:var(--tx)}
         <div class="amb" aria-hidden="true">
           <div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div>
           <div class="bt">
-            <div><div class="clk tnum" id="clk">21:47</div><div class="dt" id="dt">Salı, 8 Aralık</div><div class="wx"><i></i><span data-t="wx">Parçalı bulutlu, 12°</span></div></div>
-            <div class="cap" id="cap"><b>Dokuzuncu Dalga</b>Ivan Aivazovsky, 1850</div>
+            <div><div class="clk tnum" id="clk">21:47</div><div class="dt" id="dt">Tuesday 8 December</div><div class="wx"><i></i><span data-t="wx">Partly cloudy, 12°</span></div></div>
+            <div class="cap" id="cap"><b>The Ninth Wave</b>Ivan Aivazovsky, 1850</div>
           </div>
         </div>
       </div></div>
@@ -191,57 +192,57 @@ footer a:hover{color:var(--tx)}
 
   <section id="features" class="wrap" aria-labelledby="fh">
     <div class="hd">
-      <div><div class="eyebrow" data-t="fEy">Özellikler</div><h2 id="fh" data-t="fH">Kumandaya göre tasarlandı.</h2></div>
-      <p data-t="fP">Her ekran on adım öteden okunur, her tuş tek bir şey yapar. Ragnar hızlı açılır ve yolundan çekilir.</p>
+      <div><div class="eyebrow" data-t="fEy">Features</div><h2 id="fh" data-t="fH">Designed for the remote.</h2></div>
+      <p data-t="fP">Every screen reads from across the room and every key does one thing. Ragnar opens fast and stays out of your way.</p>
     </div>
     <div class="grid">
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M8 2.5l4 2.5 4-2.5M6 21h12"/></svg><h3 data-t="c1h">Canlı TV ve rehber</h3><p data-t="c1p">Kanallar arasında anında geçiş. Şu an ve sırada ne var, yayın akışında tek bakışta.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 8.5v7l5.5-3.5z"/></svg><h3 data-t="c2h">Diziler ve filmler</h3><p data-t="c2p">Kaldığın yerden devam et. Sezonlar, bölümler ve altyazılar düzenli ve hazır.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M21 10.5l-5-.5M18 19l-3.5-4.5M6 19l3.5-4.5M3 10.5l5-.5"/></svg><h3 data-t="c3h">Maç günü</h3><p data-t="c3p">Takımını seç; maçın saati, rakibi ve yayınlandığı kanal tek kartta.</p></article>
-      <article class="card big" tabindex="0"><img src="/ragnar/img/viewofcollioure.webp" alt="" width="1280" height="1053" loading="lazy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.4"/></svg><h3 data-t="c4h">Ambient mod</h3><p data-t="c4p">Televizyon kararmaz, sanata döner: saat, hava durumu, takvim ve müzelerden tablolar. Salonun en güzel köşesi olur.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M9.5 7h2v2h-2zM12.5 7h2v2h-2zM9.5 10h2v2h-2z"/></svg><h3 data-t="c5h">Telefonla bağlan</h3><p data-t="c5p">Ekrandaki QR’ı okut, listeni telefondan gir. Kumandayla şifre yazmak yok.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.6 4.5 4.4"/></svg><h3 data-t="c6h">Profiller</h3><p data-t="c6p">Herkesin favorileri, son izlenenleri ve ayarları kendine.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l12-3.5 1.5 5L4.5 13.5z"/><path d="M16 7.5l4.5-1.5v6L17 10.5"/><path d="M7 13v3.5H4"/></svg><h3 data-t="c7h">Kameralar ve radyo</h3><p data-t="c7p">Ev kameraların ve sevdiğin radyolar aynı uygulamada, aynı kumandada.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><h3 data-t="c8h">Hızlı ve hafif</h3><p data-t="c8p">2023 ve sonrası Samsung ve LG modellerine göre ayarlandı. Açılır açılmaz izlemeye başla.</p></article>
+      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M8 2.5l4 2.5 4-2.5M6 21h12"/></svg><h3 data-t="c1h">Live TV and guide</h3><p data-t="c1p">Instant channel switching. What’s on now and next, at a glance in the guide.</p></article>
+      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 8.5v7l5.5-3.5z"/></svg><h3 data-t="c2h">Series and films</h3><p data-t="c2p">Pick up where you left off. Seasons, episodes and subtitles, neatly in place.</p></article>
+      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M21 10.5l-5-.5M18 19l-3.5-4.5M6 19l3.5-4.5M3 10.5l5-.5"/></svg><h3 data-t="c3h">Match day</h3><p data-t="c3p">Pick your team; kick-off time, opponent and channel on a single card.</p></article>
+      <article class="card big" tabindex="0"><img src="/ragnar/img/viewofcollioure.webp" alt="" width="1280" height="1053" loading="lazy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.4"/></svg><h3 data-t="c4h">Ambient mode</h3><p data-t="c4p">Your TV doesn’t go black, it turns into art: clock, weather, calendar and paintings from great museums.</p></article>
+      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M9.5 7h2v2h-2zM12.5 7h2v2h-2zM9.5 10h2v2h-2z"/></svg><h3 data-t="c5h">Connect with your phone</h3><p data-t="c5p">Scan the QR on screen and enter your list on your phone. No typing passwords with a remote.</p></article>
+      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.6 4.5 4.4"/></svg><h3 data-t="c6h">Profiles</h3><p data-t="c6p">Everyone keeps their own favourites, recently watched and settings.</p></article>
+      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l12-3.5 1.5 5L4.5 13.5z"/><path d="M16 7.5l4.5-1.5v6L17 10.5"/><path d="M7 13v3.5H4"/></svg><h3 data-t="c7h">Cameras and radio</h3><p data-t="c7p">Your home cameras and favourite stations in the same app, on the same remote.</p></article>
+      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><h3 data-t="c8h">Fast and light</h3><p data-t="c8p">Tuned for Samsung and LG models from 2023 on. Press play the moment it opens.</p></article>
     </div>
   </section>
 
   <section class="wrap pair" aria-labelledby="ph">
     <div class="mini" aria-hidden="true"><div class="in">
-      <div class="l"><b>RAGNAR</b><small data-t="mTv">Telefonla bağlan</small><div class="code tnum">482 917</div></div>
+      <div class="l"><b>RAGNAR</b><small data-t="mTv">Connect with your phone</small><div class="code tnum">482 917</div></div>
       <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" id="qr"></svg></div>
     </div></div>
     <div>
-      <div class="eyebrow" data-t="pEy">Kurulum</div>
-      <h2 id="ph" data-t="pH">Üç adımda hazır.</h2>
+      <div class="eyebrow" data-t="pEy">Setup</div>
+      <h2 id="ph" data-t="pH">Ready in three steps.</h2>
       <ol class="steps">
-        <li><span class="n">01</span><b data-t="s1h">Ragnar’ı televizyonuna kur</b><p data-t="s1p">Samsung Apps ve LG Content Store’da çok yakında.</p></li>
-        <li><span class="n">02</span><b data-t="s2h">QR’ı telefonla okut</b><p data-t="s2p">Listeni telefonundan ekle. Bilgilerin yalnızca televizyonunda saklanır.</p></li>
-        <li><span class="n">03</span><b data-t="s3h">Arkana yaslan</b><p data-t="s3p">Kanallar, rehber ve arşivin saniyeler içinde hazır.</p></li>
+        <li><span class="n">01</span><b data-t="s1h">Install Ragnar on your TV</b><p data-t="s1p">Coming soon to Samsung Apps and LG Content Store.</p></li>
+        <li><span class="n">02</span><b data-t="s2h">Scan the QR with your phone</b><p data-t="s2p">Add your list from your phone. Your details are stored only on your TV.</p></li>
+        <li><span class="n">03</span><b data-t="s3h">Sit back</b><p data-t="s3p">Channels, guide and library ready in seconds.</p></li>
       </ol>
     </div>
   </section>
 
   <section class="wrap plan" id="plan" aria-labelledby="prh">
     <div>
-      <div class="eyebrow" data-t="prEy">Abonelik</div>
-      <h2 id="prh" data-t="prH">Tek paket.<br>Bütün yıl.</h2>
-      <p class="lead" style="margin-top:20px" data-t="prP">Gizli ücret yok, kademeli paket yok. Televizyonundaki QR’ı okut ya da kodu gir, aboneliğini bir dakikada uzat.</p>
+      <div class="eyebrow" data-t="prEy">Subscription</div>
+      <h2 id="prh" data-t="prH">One plan.<br>All year.</h2>
+      <p class="lead" style="margin-top:20px" data-t="prP">No hidden fees, no tiers. Scan the QR on your TV or enter its code and extend your subscription in a minute.</p>
     </div>
     <div class="price">
-      <div class="row"><span class="nm" data-t="plN">Yıllık paket</span><span class="tag" data-t="plT">12 ay</span></div>
-      <div class="amt"><b class="tnum">0.00</b><span>EUR</span><i data-t="plPer">/ yıl</i></div>
+      <div class="row"><span class="nm" data-t="plN">Yearly plan</span><span class="tag" data-t="plT">12 months</span></div>
+      <div class="amt"><b class="tnum">0.00</b><span>EUR</span><i data-t="plPer">/ year</i></div>
       <ul>
-        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="pl1">Tüm özellikler dahil</span></li>
-        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="pl2">Bir televizyon için 12 ay</span></li>
-        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="pl3">Reklam yok, güncellemeler dahil</span></li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="pl1">Every feature included</span></li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="pl2">12 months for one TV</span></li>
+        <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="pl3">No ads, updates included</span></li>
       </ul>
-      <a class="btn btn-gold" href="/ragnar/payment/" data-t="plB">Aboneliği uzat</a>
-      <small data-t="plS">Kalan süren korunur, 12 ay üzerine eklenir.</small>
+      <a class="btn btn-gold" href="/ragnar/payment/" data-t="plB">Extend subscription</a>
+      <small data-t="plS">Your remaining time is kept; 12 months are added on top.</small>
     </div>
   </section>
 
-  <div class="wrap"><p class="note" data-t="legal">Ragnar bir medya oynatıcısıdır. Kanal, film ya da yayın listesi sağlamaz ve satmaz; yalnızca kullanım hakkına sahip olduğun listelerle kullanılır. Samsung, Tizen, LG ve webOS ilgili şirketlerin ticari markalarıdır.</p></div>
+  <div class="wrap"><p class="note" data-t="legal">Ragnar is a media player. It does not provide or sell channels, films or playlists; use it only with lists you have the right to watch. Samsung, Tizen, LG and webOS are trademarks of their respective owners.</p></div>
 </main>
 
 <footer>
@@ -269,30 +270,58 @@ footer a:hover{color:var(--tx)}
   function setCap(){var c=(RG.lang==='tr'?imgs[i].dataset.cap:imgs[i].dataset.capEn).split('|');cap.innerHTML='<b></b>';cap.firstChild.textContent=c[0];cap.appendChild(document.createTextNode(c[1]))}
   document.addEventListener('rg:lang',function(){tick();setCap()});
   RG.init({
-    __title:'Ragnar: the new generation player for Samsung and LG TVs',
-    skip:'Skip to content',navPay:'Extend subscription',
-    h1:'The <em>new</em> generation of TV.',
-    lead:'Ragnar is a fast, quiet and beautiful IPTV player for Samsung and LG smart TVs. Add your list from your phone; live channels, the guide, series and films, all on one remote.',
-    ctaPay:'Extend subscription',ctaMore:'What’s inside',
-    devS:'<b>Samsung</b> Tizen, 2023 and later',devL:'<b>LG</b> webOS, 2023 and later',
-    tvAria:'Ragnar Ambient mode: clock, weather and a painting',wx:'Partly cloudy, 12°',
-    fEy:'Features',fH:'Designed for the remote.',fP:'Every screen reads from across the room and every key does one thing. Ragnar opens fast and stays out of your way.',
-    c1h:'Live TV and guide',c1p:'Instant channel switching. What’s on now and next, at a glance in the guide.',
-    c2h:'Series and films',c2p:'Pick up where you left off. Seasons, episodes and subtitles, neatly in place.',
-    c3h:'Match day',c3p:'Pick your team; kick-off time, opponent and channel on a single card.',
-    c4h:'Ambient mode',c4p:'Your TV doesn’t go black, it turns into art: clock, weather, calendar and paintings from great museums.',
-    c5h:'Connect with your phone',c5p:'Scan the QR on screen and enter your list on your phone. No typing passwords with a remote.',
-    c6h:'Profiles',c6p:'Everyone keeps their own favourites, recently watched and settings.',
-    c7h:'Cameras and radio',c7p:'Your home cameras and favourite stations in the same app, on the same remote.',
-    c8h:'Fast and light',c8p:'Tuned for Samsung and LG models from 2023 on. Press play the moment it opens.',
-    mTv:'Connect with your phone',pEy:'Setup',pH:'Ready in three steps.',
-    s1h:'Install Ragnar on your TV',s1p:'Coming soon to Samsung Apps and LG Content Store.',
-    s2h:'Scan the QR with your phone',s2p:'Add your list from your phone. Your details are stored only on your TV.',
-    s3h:'Sit back',s3p:'Channels, guide and library ready in seconds.',
-    prEy:'Subscription',prH:'One plan.<br>All year.',prP:'No hidden fees, no tiers. Scan the QR on your TV or enter its code and extend your subscription in a minute.',
-    plN:'Yearly plan',plT:'12 months',plPer:'/ year',pl1:'Every feature included',pl2:'12 months for one TV',pl3:'No ads, updates included',plB:'Extend subscription',plS:'Your remaining time is kept; 12 months are added on top.',
-    legal:'Ragnar is a media player. It does not provide or sell channels, films or playlists; use it only with lists you have the right to watch. Samsung, Tizen, LG and webOS are trademarks of their respective owners.'
-  });
+    __title:'Ragnar: Samsung ve LG televizyonlar için yeni nesil oynatıcı',
+    skip:'İçeriğe geç',
+    navPay:'Aboneliği uzat',
+    h1:'İzlemenin <em>yeni</em> nesli.',
+    lead:'Ragnar, Samsung ve LG akıllı televizyonlar için hızlı, sade ve şık bir IPTV oynatıcısı. Listeni telefonundan ekle; canlı yayınlar, rehber, diziler ve filmler tek kumandada.',
+    ctaPay:'Aboneliği uzat',
+    ctaMore:'Neler var?',
+    devS:'<b>Samsung</b> Tizen, 2023 ve sonrası',
+    devL:'<b>LG</b> webOS, 2023 ve sonrası',
+    tvAria:'Ragnar Ambient modu: saat, hava durumu ve tablo',
+    wx:'Parçalı bulutlu, 12°',
+    fEy:'Özellikler',
+    fH:'Kumandaya göre tasarlandı.',
+    fP:'Her ekran on adım öteden okunur, her tuş tek bir şey yapar. Ragnar hızlı açılır ve yolundan çekilir.',
+    c1h:'Canlı TV ve rehber',
+    c1p:'Kanallar arasında anında geçiş. Şu an ve sırada ne var, yayın akışında tek bakışta.',
+    c2h:'Diziler ve filmler',
+    c2p:'Kaldığın yerden devam et. Sezonlar, bölümler ve altyazılar düzenli ve hazır.',
+    c3h:'Maç günü',
+    c3p:'Takımını seç; maçın saati, rakibi ve yayınlandığı kanal tek kartta.',
+    c4h:'Ambient mod',
+    c4p:'Televizyon kararmaz, sanata döner: saat, hava durumu, takvim ve müzelerden tablolar. Salonun en güzel köşesi olur.',
+    c5h:'Telefonla bağlan',
+    c5p:'Ekrandaki QR’ı okut, listeni telefondan gir. Kumandayla şifre yazmak yok.',
+    c6h:'Profiller',
+    c6p:'Herkesin favorileri, son izlenenleri ve ayarları kendine.',
+    c7h:'Kameralar ve radyo',
+    c7p:'Ev kameraların ve sevdiğin radyolar aynı uygulamada, aynı kumandada.',
+    c8h:'Hızlı ve hafif',
+    c8p:'2023 ve sonrası Samsung ve LG modellerine göre ayarlandı. Açılır açılmaz izlemeye başla.',
+    mTv:'Telefonla bağlan',
+    pEy:'Kurulum',
+    pH:'Üç adımda hazır.',
+    s1h:'Ragnar’ı televizyonuna kur',
+    s1p:'Samsung Apps ve LG Content Store’da çok yakında.',
+    s2h:'QR’ı telefonla okut',
+    s2p:'Listeni telefonundan ekle. Bilgilerin yalnızca televizyonunda saklanır.',
+    s3h:'Arkana yaslan',
+    s3p:'Kanallar, rehber ve arşivin saniyeler içinde hazır.',
+    prEy:'Abonelik',
+    prH:'Tek paket.<br>Bütün yıl.',
+    prP:'Gizli ücret yok, kademeli paket yok. Televizyonundaki QR’ı okut ya da kodu gir, aboneliğini bir dakikada uzat.',
+    plN:'Yıllık paket',
+    plT:'12 ay',
+    plPer:'/ yıl',
+    pl1:'Tüm özellikler dahil',
+    pl2:'Bir televizyon için 12 ay',
+    pl3:'Reklam yok, güncellemeler dahil',
+    plB:'Aboneliği uzat',
+    plS:'Kalan süren korunur, 12 ay üzerine eklenir.',
+    legal:'Ragnar bir medya oynatıcısıdır. Kanal, film ya da yayın listesi sağlamaz ve satmaz; yalnızca kullanım hakkına sahip olduğun listelerle kullanılır. Samsung, Tizen, LG ve webOS ilgili şirketlerin ticari markalarıdır.'
+  },{initial:'en',store:'rg-lang-site'});
   tick();setInterval(tick,15000);
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce)setInterval(function(){if(document.hidden)return;imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');setCap()},9000);

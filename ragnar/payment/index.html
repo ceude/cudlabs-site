@@ -12,6 +12,7 @@
 <link rel="preload" href="/ragnar/fonts/oswald-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/ragnar/fonts/manrope-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ragnar/ragnar.css">
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),l=q||((navigator.languages&&navigator.languages[0])||navigator.language||'');if(!/^tr/i.test(l)){var r=document.documentElement;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait')},1500)}})()</script>
 <style>
 html,body{min-height:100%}
 body{min-height:100dvh;display:flex;flex-direction:column;background:
@@ -20,7 +21,7 @@ body{min-height:100dvh;display:flex;flex-direction:column;background:
   var(--bg) no-repeat fixed}
 .top{width:min(560px,100%);margin-inline:auto}
 main{flex:1;width:min(520px,100%);margin-inline:auto;padding:6px max(20px,env(safe-area-inset-left)) 0}
-h1{font:500 clamp(36px,9vw,46px)/1 var(--fo);text-transform:uppercase;margin:14px 0 10px;letter-spacing:.005em}
+h1{font:500 clamp(36px,9vw,46px)/1.08 var(--fo);text-transform:uppercase;margin:18px 0 12px;letter-spacing:.005em}
 .sub{color:var(--mut);margin:0 0 26px;font-size:15.5px}
 
 .blk{background:linear-gradient(180deg,#151a22,#10141a);border-radius:16px;box-shadow:0 0 0 1px #ffffff0f inset;padding:18px 18px}
@@ -62,15 +63,15 @@ h1{font:500 clamp(36px,9vw,46px)/1 var(--fo);text-transform:uppercase;margin:14p
 .sum div{display:flex;justify-content:space-between;gap:12px}
 .sum .tot{padding-top:14px;border-top:1px solid var(--line);color:var(--tx);font-weight:800;font-size:16px;align-items:baseline}
 .sum .tot span:last-child{font:600 26px/1 var(--fo);letter-spacing:.02em;color:var(--acc)}
-.bar{position:sticky;bottom:0;z-index:4;margin:18px calc(-1 * max(20px,env(safe-area-inset-left))) 0;padding:14px max(20px,env(safe-area-inset-left)) calc(14px + env(safe-area-inset-bottom));background:linear-gradient(0deg,var(--bg) 70%,#0a0d1200)}
+.bar{position:sticky;bottom:0;z-index:4;margin:22px calc(-1 * max(20px,env(safe-area-inset-left))) 0;padding:12px max(20px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));background:#0a0d12f2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(0deg,#0a0d12f2,#0a0d1200);pointer-events:none}
 .pay{width:100%;min-height:58px;font-size:16.5px;border-radius:14px}
 .pay svg{width:18px}
 .pay[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
 .pay .sp{width:18px;height:18px;border-radius:50%;border:2.5px solid #0a0d1240;border-top-color:var(--acc-ink);animation:spin .8s linear infinite;display:none}
 .pay.busy .sp{display:block}.pay.busy svg{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
-.safe{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--dim);font-size:12.5px;margin:12px 0 0;text-align:center}
-.safe svg{width:14px;flex:none}
+.safe{color:var(--dim);font-size:12.5px;line-height:1.5;margin:14px 8px 0;text-align:center;text-wrap:balance}
 
 /* notices and result */
 .notice{display:none;margin:0 0 14px;padding:14px 16px;border-radius:14px;font-size:14.5px;background:#f0b23a12;box-shadow:0 0 0 1px #f0b23a40 inset;color:#f3e2bf}
@@ -79,18 +80,21 @@ h1{font:500 clamp(36px,9vw,46px)/1 var(--fo);text-transform:uppercase;margin:14p
 .notice.bad{background:#e5484d14;box-shadow:0 0 0 1px #e5484d55 inset;color:#ffc9cb}
 .done{display:none;text-align:center;padding:30px 0 10px}
 .done.on{display:block}
-.ring{width:96px;height:96px;margin:10px auto 26px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px var(--acc) inset,0 0 60px #f0b23a33;color:var(--acc)}
+.ring{width:96px;height:96px;margin:10px auto 34px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 2px var(--acc) inset,0 0 60px #f0b23a33;color:var(--acc)}
 .ring svg{width:42px}
-.done h1{margin-top:14px}
+.done .eyebrow{margin-top:4px}
+.done h1{margin:22px 0 14px}
 .done .cd{font:600 22px/1 var(--fo);letter-spacing:.18em;color:var(--acc);margin:16px 0 26px}
 body.ok #form{display:none}
+body.ok main{display:flex;flex-direction:column;justify-content:center;padding-bottom:6vh}
 
 footer{width:min(520px,100%);margin:28px auto 0;padding:18px max(20px,env(safe-area-inset-left)) calc(22px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim);font-size:12.5px;border-top:1px solid #ffffff0a}
 footer a{color:var(--mut);text-decoration:none}
 
 @media (min-width:700px){
   main{padding-top:24px}
-  .bar{position:static;margin:18px 0 0;padding:0;background:none}
+  .bar{position:static;margin:22px 0 0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .bar::before{display:none}
 }
 </style>
 </head>
@@ -154,8 +158,8 @@ footer a{color:var(--mut);text-decoration:none}
 
     <div class="bar">
       <button class="btn btn-gold pay" id="pay" type="submit"><svg aria-hidden="true"><use href="#lock"/></svg><i class="sp" aria-hidden="true"></i><span id="payT">Öde · 0.00 EUR</span></button>
-      <p class="safe"><span data-t="safe">Ödeme, güvenli ödeme sağlayıcısının sayfasında tamamlanır. Kart bilgilerin Ragnar’a ulaşmaz.</span></p>
     </div>
+    <p class="safe"><span data-t="safe">Ödeme, güvenli ödeme sağlayıcısının sayfasında tamamlanır. Kart bilgilerin Ragnar’a ulaşmaz.</span></p>
   </form>
 
   <section class="done" id="done" aria-live="polite">
@@ -230,7 +234,7 @@ window.RAGNAR_PAY={
     eCode:'Enter the 6-digit code shown on your TV.',eMail:'Please check your email address.',
     soon:'<b>Payments are coming very soon.</b> This page is ready; once the payment provider is connected you’ll pay here in one tap.',
     eFail:'Couldn’t start the payment. Please try again.',cancel:'The payment wasn’t completed. You can try again whenever you’re ready.'
-  });
+  },{initial:'device'});
   price();document.addEventListener('rg:lang',function(){price();var n=$('#notice');if(n.dataset.k&&n.classList.contains('on'))say(n.dataset.k,n.classList.contains('bad'))});
 
   var st=qs.get('status');

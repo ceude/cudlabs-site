@@ -59,3 +59,5 @@ button,input{font:inherit;color:inherit}
 /* icon <svg><use></svg> without its own viewBox: keep it square instead of the 150px default */
 svg:not([viewBox]){aspect-ratio:1;height:auto}
 [hidden]{display:none!important}
+.i18n-wait body{opacity:0}
+body{transition:opacity .18s ease}
