@@ -68,6 +68,7 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
   dl.stats{grid-template-columns:repeat(2,auto)}
   .hero .copy{justify-content:flex-end;padding-bottom:16vh}
   #pad{height:min(380px,55vh)}
+  .sun{left:82%;bottom:9%;width:150px;height:150px;margin-left:-75px}
 }
 </style></head>
 <body>
@@ -162,7 +163,7 @@ const GROUND=-0.72,HIGH=0.85;let t0=0,clickBurn=0,arrived=false;
 const clock=new THREE.Clock();
 function start(){t0=clock.getElapsedTime();arrived=false;sec.classList.remove('up');requestAnimationFrame(()=>setTimeout(()=>sec.classList.add('up'),900));}
 document.getElementById('again').onclick=e=>{e.stopPropagation();scrollTo({top:0,behavior:'smooth'});start();};
-const heroX=()=>W<900?0:(W*.68-W/2)*k(0);
+const heroX=()=>W<900?(W*.3)*k(0):(W*.68-W/2)*k(0);
 sec.addEventListener('click',()=>{clickBurn=clock.getElapsedTime()+1.2});
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
@@ -172,7 +173,7 @@ function frame(){
   // hero pose
   const rise=ease((s-1.9)/3.2);
   const shake=s>.4&&s<1.9?Math.sin(s*60)*.014:0;
-  const mob=W<900,hi=mob?HIGH+.95:HIGH;far.forEach(f=>f.visible=!mob);
+  const mob=W<900,hi=mob?HIGH+.75:HIGH;far.forEach(f=>f.visible=!mob);
   const heroY=GROUND+(hi-GROUND)*rise+(s>5?Math.sin(s*.7)*.12:0);
   // pad pose: centre of the landing area, in world units at z=0
   const pr=pad.getBoundingClientRect(),kk=k(0);
@@ -181,7 +182,7 @@ function frame(){
   const p=smooth(Math.min(1,sy/sEnd))*rise; // only glide once airborne
   b.position.x=shake+heroX()+(padX-heroX())*p;
   b.position.y=heroY+(padY-heroY)*p;
-  b.scale.setScalar((1.25-.2*rise)*(1-.12*p)*(mob?.62+.38*p:1));
+  b.scale.setScalar((1.25-.2*rise)*(1-.12*p)*(mob?.5+.5*p:1));
   const vx=b.position.x-prevX;prevX=b.position.x;
   b.rotation.z+=((-vx*2.2+Math.sin(s*.8)*.03*rise)-b.rotation.z)*.1;
   b.rotation.y=s*.25;
