@@ -21,7 +21,9 @@
 .hero h1{font-size:clamp(54px,9vw,138px);line-height:.92;max-width:8ch;font-weight:340}
 .hero .sub{margin-top:26px;font-size:18px;max-width:36ch;color:rgba(246,242,234,.9);text-shadow:0 1px 18px rgba(60,30,50,.35)}
 .release{align-self:end}
-.release{display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border:1px solid rgba(246,242,234,.35);border-radius:20px;text-decoration:none;background:rgba(31,27,54,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .25s}
+.release{display:flex;align-items:center;gap:16px;padding:14px 22px 14px 14px;border:1px solid rgba(246,242,234,.35);border-radius:20px;text-decoration:none;background:rgba(31,27,54,.28);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:background .25s,transform .18s cubic-bezier(.2,.8,.2,1)}
+.release:active{transform:scale(.98)}
+.hero-copy{will-change:transform}
 .release img{width:56px;height:56px;border-radius:13px}
 .release b{display:block;font-weight:500;font-size:15px}
 .release span{font-size:13px;opacity:.75}
@@ -38,9 +40,11 @@
 .bb .btn{color:var(--ivory)}.bb .btn.solid{background:var(--ivory);border-color:var(--ivory);color:var(--dusk)}
 .phones{position:relative;height:600px}
 .phone{position:absolute;width:42%;border-radius:38px;overflow:hidden;border:9px solid #0E0C1A;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(5,3,20,.55)}
-.phone:nth-child(1){left:2%;top:80px;transform:rotate(-6deg)}
-.phone:nth-child(2){left:29%;top:0;z-index:2}
-.phone:nth-child(3){right:2%;top:100px;transform:rotate(6deg)}
+.phones,.cards{--p:1;--mx:0;--my:0}
+.phone:nth-child(1){left:2%;top:80px;transform:translate(calc((1 - var(--p))*64% + var(--mx)*-6px),calc((1 - var(--p))*-50px + var(--my)*-4px)) rotate(calc(var(--p)*-6deg))}
+.phone:nth-child(2){left:29%;top:0;z-index:2;transform:translate(calc(var(--mx)*10px),calc((1 - var(--p))*40px + var(--my)*8px))}
+.phone:nth-child(3){right:2%;top:100px;transform:translate(calc((1 - var(--p))*-64% + var(--mx)*-6px),calc((1 - var(--p))*-70px + var(--my)*-4px)) rotate(calc(var(--p)*6deg))}
+.phones>*,.cards>*{will-change:transform}
 
 .ss{background:linear-gradient(160deg,#4A75F3 0%,#2858E7 45%,#1637A6 100%);color:#fff;padding:90px 0;position:relative;overflow:hidden}
 .ss .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
@@ -53,9 +57,9 @@
 .ss .btn{color:#fff}.ss .btn.solid{background:#fff;border-color:#fff;color:#1637A6}
 .cards{position:relative;height:590px}
 .cards>*{position:absolute;width:40%;border-radius:26px;box-shadow:0 40px 80px rgba(5,20,80,.4)}
-.cards>*:nth-child(1){left:2%;top:50px;transform:rotate(-6deg)}
-.cards>*:nth-child(2){left:30%;top:0;z-index:2}
-.cards>*:nth-child(3){right:2%;top:60px;transform:rotate(6deg)}
+.cards>*:nth-child(1){left:2%;top:50px;transform:translate(calc((1 - var(--p))*70% + var(--mx)*-6px),calc((1 - var(--p))*-30px + var(--my)*-4px)) rotate(calc(var(--p)*-6deg))}
+.cards>*:nth-child(2){left:30%;top:0;z-index:2;transform:translate(calc(var(--mx)*10px),calc((1 - var(--p))*40px + var(--my)*8px))}
+.cards>*:nth-child(3){right:2%;top:60px;transform:translate(calc((1 - var(--p))*-70% + var(--mx)*-6px),calc((1 - var(--p))*-40px + var(--my)*-4px)) rotate(calc(var(--p)*6deg))}
 
 .studio{background:var(--ink);color:var(--ivory);padding:100px 0}
 .studio .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:end}
@@ -81,11 +85,12 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 }
 </style></head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav on-dark"><div class="wrap">
-  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="120" height="120" decoding="async"><span>cud<i>.</i>labs</span></a>
+  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="120" height="120" decoding="async"><span translate="no">cud<i>.</i>labs</span></a>
   <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li class="hide-s"><a href="#contact">Contact</a></li></ul>
 </div></header>
-<main>
+<main id="main">
 
 <section class="hero">
   <canvas id="sky" aria-hidden="true"></canvas>
@@ -120,7 +125,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
       <a class="btn" href="/balloon-baron/">Discover the game</a>
     </div>
   </div>
-  <div class="phones">
+  <div class="phones" data-fan>
     <img class="phone" src="/img/bb-home.webp" alt="Your balloon company's town at dawn" loading="lazy" width="600" height="1300" decoding="async">
     <div class="phone live-flight"><img src="/img/bb-flight.webp" alt="Flying a balloon over Cappadocia. Press the burner button to fire the burner." loading="lazy" width="600" height="1300" decoding="async"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
     <img class="phone" src="/img/bb-winter.webp" alt="The town in winter" loading="lazy" width="600" height="1300" decoding="async">
@@ -128,14 +133,14 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 </div></section>
 
 <section class="ss" id="sprachsnack"><div class="wrap">
-  <div class="cards">
+  <div class="cards" data-fan>
     <img src="/img/ss-repeat.webp" alt="Never forget a word: smart spaced repetition" loading="lazy" width="598" height="1300" decoding="async">
     <div class="live-quiz"><img src="/img/ss-words.webp" alt="SprachSnack quiz: what does entspannend mean? Tap an answer." loading="lazy" width="598" height="1300" decoding="async"><span class="cover"></span><button type="button" class="opt" style="top:64.77%">romantic <i>· romantisch</i></button><button type="button" class="opt" style="top:70.00%">the joy, pleasure <i>· die Freude</i></button><button type="button" class="opt" style="top:75.15%" data-ok>relaxing <i>· entspannend</i></button><button type="button" class="opt" style="top:80.38%">dreamlike, fantastic <i>· traumhaft</i></button><button type="button" class="opt" style="top:85.62%">furious, mad (coll.) <i>· stinksauer (ugs.)</i></button><span class="quiz-hint">Try it: what does it mean?</span></div>
     <img src="/img/ss-grammar.webp" alt="Grammar in every word" loading="lazy" width="598" height="1300" decoding="async">
   </div>
   <div>
     <div class="eyebrow"><img src="/img/ss-icon.webp" alt="SprachSnack app icon" width="256" height="256" decoding="async">For iPhone · TELC A1 to B2</div>
-    <h2>SprachSnack</h2>
+    <h2 translate="no">SprachSnack</h2>
     <p>Pass your TELC exam with the words that actually come up. Over 3,500 German words, split into islands you conquer a few minutes a day.</p>
     <dl><div><dt>3,500+</dt><dd>TELC words</dd></div><div><dt>A1–B2</dt><dd>all four levels</dd></div><div><dt>7</dt><dd>app languages</dd></div></dl>
     <div class="btns"><a class="btn solid" href="https://apps.apple.com/app/id6755360072"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a><a class="btn" href="/sprachsnack/">Discover SprachSnack</a></div>
@@ -159,6 +164,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 <script src="/bands.js"></script>
 <script src="/live-phone.js"></script>
 <script src="/live-quiz.js"></script>
+<script src="/home.js"></script>
 <script type="module">
 import {THREE,createBalloon,makeRenderer,lights,reduced,DESIGNS} from '/balloon.js';
 const canvas=document.getElementById('sky'),hero=canvas.parentElement;
@@ -180,16 +186,25 @@ hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=canvas
   const hit=ray.intersectObjects(balloons,true)[0];if(!hit)return;let o=hit.object;while(!balloons.includes(o))o=o.parent;
   o.userData.burnUntil=clock.elapsedTime+1.6;});
 let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
+// opening: the balloons rise into the sky one after another and fire on arrival
+const rise=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,4);
+balloons.forEach((b,i)=>{b.userData.delay=reduced?-9:.12+i*.16;b.userData.arrived=reduced;});
+const copy=hero.querySelector('.hero-copy');let sp=0,py=0;
 function frame(){
   const t=clock.getElapsedTime();
+  // scroll: the camera climbs as the hero leaves, so near balloons slide faster than far ones
+  const hp=Math.min(1.2,Math.max(0,scrollY/hero.clientHeight));sp+=(hp-sp)*.12;
+  copy.style.transform=`translate3d(0,${(Math.min(scrollY,hero.clientHeight)*.18).toFixed(1)}px,0)`;
   for(const b of balloons){const u=b.userData;
-    if(!reduced&&t>u.next){u.burnUntil=t+.9+Math.random()*.9;u.next=t+5+Math.random()*7;}
+    const k=rise((t-u.delay)/2.8);
+    if(!u.arrived&&k>.82){u.arrived=true;u.burnUntil=t+1.1;u.next=t+4+Math.random()*5;}
+    if(!reduced&&u.arrived&&t>u.next){u.burnUntil=t+.9+Math.random()*.9;u.next=t+5+Math.random()*7;}
     const burning=t<(u.burnUntil||0);u.burn=burning?1:0;
     u.lift+=((burning?.35:-.05)-u.lift)*.01;
-    b.position.y=u.base+Math.sin(t*.35+u.phase)*.18+u.lift;
+    b.position.y=u.base+Math.sin(t*.35+u.phase)*.18+u.lift-(1-k)*(9+Math.max(0,-b.position.z)*.35);
     b.rotation.y=t*u.spin;b.rotation.z=Math.sin(t*.3+u.phase)*.025;
     u.update(t);}
-  cam.position.x+=(mx*.6-cam.position.x)*.03;cam.position.y+=(-my*.4-cam.position.y)*.03;cam.lookAt(0,.4,0);
+  cam.position.x+=(mx*.6-cam.position.x)*.03;py+=(-my*.4-py)*.03;cam.position.y=py+sp*3.2;cam.lookAt(0,.4+sp*3.2,0);
   renderer.render(scene,cam);
 }
 if(reduced)frame();else renderer.setAnimationLoop(()=>{if(visible)frame()});

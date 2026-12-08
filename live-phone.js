@@ -13,7 +13,7 @@
       alt.textContent=Math.round(h)+' m';vs.textContent=fmt(v);
       if(burning||Math.abs(v+0.2)>.05)raf=requestAnimationFrame(step);else{raf=0;last=0;}
     }
-    function set(on){burning=on;el.classList.toggle('burn',on);if(!raf&&!reduced)raf=requestAnimationFrame(step);}
+    function set(on){if(on&&!burning&&navigator.vibrate)navigator.vibrate(12);burning=on;el.classList.toggle('burn',on);if(!raf&&!reduced)raf=requestAnimationFrame(step);}
     btn.addEventListener('pointerdown',e=>{e.preventDefault();set(true);});
     ['pointerup','pointerleave','pointercancel'].forEach(n=>btn.addEventListener(n,()=>burning&&set(false)));
     btn.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();set(true);}});

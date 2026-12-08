@@ -8,6 +8,7 @@
       const ok=b.hasAttribute('data-ok');
       b.classList.remove('wrong');void b.offsetWidth;
       b.classList.add(ok?'right':'wrong');
+      if(navigator.vibrate)navigator.vibrate(ok?[14]:[26,60,26]);
       if(hint)hint.classList.add('gone');
       if(ok){done=true;el.classList.add('solved');opts.forEach(o=>o!==b&&o.classList.add('dim'));clearTimeout(timer);timer=setTimeout(reset,6000);}
     }));
