@@ -15,6 +15,19 @@
 <link rel="stylesheet" href="/ragnar/ragnar.css">
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('rg-lang-site')}catch(e){}if(l==='tr'){var r=document.documentElement;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait')},1500)}})()</script>
 <style>
+@font-face{font-family:Fraunces;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF}
+.cud{border-bottom:1px solid #ffffff0f;background:#ffffff03;padding:calc(10px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left))}
+.cud-in{width:min(1180px,100%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.cud-logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--tx);font:800 19px/1 Fraunces,Georgia,serif;letter-spacing:-.03em;font-variation-settings:'SOFT' 100,'opsz' 48}
+.cud-logo img{width:26px;height:26px}
+.cud-logo i{font-style:normal;color:var(--acc)}
+.cud ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:600;white-space:nowrap}
+.cud ul a{color:var(--mut);text-decoration:none;transition:color .2s}
+.cud ul a:hover,.cud ul a[aria-current]{color:var(--tx)}
+.cud ul a[aria-current]{box-shadow:inset 0 -1.5px 0 var(--acc);padding-bottom:3px}
+.top{padding-top:18px!important}
+@media (max-width:560px){.cud ul{gap:14px;font-size:12.5px}.cud-logo{font-size:17px;gap:6px}.cud-logo img{width:22px;height:22px}}
+@media (max-width:370px){.cud ul .hide-xs{display:none}}
 body{background:
   radial-gradient(1100px 700px at 88% -8%,#f0b23a1a,transparent 60%),
   radial-gradient(900px 700px at -10% 40%,#1b2636aa,transparent 65%),
@@ -146,6 +159,10 @@ footer a{color:var(--mut);text-decoration:none}
   <symbol id="tvg" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8.5 20.5h7"/></g></symbol>
 </svg>
 
+<div class="cud"><div class="cud-in">
+  <a class="cud-logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="26" height="26" decoding="async"><span translate="no">cud<i>.</i>labs</span></a>
+  <ul><li class="hide-xs"><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="/ragnar/" aria-current="page">Ragnar</a></li></ul>
+</div></div>
 <header class="top">
   <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
   <nav>
@@ -195,13 +212,12 @@ footer a{color:var(--mut);text-decoration:none}
         <ul class="menu" role="tablist" aria-label="Ragnar screens" data-ta="menuA">
           <li><button type="button" role="tab" id="t0" aria-controls="tvs" aria-selected="true"><b data-t="m0">Everything on one screen</b><span><i data-t="d0">Films, series and live channels in rows. The card in focus opens up with its year, genre and rating.</i></span></button></li>
           <li><button type="button" role="tab" id="t1" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m1">Film pages with Hue cinema light</b><span><i data-t="d1">With Philips Hue, your lights take the poster’s main colour on the film page and dim when the film starts. They go back to how they were when you stop.</i></span></button></li>
-          <li><button type="button" role="tab" id="t2" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m2">Subtitles that keep up</b><span><i data-t="d2">Missing subtitles are found online and synced for you. Show two languages at once, translate English with your own DeepL key and save lines to your notebook.</i></span></button></li>
-          <li><button type="button" role="tab" id="t3" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m3">Match day</b><span><i data-t="d3">Fifteen minutes before kick-off, Stadium entry shows both line-ups, recent form and a countdown while your Hue lights take the team colours. When your team scores, the room celebrates.</i></span></button></li>
-          <li><button type="button" role="tab" id="t4" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m4">Ambient mode</b><span><i data-t="d4">When you’re not watching, the screen shows the time, the weather and paintings from great museums.</i></span></button></li>
-          <li><button type="button" role="tab" id="t5" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m5">Profiles</b><span><i data-t="d5">Everyone gets their own history, list and subtitle language. Kids profiles only see kids’ categories.</i></span></button></li>
+          <li><button type="button" role="tab" id="t2" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m2">Two subtitles at once</b><span><i data-t="d2">Show two languages on screen together, translate English with your own DeepL key and save lines to your notebook.</i></span></button></li>
+          <li><button type="button" role="tab" id="t3" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m3">Ambient mode</b><span><i data-t="d3">When you’re not watching, the screen shows the time, the weather and paintings from great museums.</i></span></button></li>
+          <li><button type="button" role="tab" id="t4" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m4">Profiles</b><span><i data-t="d4">Everyone gets their own history, list and subtitle language. Kids profiles only see kids’ categories.</i></span></button></li>
         </ul>
         <p class="also" data-t="also">Live TV with a guide, radio stations and live city cameras are in the same app. Tuned for Samsung and LG models from 2023 on.</p>
-        <p class="fc fc-m" data-t="fc">Screens from the app. Film titles, posters, teams and names are invented for this page; the artwork is public-domain paintings.</p>
+        <p class="fc fc-m" data-t="fc">Screens from the app. Film titles, posters and names are invented for this page; the artwork is public-domain paintings.</p>
       </div>
 
       <figure class="tv tour-tv">
@@ -209,12 +225,11 @@ footer a{color:var(--mut);text-decoration:none}
           <div class="sc on"><img src="/ragnar/img/tour-home.webp" alt="Ragnar home screen: film and series posters in rows, the focused card opened with year, genre and rating" data-ta="shot0" width="1280" height="720" fetchpriority="low" decoding="async"></div>
           <div class="sc"><img src="/ragnar/img/tour-detail.webp" alt="A film page in Ragnar with the poster artwork filling the screen" data-ta="shot1" width="1280" height="720" loading="lazy" decoding="async"></div>
           <div class="sc"><img src="/ragnar/img/tour-subs.webp" alt="Ragnar player with two subtitles at once, German above English, and the Add to notebook button" data-ta="shot2" width="1280" height="720" loading="lazy" decoding="async"></div>
-          <div class="sc"><img src="/ragnar/img/tour-match.webp" alt="Stadium entry before kick-off: both starting line-ups, recent form and a countdown" data-ta="shot3" width="1280" height="720" loading="lazy" decoding="async"></div>
-          <div class="sc"><img src="/ragnar/img/tour-amb.webp" alt="Ragnar Ambient: a painting with its title and artist, the time and the date" data-ta="shot4" width="1280" height="720" loading="lazy" decoding="async"></div>
-          <div class="sc"><img src="/ragnar/img/tour-who.webp" alt="Ragnar profile picker with a title to continue on the right" data-ta="shot5" width="1280" height="720" loading="lazy" decoding="async"></div>
+          <div class="sc"><img src="/ragnar/img/tour-amb.webp" alt="Ragnar Ambient: a painting with its title and artist, the time and the date" data-ta="shot3" width="1280" height="720" loading="lazy" decoding="async"></div>
+          <div class="sc"><img src="/ragnar/img/tour-who.webp" alt="Ragnar profile picker with a title to continue on the right" data-ta="shot4" width="1280" height="720" loading="lazy" decoding="async"></div>
         </div></div>
         <div class="stand"></div>
-        <figcaption class="fc" data-t="fc">Screens from the app. Film titles, posters, teams and names are invented for this page; the artwork is public-domain paintings.</figcaption>
+        <figcaption class="fc" data-t="fc">Screens from the app. Film titles, posters and names are invented for this page; the artwork is public-domain paintings.</figcaption>
       </figure>
     </div>
   </section>
@@ -280,17 +295,15 @@ footer a{color:var(--mut);text-decoration:none}
     fH:'Kumandaya göre tasarlandı.',fP:'Her ekran on adım öteden okunur, her tuş tek bir iş yapar.',menuA:'Ragnar ekranları',
     m0:'Her şey tek ekranda',d0:'Filmler, diziler ve canlı kanallar sıra sıra. Odaktaki kart açılır; yılı, türü ve puanı görünür.',
     m1:'Film sayfası ve Hue sinema ışığı',d1:'Philips Hue bağlıysa film sayfasında ışıklar afişin baskın rengine bürünür, film başlayınca kısılır. Çıkınca eski hâline döner.',
-    m2:'Altyazı, eksiksiz',d2:'Eksik altyazı internetten bulunur ve eşitlenir. İki dili aynı anda göster, İngilizceyi kendi DeepL anahtarınla çevir, cümleleri defterine kaydet.',
-    m3:'Maç günü',d3:'Başlama düdüğüne 15 dakika kala Stadyuma giriş: iki takımın ilk 11’i, son maçları ve geri sayım; Hue ışıkları takım renklerine bürünür. Takımın gol atınca salon kutlar.',
-    m4:'Ambient mod',d4:'İzlemediğinde ekran saati, hava durumunu ve büyük müzelerden tabloları gösterir.',
-    m5:'Profiller',d5:'Herkesin kendi geçmişi, listesi ve altyazı dili var. Çocuk profilleri yalnızca çocuk kategorilerini görür.',
+    m2:'Aynı anda iki altyazı',d2:'İki dili ekranda birlikte göster, İngilizceyi kendi DeepL anahtarınla çevir, cümleleri defterine kaydet.',
+    m3:'Ambient mod',d3:'İzlemediğinde ekran saati, hava durumunu ve büyük müzelerden tabloları gösterir.',
+    m4:'Profiller',d4:'Herkesin kendi geçmişi, listesi ve altyazı dili var. Çocuk profilleri yalnızca çocuk kategorilerini görür.',
     shot0:'Ragnar ana ekranı: film ve dizi afişleri sıra sıra, odaktaki kart yılı, türü ve puanıyla açık',
     shot1:'Ragnar’da bir film sayfası, afiş görseli ekranı dolduruyor',
     shot2:'Ragnar oynatıcısında aynı anda iki altyazı, üstte Almanca altta İngilizce, yanında Deftere ekle düğmesi',
-    shot3:'Maç öncesi Stadyuma giriş: iki takımın ilk 11’i, son maçları ve geri sayım',
-    shot4:'Ragnar Ambient: tablo, adı ve ressamı, saat ve tarih',
-    shot5:'Ragnar profil seçimi, sağda kaldığın yapım',
-    fc:'Ekranlar uygulamadan. Film adları, afişler, takımlar ve isimler bu sayfa için uyduruldu; görseller kamu malı tablolar.',
+    shot3:'Ragnar Ambient: tablo, adı ve ressamı, saat ve tarih',
+    shot4:'Ragnar profil seçimi, sağda kaldığın yapım',
+    fc:'Ekranlar uygulamadan. Film adları, afişler ve isimler bu sayfa için uyduruldu; görseller kamu malı tablolar.',
     also:'Rehberli canlı TV, radyo istasyonları ve canlı şehir kameraları da aynı uygulamada. 2023 ve sonrası Samsung ve LG modellerine göre ayarlandı.',
     ch1:'Haber',ch2:'Spor',ch3:'Belgesel',ch4:'Sinema',ch5:'Çocuk',ch6:'Müzik',
     nowT:'Akşam özetleri',nowS:'21:30 ile 22:15 arası',e1:'Akşam özetleri',e2:'Stüdyo sohbeti',e3:'Gece maçı',e4:'Okyanus dünyaları',e5:'İpek Yolu',e6:'Gece gökyüzü',
