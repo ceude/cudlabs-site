@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="tr"><head><meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Ragnar – Televizyonunu bağla</title>
@@ -50,81 +50,96 @@ input:focus{border-color:var(--acc)}
 <div class="brand"><svg viewBox="0 0 200 270" aria-hidden="true"><path fill="#e0a028" d="M95 10C66 14 44 40 38 86L36 104L95 113Z"/><path fill="#c98a1c" d="M105 10C134 14 156 40 162 86L164 104L105 113Z"/><path fill="#f2b84a" d="M96 3L104 3L109 113L104 160L100 170L96 160L91 113Z"/><path fill="#e0a028" d="M35 109L90 119L90 137L75 147L49 142L35 127Z"/><path fill="#c98a1c" d="M165 109L110 119L110 137L125 147L151 142L165 127Z"/><path fill="#e0a028" d="M33 131L49 146L57 198L51 208L39 186L31 147Z"/><path fill="#c98a1c" d="M167 131L151 146L143 198L149 208L161 186L169 147Z"/><path fill="#f2b84a" d="M62 157L90 148L100 157L110 148L138 157L129 180L110 164L100 170L90 164L71 180Z"/><path fill="#e0a028" d="M59 173L76 171L81 228L68 240Z"/><path fill="#e0a028" d="M80 174L92 176L94 252L83 239Z"/><path fill="#f2b84a" d="M96 177L104 177L104 258L100 268L96 258Z"/><path fill="#c98a1c" d="M108 176L120 174L117 239L106 252Z"/><path fill="#c98a1c" d="M124 171L141 173L132 240L119 228Z"/></svg><span>RAGNAR</span></div>
 
 <section id="form">
- <h1>Televizyonunu bağla</h1>
- <p class="lead">Televizyonda görünen kodu ve sağlayıcının verdiği bilgileri gir. Televizyon birkaç saniye içinde kendini ayarlar.</p>
- <div class="f"><label for="code">Televizyondaki kod</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"></div>
- <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="link">Link ile</button><button role="tab" aria-selected="false" data-t="xt">Sunucu bilgileriyle</button></div>
- <div id="t-link"><div class="f"><label for="link">Liste linki</label><input id="link" type="url" inputmode="url" autocomplete="off" placeholder="http://sunucu.com:8080/get.php?username=…"><div class="hint">Sağlayıcının verdiği M3U linkini olduğu gibi yapıştır. Linkte kullanıcı adı ve şifre varsa ayrıca girmene gerek yok.</div></div></div>
+ <h1 data-i="h">Televizyonunu bağla</h1>
+ <p class="lead" data-i="lead">Televizyonda görünen kodu ve sağlayıcının verdiği bilgileri gir. Televizyon birkaç saniye içinde kendini ayarlar.</p>
+ <div class="f"><label for="code" data-i="code">Televizyondaki kod</label><input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"></div>
+ <div class="tabs" role="tablist"><button role="tab" aria-selected="true" data-t="link" data-i="tLink">Link ile</button><button role="tab" aria-selected="false" data-t="xt" data-i="tXt">Sunucu bilgileriyle</button></div>
+ <div id="t-link"><div class="f"><label for="link" data-i="link">Liste linki</label><input id="link" type="url" inputmode="url" autocomplete="off" placeholder="http://sunucu.com:8080/get.php?username=…" data-ph="phLink"><div class="hint" data-i="hint">Sağlayıcının verdiği M3U linkini olduğu gibi yapıştır. Linkte kullanıcı adı ve şifre varsa ayrıca girmene gerek yok.</div></div></div>
  <div id="t-xt" hidden>
-  <div class="f"><label for="srv">Sunucu adresi</label><input id="srv" type="url" inputmode="url" autocomplete="off" placeholder="http://sunucu.com:8080"></div>
-  <div class="f"><label for="usr">Kullanıcı adı</label><input id="usr" autocomplete="off" autocapitalize="off"></div>
-  <div class="f"><label for="pwd">Şifre</label><input id="pwd" type="password" autocomplete="off"></div>
+  <div class="f"><label for="srv" data-i="srv">Sunucu adresi</label><input id="srv" type="url" inputmode="url" autocomplete="off" placeholder="http://sunucu.com:8080" data-ph="phSrv"></div>
+  <div class="f"><label for="usr" data-i="usr">Kullanıcı adı</label><input id="usr" autocomplete="off" autocapitalize="off"></div>
+  <div class="f"><label for="pwd" data-i="pwd">Şifre</label><input id="pwd" type="password" autocomplete="off"></div>
  </div>
- <button id="send">Televizyona gönder</button>
+ <button id="send" data-i="send">Televizyona gönder</button>
  <div id="msg" role="status"></div>
 </section>
 
 <section id="clform" hidden>
- <h1>Tahmin ligine giriş</h1>
- <p class="lead">Şampiyonlar Ligi tahmin sitesindeki kullanıcı adın ve şifrenle giriş yap. Televizyon birkaç saniye içinde bağlanır.</p>
- <div class="f"><label for="ccode">Televizyondaki kod</label><input id="ccode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"></div>
- <div class="f"><label for="cusr">Kullanıcı adı</label><input id="cusr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
- <div class="f"><label for="cpwd">Şifre</label><input id="cpwd" type="password" autocomplete="current-password"></div>
- <button id="csend">Giriş yap</button>
+ <h1 data-i="clh">Tahmin ligine giriş</h1>
+ <p class="lead" data-i="cllead">Şampiyonlar Ligi tahmin sitesindeki kullanıcı adın ve şifrenle giriş yap. Televizyon birkaç saniye içinde bağlanır.</p>
+ <div class="f"><label for="ccode" data-i="code">Televizyondaki kod</label><input id="ccode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000"></div>
+ <div class="f"><label for="cusr" data-i="usr">Kullanıcı adı</label><input id="cusr" autocomplete="username" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+ <div class="f"><label for="cpwd" data-i="pwd">Şifre</label><input id="cpwd" type="password" autocomplete="current-password"></div>
+ <button id="csend" data-i="csend">Giriş yap</button>
  <div id="cmsg" role="status"></div>
 </section>
 
 <section class="done" id="done">
  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
- <h2 id="doneh">Gönderildi</h2><p id="donep">Televizyonun birkaç saniye içinde listeni yükleyecek. Bu sayfayı kapatabilirsin.</p>
+ <h2 id="doneh" data-i="doneh">Gönderildi</h2><p id="donep" data-i="donep">Televizyonun birkaç saniye içinde listeni yükleyecek. Bu sayfayı kapatabilirsin.</p>
 </section>
 
-<p class="priv" id="privcl" hidden>Şifren televizyona gönderilmez. Bu sayfa tahmin sitesine giriş yapar ve televizyona yalnızca oturum anahtarını iletir; televizyon aldığı anda sunucudan silinir. Kod 10 dakika geçerlidir ve bir kez kullanılabilir.</p>
-<p class="priv" id="privtv">Bilgilerin yalnızca kodu gösteren televizyona iletilir ve televizyon aldığı anda sunucudan silinir. Kod 10 dakika geçerlidir ve bir kez kullanılabilir.</p>
+<p class="priv" id="privcl" hidden data-i="privcl">Şifren televizyona gönderilmez. Bu sayfa tahmin sitesine giriş yapar ve televizyona yalnızca oturum anahtarını iletir; televizyon aldığı anda sunucudan silinir. Kod 10 dakika geçerlidir ve bir kez kullanılabilir.</p>
+<p class="priv" id="privtv" data-i="privtv">Bilgilerin yalnızca kodu gösteren televizyona iletilir ve televizyon aldığı anda sunucudan silinir. Kod 10 dakika geçerlidir ve bir kez kullanılabilir.</p>
 </main>
 <script>
 /* Supabase ayarları: TV uygulamasındaki js/config.js ile aynı değerler */
 const SB_URL='https://kuuwdpzyeovkfjoradwq.supabase.co';
 const SB_KEY='sb_publishable_M-QnplymNuUQVcbHQr0_RQ_wLh2YFOp';
 
+
+/* Language follows the phone (?lang=tr|en overrides), like the payment page */
+const EN={h:'Pair your TV',lead:'Enter the code shown on the TV and the details from your provider. The TV sets itself up in a few seconds.',code:'Code on the TV',tLink:'With a link',tXt:'With server details',link:'Playlist link',phLink:'http://server.com:8080/get.php?username=…',hint:'Paste the M3U link from your provider as it is. If the link contains the username and password, you don’t need to enter them separately.',srv:'Server address',phSrv:'http://server.com:8080',usr:'Username',pwd:'Password',send:'Send to TV',
+ clh:'Sign in to the prediction league',cllead:'Sign in with your username and password from the Champions League prediction site. The TV connects in a few seconds.',csend:'Sign in',doneh:'Sent',donep:'Your TV will load your list in a few seconds. You can close this page.',
+ privcl:'Your password is not sent to the TV. This page signs in to the prediction site and passes only the session key to the TV; it is deleted from the server as soon as the TV receives it. The code is valid for 10 minutes and works once.',
+ privtv:'Your details go only to the TV showing the code and are deleted from the server as soon as the TV receives them. The code is valid for 10 minutes and works once.',
+ title:'Ragnar – Pair your TV',tClTitle:'Ragnar – Prediction league sign-in',eCode:'Enter the 6-digit code from the TV.',eUsr:'Enter your username.',ePwd:'The password has at least 6 characters.',signing:'Signing in…',eWrong:'Wrong username or password.',eSign:'Couldn’t sign in, please try again.',signedH:'Signed in',signedP:'The TV will open the prediction league in a few seconds. You can close this page.',
+ eExp:'This code wasn’t found or has expired. Check the current code on the TV.',eNet:'Couldn’t connect. Check your internet and try again.',eLink:'Paste the playlist link.',eXt:'Server address, username and password are all required.',eHttp:'The link must start with http:// or https://.',eCfg:'This page’s Supabase settings are missing.',sending:'Sending…'};
+const TR={title:'Ragnar – Televizyonunu bağla',tClTitle:'Ragnar – Tahmin ligine giriş',eCode:'Televizyondaki 6 haneli kodu gir.',eUsr:'Kullanıcı adını gir.',ePwd:'Şifre en az 6 karakter.',signing:'Giriş yapılıyor…',eWrong:'Kullanıcı adı ya da şifre yanlış.',eSign:'Giriş yapılamadı, tekrar dene.',signedH:'Giriş yapıldı',signedP:'Televizyon birkaç saniye içinde tahmin ligini açacak. Bu sayfayı kapatabilirsin.',
+ eExp:'Bu kod bulunamadı ya da süresi doldu. Televizyondaki güncel kodu kontrol et.',eNet:'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',eLink:'Liste linkini yapıştır.',eXt:'Sunucu adresi, kullanıcı adı ve şifrenin üçü de gerekli.',eHttp:'Link http:// veya https:// ile başlamalı.',eCfg:'Bu sayfanın Supabase ayarları yapılmamış.',sending:'Gönderiliyor…'};
+const LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='tr'||q==='en')return q;return /^tr\b/i.test(navigator.language||'')||(navigator.languages||[]).slice(0,1).some(l=>/^tr\b/i.test(l))?'tr':'en'})();
+const T=k=>(LANG==='tr'?TR:EN)[k];
+document.documentElement.lang=LANG;
+if(LANG==='en'){document.querySelectorAll('[data-i]').forEach(e=>{const v=EN[e.dataset.i];if(v)e.textContent=v});document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=EN[e.dataset.ph])}
+document.title=T('title');
 const $=s=>document.querySelector(s);let tab='link';
 const SBH=Object.assign({apikey:SB_KEY,'Content-Type':'application/json'},/^eyJ/.test(SB_KEY)?{Authorization:'Bearer '+SB_KEY}:{});
 async function pairFill(code,payload){const r=await fetch(SB_URL.replace(/\/+$/,'')+'/rest/v1/rpc/ragnar_pair_fill',{method:'POST',headers:SBH,body:JSON.stringify({p_code:code,p_payload:payload})});if(!r.ok)throw new Error('pair');return await r.json()}
 const fmtCode=e=>{const d=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=d.length>3?d.slice(0,3)+' '+d.slice(3):d};
 /* ?t=cl: Şampiyonlar Ligi tahmin ligine giriş (tahmin sitesiyle aynı hesap) */
 if(new URLSearchParams(location.search).get('t')==='cl'){
- document.title='Ragnar – Tahmin ligine giriş';$('#form').hidden=true;$('#clform').hidden=false;$('#privtv').hidden=true;$('#privcl').hidden=false;
+ document.title=T('tClTitle');$('#form').hidden=true;$('#clform').hidden=false;$('#privtv').hidden=true;$('#privcl').hidden=false;
  const c0=new URLSearchParams(location.search).get('c');if(c0)$('#ccode').value=c0.replace(/\D/g,'').replace(/^(\d{3})(\d{0,3})/,'$1 $2').trim();
  $('#ccode').addEventListener('input',fmtCode);(c0?$('#cusr'):$('#ccode')).focus();
  const csay=(t,err)=>{$('#cmsg').textContent=t;$('#cmsg').className=err?'err':''};
  $('#cpwd').addEventListener('keydown',e=>{if(e.key==='Enter')$('#csend').click()});
  $('#csend').onclick=async()=>{
   const code=$('#ccode').value.replace(/\D/g,''),u=$('#cusr').value.trim().toLowerCase().replace(/\s+/g,''),p=$('#cpwd').value;
-  if(code.length!==6)return csay('Televizyondaki 6 haneli kodu gir.',1);if(u.length<2)return csay('Kullanıcı adını gir.',1);if(p.length<6)return csay('Şifre en az 6 karakter.',1);
-  $('#csend').disabled=true;csay('Giriş yapılıyor…');
+  if(code.length!==6)return csay(T('eCode'),1);if(u.length<2)return csay(T('eUsr'),1);if(p.length<6)return csay(T('ePwd'),1);
+  $('#csend').disabled=true;csay(T('signing'));
   try{const r=await fetch(SB_URL.replace(/\/+$/,'')+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:u+'@tahmin.local',password:p})});
    const j=await r.json().catch(()=>({}));
-   if(!r.ok||!j.refresh_token){csay(/invalid/i.test((j&&(j.error_description||j.msg||j.error_code||j.code))||'')||r.status===400?'Kullanıcı adı ya da şifre yanlış.':'Giriş yapılamadı, tekrar dene.',1);$('#csend').disabled=false;return}
+   if(!r.ok||!j.refresh_token){csay(/invalid/i.test((j&&(j.error_description||j.msg||j.error_code||j.code))||'')||r.status===400?T('eWrong'):T('eSign'),1);$('#csend').disabled=false;return}
    const ok=await pairFill(code,JSON.stringify({k:'cl',r:j.refresh_token}));
-   if(ok){$('#clform').hidden=true;$('#doneh').textContent='Giriş yapıldı';$('#donep').textContent='Televizyon birkaç saniye içinde tahmin ligini açacak. Bu sayfayı kapatabilirsin.';$('#done').style.display='block'}
-   else{csay('Bu kod bulunamadı ya da süresi doldu. Televizyondaki güncel kodu kontrol et.',1);$('#csend').disabled=false}}
-  catch(e){csay('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',1);$('#csend').disabled=false}};
+   if(ok){$('#clform').hidden=true;$('#doneh').textContent=T('signedH');$('#donep').textContent=T('signedP');$('#done').style.display='block'}
+   else{csay(T('eExp'),1);$('#csend').disabled=false}}
+  catch(e){csay(T('eNet'),1);$('#csend').disabled=false}};
 }
 const qc=new URLSearchParams(location.search).get('c');if(qc)$('#code').value=qc.replace(/\D/g,'').replace(/^(\d{3})(\d{0,3})/,'$1 $2').trim();
 $('#code').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,6);e.target.value=d.length>3?d.slice(0,3)+' '+d.slice(3):d});
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$('#t-link').hidden=tab!=='link';$('#t-xt').hidden=tab!=='xt'});
 const say=(t,err)=>{$('#msg').textContent=t;$('#msg').className=err?'err':''};
 $('#send').onclick=async()=>{
- const code=$('#code').value.replace(/\D/g,'');if(code.length!==6)return say('Televizyondaki 6 haneli kodu gir.',1);
+ const code=$('#code').value.replace(/\D/g,'');if(code.length!==6)return say(T('eCode'),1);
  let a,u='',p='';
- if(tab==='link'){a=$('#link').value.trim();if(!a)return say('Liste linkini yapıştır.',1)}
- else{a=$('#srv').value.trim();u=$('#usr').value.trim();p=$('#pwd').value;if(!a||!u||!p)return say('Sunucu adresi, kullanıcı adı ve şifrenin üçü de gerekli.',1)}
- if(!/^https?:\/\//i.test(a)&&!/^[\w.-]+(:\d+)?(\/|$)/.test(a))return say('Link http:// veya https:// ile başlamalı.',1);
- if(!SB_URL||!SB_KEY)return say('Bu sayfanın Supabase ayarları yapılmamış.',1);
- $('#send').disabled=true;say('Gönderiliyor…');
+ if(tab==='link'){a=$('#link').value.trim();if(!a)return say(T('eLink'),1)}
+ else{a=$('#srv').value.trim();u=$('#usr').value.trim();p=$('#pwd').value;if(!a||!u||!p)return say(T('eXt'),1)}
+ if(!/^https?:\/\//i.test(a)&&!/^[\w.-]+(:\d+)?(\/|$)/.test(a))return say(T('eHttp'),1);
+ if(!SB_URL||!SB_KEY)return say(T('eCfg'),1);
+ $('#send').disabled=true;say(T('sending'));
  try{const r=await fetch(SB_URL.replace(/\/+$/,'')+'/rest/v1/rpc/ragnar_pair_fill',{method:'POST',headers:Object.assign({apikey:SB_KEY,'Content-Type':'application/json'},/^eyJ/.test(SB_KEY)?{Authorization:'Bearer '+SB_KEY}:{}),body:JSON.stringify({p_code:code,p_payload:JSON.stringify({a,u,p})})});
   if(!r.ok)throw new Error();const ok=await r.json();
-  if(ok){$('#form').hidden=true;$('#done').style.display='block'}else{say('Bu kod bulunamadı ya da süresi doldu. Televizyondaki güncel kodu kontrol et.',1);$('#send').disabled=false}}
- catch(e){say('Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',1);$('#send').disabled=false}};
+  if(ok){$('#form').hidden=true;$('#done').style.display='block'}else{say(T('eExp'),1);$('#send').disabled=false}}
+ catch(e){say(T('eNet'),1);$('#send').disabled=false}};
 </script>
 </body></html>

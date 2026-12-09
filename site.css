@@ -205,7 +205,7 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
   .btn.solid:hover{background:#000}
   .btn:not(.solid):hover{background:rgba(127,127,127,.12)}
 }
-/* page to page: the colour flows into the next page, the menu line slides, the icon grows (vt.js) */
+/* page to page: the colour flows into the next page, the menu line slides (vt.js) */
 @media (prefers-reduced-motion:no-preference){
   @view-transition{navigation:auto}
   ::view-transition{animation:vt-wash .42s cubic-bezier(.4,0,.2,1) both}
@@ -217,8 +217,6 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
   ::view-transition-group(nav),::view-transition-old(nav),::view-transition-new(nav){animation-duration:.42s}
   ::view-transition-group(navline){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
   ::view-transition-old(navline),::view-transition-new(navline){animation-duration:.42s;height:100%}
-  ::view-transition-group(app-icon){animation-duration:.48s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}
-  ::view-transition-old(app-icon),::view-transition-new(app-icon){animation-duration:.48s;height:100%;width:100%;object-fit:contain}
 }
 @media (max-width:360px){
   .nav ul{gap:12px;font-size:13px}.logo{font-size:19px;gap:6px}.logo img{width:26px;height:26px}
