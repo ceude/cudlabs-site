@@ -37,6 +37,17 @@ h1{font:500 clamp(36px,9vw,46px)/1.08 var(--fo);text-transform:uppercase;margin:
 .dev .chg{margin-left:auto;background:none;border:0;color:var(--mut);font-weight:700;font-size:13.5px;cursor:pointer;padding:10px 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#ffffff33}
 #code{width:100%;background:#0a0d12;border:1px solid var(--line);border-radius:12px;padding:14px 12px;font:600 32px/1 var(--fo);letter-spacing:.32em;text-indent:.32em;text-align:center;color:var(--acc);outline:none;transition:border-color .15s,box-shadow .15s}
 #code::placeholder{color:#3a414d}
+.cwrap{position:relative}
+.cwrap .sp{position:absolute;right:16px;top:50%;margin-top:-10px;width:20px;height:20px;border-radius:50%;border:2.5px solid #ffffff1f;border-top-color:var(--acc);animation:spin .8s linear infinite;display:none}
+.cwrap.busy .sp{display:block}
+.ttl{display:flex!important;align-items:center;gap:7px}
+.ttl .dot{width:7px;height:7px;border-radius:50%;background:#3ccf7a;box-shadow:0 0 0 3px #3ccf7a26;flex:none}
+.ttl.low{color:#f5c56b}.ttl.low .dot{background:var(--acc);box-shadow:0 0 0 3px #f0b23a2e}
+.same{display:flex;align-items:center;gap:9px;margin:14px 0 0;padding-top:14px;border-top:1px solid var(--line);color:#d6d9de;font-size:13.5px;font-weight:600}
+.same svg{width:16px;color:var(--acc);flex:none}
+.same span{text-wrap:balance}
+.cwrap.err #code{border-color:#e5484d;box-shadow:0 0 0 3px #e5484d26}
+.sum .new span:last-child{color:var(--tx);font-weight:700}
 #code:focus{border-color:var(--acc);box-shadow:0 0 0 3px #f0b23a2e}
 .hint{color:var(--dim);font-size:13px;margin:10px 2px 0}
 .err{color:#ff8a8d}
@@ -47,7 +58,8 @@ h1{font:500 clamp(36px,9vw,46px)/1.08 var(--fo);text-transform:uppercase;margin:
 .plan .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--acc)}
 .plan b{display:block;font-weight:800;font-size:16px}
 .plan small{color:var(--mut);font-size:13px}
-.plan .pr{margin-left:auto;text-align:right;font:600 22px/1 var(--fo);letter-spacing:.02em}
+.plan>div:nth-of-type(1){flex:1;min-width:0}
+.plan .pr{margin-left:auto;text-align:right;white-space:nowrap;flex:none;font:600 22px/1 var(--fo);letter-spacing:.02em}
 .plan .pr i{display:block;font:600 12px/1.6 var(--fb);font-style:normal;color:var(--mut);letter-spacing:0}
 .inc{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px;color:#cdd0d6;font-size:14px}
 .inc li{display:flex;gap:10px;align-items:center}
@@ -67,7 +79,8 @@ h1{font:500 clamp(36px,9vw,46px)/1.08 var(--fo);text-transform:uppercase;margin:
 .bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(0deg,#0a0d12f2,#0a0d1200);pointer-events:none}
 .pay{width:100%;min-height:58px;font-size:16.5px;border-radius:14px}
 .pay svg{width:18px}
-.pay[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.pay[disabled]{background:var(--s2);color:#7d8491;cursor:not-allowed;box-shadow:0 0 0 1px var(--line) inset}
+.pay.busy[disabled]{background:var(--acc);color:var(--acc-ink)}
 .pay .sp{width:18px;height:18px;border-radius:50%;border:2.5px solid #0a0d1240;border-top-color:var(--acc-ink);animation:spin .8s linear infinite;display:none}
 .pay.busy .sp{display:block}.pay.busy svg{display:none}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -123,13 +136,14 @@ footer a{color:var(--mut);text-decoration:none}
       <span class="lbl" data-t="tvL">Televizyon</span>
       <div class="dev" id="devView" hidden>
         <span class="ic"><svg aria-hidden="true"><use href="#tvg"/></svg></span>
-        <div><div class="cd tnum" id="devCode">000 000</div><small data-t="tvOk">Ragnar’daki kod</small></div>
+        <div><div class="cd tnum" id="devCode">000 000</div><small class="ttl" id="ttlRow"><i class="dot" aria-hidden="true"></i><span id="ttl"></span></small></div>
         <button type="button" class="chg" id="chg" data-t="chg">Değiştir</button>
       </div>
       <div id="devEdit">
-        <input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" aria-label="Televizyondaki 6 haneli kod" data-ta="codeA" aria-describedby="codeHint">
-        <p class="hint" id="codeHint" data-t="codeH">Kodu Ragnar’da Hesap ekranında, QR’ın altında görürsün.</p>
+        <div class="cwrap"><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" aria-label="Televizyondaki 6 haneli kod" data-ta="codeA" aria-describedby="codeHint"><i class="sp" aria-hidden="true"></i></div>
+        <p class="hint" id="codeHint" data-t="codeH">Kod, Ragnar’ın ödeme ekranında QR’ın yanında yazar.</p>
       </div>
+      <p class="same"><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="same">TV ekranındaki kodla aynı olduğundan emin ol.</span></p>
     </div>
 
     <div class="blk">
@@ -152,7 +166,8 @@ footer a{color:var(--mut);text-decoration:none}
 
     <div class="sum" aria-live="polite">
       <div><span data-t="sP">Yıllık paket</span><span class="tnum"><span id="sAmt">0.00</span> EUR</span></div>
-      <div><span data-t="sU">Yeni bitiş</span><span id="sEnd" data-t="sEndV">mevcut süre + 12 ay</span></div>
+      <div><span data-t="sC">Mevcut bitiş</span><span id="sCur">–</span></div>
+      <div class="new"><span data-t="sU">Ödeme sonrası bitiş</span><span id="sEnd">–</span></div>
       <div class="tot"><span data-t="sT">Toplam</span><span class="tnum"><span id="tAmt">0.00</span> EUR</span></div>
     </div>
 
@@ -165,8 +180,8 @@ footer a{color:var(--mut);text-decoration:none}
   <section class="done" id="done" aria-live="polite">
     <div class="ring"><svg aria-hidden="true"><use href="#ok"/></svg></div>
     <div class="eyebrow" data-t="dEy">Teşekkürler</div>
-    <h1 data-t="dH">Aboneliğin uzatıldı</h1>
-    <p class="sub" data-t="dP">Televizyonun birkaç saniye içinde güncellenir. Güncellenmezse Ragnar’ı kapatıp yeniden aç.</p>
+    <h1 data-t="dH">Ödeme alındı</h1>
+    <p class="sub" data-t="dP">TV ekranı birkaç saniye içinde kendiliğinden kapanacak.</p>
     <div class="cd tnum" id="doneCode"></div>
     <a class="btn btn-ghost" href="/ragnar/" data-t="dB">Ragnar’a dön</a>
   </section>
@@ -179,67 +194,140 @@ footer a{color:var(--mut);text-decoration:none}
 
 <script src="/ragnar/i18n.js"></script>
 <script>
-/* Payment setup. Fill in when the payment provider is chosen:
-   provider: null keeps the page in "coming soon" mode.
-   createCheckout(order) must return a hosted checkout URL; the provider sends the customer back to
-   /ragnar/payment/?c=<code>&status=success|cancel and confirms the payment to the backend by webhook. */
+/* Payment setup.
+   Code check: Supabase RPC ragnar_pay_code_info with the public (publishable) key, read-only.
+   Extending the subscription is NOT done here: the provider's webhook (server, service_role key)
+   calls ragnar_sub_extend {p_code, p_ref}. This page only passes the code to the provider as
+   metadata (ragnar_code).
+   provider: null keeps the page in "coming soon" mode. createCheckout(order) must return a hosted
+   checkout URL; set its return URLs to /ragnar/payment/?c=<code>&status=success|cancel. */
 window.RAGNAR_PAY={
   currency:'EUR',
   plans:{yearly:{months:12,amount:0}},
   provider:null,
-  createCheckout:null // async function(order){ return 'https://checkout.example/...' }
+  createCheckout:null // async function(order){ /* order.metadata.ragnar_code */ return 'https://checkout...' }
 };
 (function(){
-  var $=function(s){return document.querySelector(s)},P=RAGNAR_PAY,plan='yearly',code='';
-  var qs=new URLSearchParams(location.search);
-  function fmtCode(v){var d=String(v||'').replace(/\D/g,'').slice(0,6);return d.length>3?d.slice(0,3)+' '+d.slice(3):d}
-  function money(n){return Number(n).toFixed(2)}
-  function setDev(c){code=c;$('#devCode').textContent=fmtCode(c);$('#devView').hidden=false;$('#devEdit').hidden=true}
-  function editDev(){$('#devView').hidden=true;$('#devEdit').hidden=false;$('#code').value=fmtCode(code);$('#code').focus()}
-    var TRM={payBtn:'Öde',eCode:'Televizyondaki 6 haneli kodu gir.',eMail:'E-posta adresini kontrol et.',soon:'<b>Ödeme sistemi çok yakında.</b> Sayfa hazır; ödeme altyapısı bağlandığında buradan tek dokunuşla ödeyebileceksin.',eFail:'Ödeme başlatılamadı. Lütfen tekrar dene.',cancel:'Ödeme tamamlanmadı. Hazır olduğunda tekrar deneyebilirsin.'};
+  var SB_URL='https://kuuwdpzyeovkfjoradwq.supabase.co',SB_KEY='sb_publishable_M-QnplymNuUQVcbHQr0_RQ_wLh2YFOp';
+  var $=function(s){return document.querySelector(s)},P=RAGNAR_PAY,plan='yearly',qs=new URLSearchParams(location.search);
+  var code='',info=null,left=0,t0=0,seq=0,pollT=null,tickT=null;
+  var TRM={payBtn:'Öde',ttl:'Kod geçerli',ttlEnd:'Kodun süresi doldu',noSub:'Abonelik yok',
+    eCode:'Televizyondaki 6 haneli kodu gir.',eMail:'E-posta adresini kontrol et.',
+    eNF:'Kod bulunamadı ya da süresi doldu, TV’deki güncel kodu gir.',
+    eNet:'Bağlantı kurulamadı. İnternetini kontrol edip tekrar dene.',
+    soon:'<b>Ödeme sistemi çok yakında.</b> Sayfa hazır; ödeme altyapısı bağlandığında buradan tek dokunuşla ödeyebileceksin.',
+    eFail:'Ödeme başlatılamadı. Lütfen tekrar dene.',cancel:'Ödeme tamamlanmadı. Hazır olduğunda tekrar deneyebilirsin.'};
   function tt(k){return RG.t(k,TRM[k])}
+  function loc(){return RG.lang==='tr'?'tr-TR':'en-GB'}
+  function fmtCode(v){var d=String(v||'').replace(/\D/g,'').slice(0,6);return d.length>3?d.slice(0,3)+' '+d.slice(3):d}
+  function fmtDate(v){if(!v)return null;var d=new Date(v);return isNaN(d)?String(v):d.toLocaleDateString(loc(),{day:'numeric',month:'long',year:'numeric'})}
+  function money(n){return Number(n).toFixed(2)}
   function say(k,bad){var n=$('#notice');n.dataset.k=k;n.innerHTML=tt(k);n.className='notice on'+(bad?' bad':'');var r=n.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-150)n.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
-  function hush(){$('#notice').className='notice'}
-  function price(){var a=money(P.plans[plan].amount);['#pAmt','#sAmt','#tAmt'].forEach(function(s){$(s).textContent=a});$('#payT').textContent=tt('payBtn')+' · '+a+' '+P.currency}
+  function hush(){var n=$('#notice');n.className='notice';n.dataset.k=''}
 
-  var c0=(qs.get('c')||qs.get('code')||'').replace(/\D/g,'');
-  if(/^\d{6}$/.test(c0))setDev(c0);
-  $('#code').addEventListener('input',function(e){e.target.value=fmtCode(e.target.value);code=e.target.value.replace(/\D/g,'');$('#code').classList.remove('err');if(code.length===6){hush();$('#code').blur();setDev(code)}});
-  $('#chg').addEventListener('click',editDev);
+  async function codeInfo(c){
+    var h={apikey:SB_KEY,'Content-Type':'application/json'};if(/^eyJ/.test(SB_KEY))h.Authorization='Bearer '+SB_KEY;
+    var r=await fetch(SB_URL+'/rest/v1/rpc/ragnar_pay_code_info',{method:'POST',headers:h,body:JSON.stringify({p_code:c}),cache:'no-store'});
+    if(!r.ok)throw new Error('http '+r.status);
+    var j=await r.json();if(Array.isArray(j))j=j[0]||{};return j||{};
+  }
+
+  /* view */
+  function paint(){
+    var ok=!!info;
+    $('#pay').disabled=!ok;
+    $('#sCur').textContent=ok?(fmtDate(info.bitis)||tt('noSub')):'–';
+    $('#sEnd').textContent=ok?(fmtDate(info.yeni_bitis)||'–'):'–';
+    ttl();
+  }
+  function remaining(){return Math.max(0,Math.round(left-(Date.now()-t0)/1000))}
+  function ttl(){
+    if(!info)return;var s=remaining(),m=Math.floor(s/60),x=s%60;
+    $('#ttl').textContent=s>0?tt('ttl')+' · '+m+':'+(x<10?'0':'')+x:tt('ttlEnd');
+    $('#ttlRow').classList.toggle('low',s<300);
+    if(s<=0)drop('eNF');
+  }
+  function stopTimers(){clearInterval(pollT);clearInterval(tickT);pollT=tickT=null}
+  function showEdit(focus){$('#devView').hidden=true;$('#devEdit').hidden=false;$('#code').value=fmtCode(code);if(focus)$('#code').focus()}
+  function drop(k){seq++;stopTimers();info=null;code='';$('#code').value='';showEdit(false);paint();if(k)say(k,1)}
+  function accept(c,j){
+    verify.n=0;
+    code=c;info=j;left=Number(j.kalan_sn)||0;t0=Date.now();
+    $('#devCode').textContent=fmtCode(c);$('#devView').hidden=false;$('#devEdit').hidden=true;
+    if($('#notice').dataset.k!=='cancel')hush();paint();stopTimers();
+    tickT=setInterval(ttl,1000);
+    pollT=setInterval(function(){if(!document.hidden)recheck()},15000);
+  }
+  async function verify(c){
+    var my=++seq,w=$('.cwrap');w.classList.add('busy');$('#code').setAttribute('aria-busy','true');
+    try{var j=await codeInfo(c);if(my!==seq)return;
+      if(j&&j.ok)accept(c,j);else{code='';info=null;paint();say('eNF',1);w.classList.add('err')}
+    }catch(e){if(my!==seq)return;say('eNet',1);if((verify.n=(verify.n||0)+1)<=3)setTimeout(function(){if(my===seq&&$('#code').value.replace(/\D/g,'')===c)verify(c)},4000)}
+    finally{if(my===seq){w.classList.remove('busy');$('#code').removeAttribute('aria-busy')}}
+  }
+  async function recheck(){
+    if(!code)return false;var my=seq,c=code;
+    try{var j=await codeInfo(c);if(my!==seq||c!==code)return false;
+      if(j&&j.ok){info=j;left=Number(j.kalan_sn)||0;t0=Date.now();paint();return true}
+      drop('eNF');return false;
+    }catch(e){return !!info}
+  }
+
+  $('#code').addEventListener('input',function(e){
+    var v=fmtCode(e.target.value);e.target.value=v;$('.cwrap').classList.remove('err');var d=v.replace(/\D/g,'');
+    if(d.length===6){hush();verify(d)}else{seq++;$('.cwrap').classList.remove('busy')}
+  });
+  $('#chg').addEventListener('click',function(){seq++;stopTimers();info=null;var c=code;code='';paint();$('#code').value=fmtCode(c);showEdit(true);$('#code').select()});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden&&info)recheck()});
 
   $('#form').addEventListener('submit',async function(e){
     e.preventDefault();
-    if(!/^\d{6}$/.test(code)){$('#devView').hidden=true;$('#devEdit').hidden=false;$('#code').focus();say('eCode',1);return}
+    if(!info){showEdit(true);say('eCode',1);return}
     var mail=$('#mail').value.trim();
     if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){$('#mail').focus();say('eMail',1);return}
-    if(!P.provider||typeof P.createCheckout!=='function'){say('soon');if(navigator.vibrate)navigator.vibrate(12);return}
     var b=$('#pay');b.classList.add('busy');b.disabled=true;hush();
+    var still=await recheck();
+    if(!still){b.classList.remove('busy');if(!info)return;b.disabled=false;return}
+    if(!P.provider||typeof P.createCheckout!=='function'){b.classList.remove('busy');b.disabled=false;say('soon');if(navigator.vibrate)navigator.vibrate(12);return}
     try{
-      var url=await P.createCheckout({code:code,plan:plan,months:P.plans[plan].months,amount:P.plans[plan].amount,currency:P.currency,email:mail||null,lang:RG.lang});
+      var url=await P.createCheckout({code:code,plan:plan,months:P.plans[plan].months,amount:P.plans[plan].amount,currency:P.currency,email:mail||null,lang:RG.lang,
+        metadata:{ragnar_code:code},
+        success_url:location.origin+'/ragnar/payment/?c='+code+'&status=success',
+        cancel_url:location.origin+'/ragnar/payment/?c='+code+'&status=cancel'});
       location.href=url;
     }catch(err){b.classList.remove('busy');b.disabled=false;say('eFail',1)}
   });
-  
+
   RG.init({
     __title:'Ragnar · Extend your subscription',
     ey:'Subscription',h1:'Extend your subscription',sub:'Confirm your TV, check the yearly plan, pay. That’s it.',
-    tvL:'TV',tvOk:'Code shown in Ragnar',chg:'Change',codeA:'6-digit code on your TV',codeH:'You’ll find the code in Ragnar’s Account screen, below the QR.',
+    tvL:'TV',chg:'Change',codeA:'6-digit code on your TV',codeH:'The code is shown next to the QR on Ragnar’s payment screen.',
+    same:'Make sure it matches the code on your TV screen.',
     plL:'Plan',plN:'Yearly plan',plD:'12 months, every feature',plPer:'once a year',
     i1:'Your remaining time is kept; 12 months are added on top',i2:'No auto-renewal, no surprise charges',
     mL:'Email (for your receipt)',mP:'you@example.com',
-    sP:'Yearly plan',sU:'New end date',sEndV:'current period + 12 months',sT:'Total',
-    payBtn:'Pay',safe:'Payment is completed on our secure payment provider’s page. Your card details never reach Ragnar.',
-    dEy:'Thank you',dH:'Subscription extended',dP:'Your TV updates within a few seconds. If it doesn’t, close Ragnar and open it again.',dB:'Back to Ragnar',
+    sP:'Yearly plan',sC:'Current end date',sU:'End date after payment',sT:'Total',
+    payBtn:'Pay',ttl:'Code valid',ttlEnd:'Code expired',noSub:'No subscription',
+    safe:'Payment is completed on our secure payment provider’s page. Your card details never reach Ragnar.',
+    dEy:'Thank you',dH:'Payment received',dP:'The screen on your TV will close by itself in a few seconds.',dB:'Back to Ragnar',
     help:'Help: <a href="mailto:support@cudlabs.com">support@cudlabs.com</a>',
     eCode:'Enter the 6-digit code shown on your TV.',eMail:'Please check your email address.',
+    eNF:'Code not found or expired. Enter the current code shown on your TV.',
+    eNet:'Couldn’t connect. Check your internet connection and try again.',
     soon:'<b>Payments are coming very soon.</b> This page is ready; once the payment provider is connected you’ll pay here in one tap.',
     eFail:'Couldn’t start the payment. Please try again.',cancel:'The payment wasn’t completed. You can try again whenever you’re ready.'
   },{initial:'device'});
-  price();document.addEventListener('rg:lang',function(){price();var n=$('#notice');if(n.dataset.k&&n.classList.contains('on'))say(n.dataset.k,n.classList.contains('bad'))});
 
-  var st=qs.get('status');
-  if(st==='success'){document.body.classList.add('ok');$('#done').classList.add('on');$('#doneCode').textContent=code?fmtCode(code):''}
-  else if(st==='cancel'){say('cancel',1)}
+  function price(){var a=money(P.plans[plan].amount);['#pAmt','#sAmt','#tAmt'].forEach(function(s){$(s).textContent=a});$('#payT').textContent=tt('payBtn')+' · '+a+' '+P.currency}
+  price();paint();
+  document.addEventListener('rg:lang',function(){price();paint();var n=$('#notice');if(n.dataset.k&&n.classList.contains('on'))say(n.dataset.k,n.classList.contains('bad'))});
+
+  var st=qs.get('status'),c0=(qs.get('c')||qs.get('code')||'').replace(/\D/g,'');
+  if(st==='success'){document.body.classList.add('ok');$('#done').classList.add('on');$('#doneCode').textContent=/^\d{6}$/.test(c0)?fmtCode(c0):''}
+  else{
+    if(st==='cancel')say('cancel',1);
+    if(/^\d{6}$/.test(c0)){$('#code').value=fmtCode(c0);verify(c0)}
+  }
 })();
 </script>
 </body>
