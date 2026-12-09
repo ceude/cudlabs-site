@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /ragnar/payment/
+Disallow: /ragnar/pair/
+
+Sitemap: https://cudlabs.com/sitemap.xml
