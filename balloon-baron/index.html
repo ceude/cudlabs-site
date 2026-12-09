@@ -56,7 +56,8 @@ dl.stats dd{font-size:13px;color:rgba(246,242,234,.6)}
 .feats h3{font-size:24px;font-weight:440;margin-bottom:8px}
 .feats p{font-size:15.5px;color:rgba(246,242,234,.7)}
 
-.strip{overflow-x:auto;scrollbar-width:thin;padding-bottom:8px}
+.strip{overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none;padding-bottom:8px;overscroll-behavior-x:contain}
+.strip::-webkit-scrollbar{display:none}
 .strip .row{display:flex;gap:20px;padding:0 max(28px,calc((100vw - 1200px)/2))}
 .strip figure{flex:none;width:230px}
 .strip img{border-radius:22px;box-shadow:0 24px 50px rgba(5,3,20,.45)}
