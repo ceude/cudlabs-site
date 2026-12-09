@@ -62,6 +62,9 @@ body{background:
 .hero h1{font:500 clamp(46px,6.3vw,92px)/1.02 var(--fo);text-transform:uppercase;letter-spacing:.005em;margin:0 0 24px;text-wrap:balance}
 .lead{color:#c9ccd2;font-size:clamp(16px,1.35vw,18px);max-width:34em;margin:0 0 30px;text-wrap:pretty}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn-pair{color:var(--mut);gap:8px}.top .btn-pair{padding-inline:14px}.btn-pair svg{width:18px;height:18px;flex:none}.top .btn-pair svg{width:16px;height:16px}
+.cta-pair{display:none}@media (max-width:620px){.cta-pair{display:inline-flex}}
+@media (hover:hover){.btn-pair:hover{color:var(--tx)}}
 .devs{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
 .devs span{display:inline-flex;align-items:center;gap:9px}
 .devs svg{width:20px;color:var(--acc)}
@@ -187,6 +190,7 @@ footer a{color:var(--mut);text-decoration:none}
   <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg id="vt-icon" viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
   <nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tr" aria-pressed="true">TR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
+    <a class="btn btn-ghost go btn-pair" href="/ragnar/pair/"><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="ctaPair">Pair a TV</span></a>
     <a class="btn btn-gold go" href="/ragnar/payment/" data-t="navPay">Extend subscription</a>
   </nav>
 </header>
@@ -199,6 +203,7 @@ footer a{color:var(--mut);text-decoration:none}
       <div class="cta">
         <a class="btn btn-gold" href="/ragnar/payment/" data-t="ctaPay">Extend subscription</a>
         <a class="btn btn-ghost" href="#features" data-t="ctaMore">See the screens</a>
+        <a class="btn btn-ghost btn-pair cta-pair" href="/ragnar/pair/"><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="ctaPair">Pair a TV</span></a>
       </div>
       <div class="devs">
         <span><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="devS"><b>Samsung</b> Tizen, 2023 and later</span></span>
@@ -309,7 +314,7 @@ footer a{color:var(--mut);text-decoration:none}
     skip:'İçeriğe geç',navPay:'Aboneliği uzat',
     h1:'İzlemenin yeni nesli.',
     lead:'Ragnar, Samsung ve LG akıllı televizyonlar için hızlı bir IPTV oynatıcısı. Listeni telefonundan ekle; canlı yayınlar, rehber, diziler ve filmler tek kumandaya bağlansın.',
-    ctaPay:'Aboneliği uzat',ctaMore:'Ekranları gör',
+    ctaPay:'Aboneliği uzat',ctaMore:'Ekranları gör',ctaPair:'TV bağla',
     devS:'<b>Samsung</b> Tizen, 2023 ve sonrası',devL:'<b>LG</b> webOS, 2023 ve sonrası',
     tvAria:'Ragnar Ambient modu: saat, hava durumu ve tablo',wx:'Parçalı bulutlu, 12°',
     fH:'Kumandaya göre tasarlandı.',fP:'Her ekran on adım öteden okunur, her tuş tek bir iş yapar.',menuA:'Ragnar ekranları',
