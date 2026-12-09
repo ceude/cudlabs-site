@@ -205,12 +205,21 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
   .btn.solid:hover{background:#000}
   .btn:not(.solid):hover{background:rgba(127,127,127,.12)}
 }
-/* page to page: a short crossfade, the nav stays put */
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-out .22s ease both}
-::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
+/* page to page: the colour flows into the next page, the menu line slides, the icon grows (vt.js) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition{animation:vt-wash .42s cubic-bezier(.4,0,.2,1) both}
+  @keyframes vt-wash{from{background:var(--vt-from,transparent)}to{background:var(--vt-to,transparent)}}
+  ::view-transition-old(root){animation:vt-out .2s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:vt-in .26s cubic-bezier(0,0,.2,1) .16s both}
+  @keyframes vt-out{to{opacity:0}}
+  @keyframes vt-in{from{opacity:0}}
+  ::view-transition-group(nav),::view-transition-old(nav),::view-transition-new(nav){animation-duration:.42s}
+  ::view-transition-group(navline){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(navline),::view-transition-new(navline){animation-duration:.42s;height:100%}
+  ::view-transition-group(app-icon){animation-duration:.48s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}
+  ::view-transition-old(app-icon),::view-transition-new(app-icon){animation-duration:.48s;height:100%;width:100%;object-fit:contain}
+}
 @media (max-width:360px){
   .nav ul{gap:12px;font-size:13px}.logo{font-size:19px;gap:6px}.logo img{width:26px;height:26px}
 }
@@ -259,4 +268,5 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
 .live-quiz img{border-radius:26px}
 @media (max-width:430px){.nav ul{gap:13px;font-size:13px}.nav .logo{font-size:18px;gap:6px}.nav .logo img{width:24px;height:24px}}
 @media (max-width:370px){.nav ul{gap:11px;font-size:12px}.nav .logo{font-size:16px;gap:5px}.nav .logo img{width:21px;height:21px}}
-.nav ul a[aria-current]{opacity:1;box-shadow:inset 0 -1.5px 0 var(--cur,currentColor);padding-bottom:4px}
+.nav ul a[aria-current]{opacity:1;position:relative}
+.navline{position:absolute;left:0;right:0;bottom:-4px;height:1.5px;border-radius:1px;background:var(--cur,currentColor);view-transition-name:navline;pointer-events:none}

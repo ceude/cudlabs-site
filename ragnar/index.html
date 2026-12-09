@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ragnar: the new generation player for Samsung and LG TVs</title>
+<script src="/vt.js"></script><link rel="expect" href="#vt-icon" blocking="render">
 <meta name="description" content="Ragnar is a fast, quiet IPTV player for Samsung (Tizen) and LG (webOS) TVs from 2023 on. Live TV, guide, series, films and Ambient mode.">
 <meta name="theme-color" content="#0a0d12">
 <meta property="og:title" content="Ragnar: New Generation TV">
@@ -26,16 +27,27 @@
 .cud ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font:500 15px/1.65 Figtree,system-ui,sans-serif}
 .cud ul a{color:var(--tx);text-decoration:none;opacity:.8;transition:opacity .2s}
 .cud ul a:hover,.cud ul a[aria-current]{opacity:1}
-.cud ul a[aria-current]{box-shadow:inset 0 -1.5px 0 var(--acc);padding-bottom:4px}
+.cud ul a[aria-current]{position:relative}
+.navline{position:absolute;left:0;right:0;bottom:-4px;height:1.5px;border-radius:1px;background:var(--acc);view-transition-name:navline;pointer-events:none}
 .top{padding-top:0!important}
 @media (max-width:720px){.cud-in{width:min(1200px,100% - 40px)}.cud ul{gap:16px;font-size:14px;white-space:nowrap}.cud ul .hide-s{display:none}.cud-logo{font-size:21px;gap:8px}.cud-logo img{width:30px;height:30px}}
 @media (max-width:430px){.cud ul{gap:13px;font-size:13px}.cud-logo{font-size:18px;gap:6px}.cud-logo img{width:24px;height:24px}}
 @media (max-width:370px){.cud ul{gap:11px;font-size:12px}.cud-logo{font-size:16px;gap:5px}.cud-logo img{width:21px;height:21px}}
-@view-transition{navigation:auto}
-::view-transition-old(root){animation:vt-out .22s ease both}
-::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
-@keyframes vt-out{to{opacity:0}}
-@keyframes vt-in{from{opacity:0}}
+/* page to page: the colour flows into the next page, the menu line slides, the icon grows (vt.js) */
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  ::view-transition{animation:vt-wash .42s cubic-bezier(.4,0,.2,1) both}
+  @keyframes vt-wash{from{background:var(--vt-from,transparent)}to{background:var(--vt-to,transparent)}}
+  ::view-transition-old(root){animation:vt-out .2s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:vt-in .26s cubic-bezier(0,0,.2,1) .16s both}
+  @keyframes vt-out{to{opacity:0}}
+  @keyframes vt-in{from{opacity:0}}
+  ::view-transition-group(nav),::view-transition-old(nav),::view-transition-new(nav){animation-duration:.42s}
+  ::view-transition-group(navline){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+  ::view-transition-old(navline),::view-transition-new(navline){animation-duration:.42s;height:100%}
+  ::view-transition-group(app-icon){animation-duration:.48s;animation-timing-function:cubic-bezier(.2,.8,.2,1);z-index:2}
+  ::view-transition-old(app-icon),::view-transition-new(app-icon){animation-duration:.48s;height:100%;width:100%;object-fit:contain}
+}
 body{background:
   radial-gradient(1100px 700px at 88% -8%,#f0b23a1a,transparent 60%),
   radial-gradient(900px 700px at -10% 40%,#1b2636aa,transparent 65%),
@@ -169,10 +181,10 @@ footer a{color:var(--mut);text-decoration:none}
 
 <div class="cud"><div class="cud-in">
   <a class="cud-logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="26" height="26" decoding="async"><span translate="no">cud<i>.</i>labs</span></a>
-  <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="/ragnar/" aria-current="page">Ragnar</a></li><li class="hide-s"><a href="/#contact">Contact</a></li></ul>
+  <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="/ragnar/" aria-current="page">Ragnar<span class="navline" aria-hidden="true"></span></a></li><li class="hide-s"><a href="/#contact">Contact</a></li></ul>
 </div></div>
 <header class="top">
-  <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
+  <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg id="vt-icon" viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
   <nav>
     <div class="lang" role="group" aria-label="Language"><button type="button" data-l="tr" aria-pressed="true">TR</button><button type="button" data-l="en" aria-pressed="false">EN</button></div>
     <a class="btn btn-gold go" href="/ragnar/payment/" data-t="navPay">Extend subscription</a>
