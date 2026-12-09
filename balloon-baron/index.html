@@ -103,7 +103,7 @@ footer{color:rgba(246,242,234,.8)}footer .wrap{border-color:transparent}
 </div></header>
 <main id="main">
 
-<section class="hero" id="lift" aria-label="A hot air balloon fires its burner and lifts off. Click the sky to fire the burner.">
+<section class="hero" id="lift" aria-label="A hot air balloon fires its burner and lifts off. Point at the balloon or click the sky to fire the burner.">
   <div class="sun"></div>
   <svg class="ground" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
     <path fill="#9C6A6E" opacity=".7" d="M0 170 C140 150 220 180 320 160 L346 84 Q362 46 378 84 L398 166 C500 176 560 140 650 156 L676 64 Q692 26 708 64 L726 160 C820 172 900 132 1010 158 L1036 96 Q1052 62 1068 96 L1088 164 C1200 176 1300 144 1440 156 V300 H0Z"/>
@@ -206,11 +206,19 @@ function start(){t0=clock.getElapsedTime();arrived=false;sec.classList.remove('u
 document.getElementById('again').onclick=e=>{e.stopPropagation();scrollTo({top:0,behavior:'smooth'});start();};
 const heroX=()=>W<900?(W*.3)*k(0):(W*.68-W/2)*k(0);
 sec.addEventListener('click',()=>{clickBurn=clock.getElapsedTime()+1.2});
+// mouse over the balloon fires the burner, no click needed
+const ray=new THREE.Raycaster(),ndc=new THREE.Vector2();let hx=null,hy=0,hf=0;
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){hx=e.clientX;hy=e.clientY}});
+document.addEventListener('mouseleave',()=>{hx=null});
+function hover(t){if(hx===null||(hf++%3))return;const c=canvas.getBoundingClientRect();if(hx<c.left||hx>c.right||hy<c.top||hy>c.bottom)return;
+  ndc.set((hx-c.left)/c.width*2-1,-(hy-c.top)/c.height*2+1);ray.setFromCamera(ndc,cam);
+  if(ray.intersectObject(b,true).length)clickBurn=Math.max(clickBurn,t+.45);}
 const ease=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 const smooth=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
 let prevX=0;
 function frame(){
   const t=clock.getElapsedTime(),s=t-t0,sy=scrollY;
+  hover(t);
   // hero pose
   const rise=ease((s-1.9)/3.2);
   const shake=s>.4&&s<1.9?Math.sin(s*60)*.014:0;
