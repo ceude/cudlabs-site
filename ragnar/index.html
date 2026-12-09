@@ -77,75 +77,9 @@ h2{font:500 clamp(34px,4.2vw,56px)/1.06 var(--fo);text-transform:uppercase;margi
 
 .sc{position:absolute;inset:0;opacity:0;transform:scale(1.015);transition:opacity .45s var(--ease),transform .6s var(--ease);visibility:hidden}
 .sc.on{opacity:1;transform:none;visibility:visible}
-.ui{position:absolute;inset:0;padding:3.6cqw 4cqw;display:flex;flex-direction:column;gap:2.4cqw;color:#e9e7e2;font:600 1.6cqw/1.3 var(--fb);background:radial-gradient(90% 80% at 85% 0,#2a2416,transparent 60%),linear-gradient(160deg,#141a24,#0b0f15)}
-.ui .bar{display:flex;align-items:center;justify-content:space-between}
-.ui .bar .t{font-weight:700;color:var(--mut)}
-.ui .h4{display:block;margin:0;font:700 2.4cqw/1.2 var(--fb);color:#fff}
-.fx{box-shadow:0 0 0 .3cqw var(--acc)!important}
-
-/* live TV */
-.live{display:grid;grid-template-columns:30% 1fr;gap:2.4cqw;flex:1;min-height:0}
-.chs{display:grid;gap:.8cqw;align-content:start}
-.chs div{display:flex;gap:1.4cqw;align-items:center;padding:1.1cqw 1.4cqw;border-radius:1cqw;background:#ffffff08}
-.chs em{font-style:normal;color:var(--acc);font-family:var(--fo);min-width:2.4cqw}
-.now{display:flex;flex-direction:column;gap:1.6cqw;min-height:0}
-.pv{position:relative;flex:1;border-radius:1.2cqw;overflow:hidden;background:#000 url(/ragnar/img/waterloobridgeeffectoffog.webp) center/cover}
-.pv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 60%)}
-.pv p{position:absolute;left:2cqw;right:2cqw;bottom:1.8cqw;margin:0;z-index:1;color:#fff}
-.pv p small{display:block;color:#ffffffb0;font-size:1.4cqw}
-.prog{height:.5cqw;border-radius:1cqw;background:#ffffff26;margin-top:1cqw;overflow:hidden}
-.prog i{display:block;height:100%;width:62%;background:var(--acc)}
-.epg{display:grid;gap:.8cqw;font-size:1.4cqw}
-.epg div{display:grid;grid-template-columns:38% 34% 1fr;gap:.6cqw}
-.epg span{padding:.9cqw 1.2cqw;border-radius:.8cqw;background:#ffffff0d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfd2d7}
-.epg span.n{background:#f0b23a26;color:#fff}
-
-/* series and films */
-.rowt{font-size:1.5cqw;color:var(--mut)}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
-.tiles div{position:relative;aspect-ratio:16/10;border-radius:1.2cqw;background:#000 center/cover;overflow:hidden}
-.tiles div::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 55%)}
-.tiles div p{position:absolute;left:1.2cqw;right:1.2cqw;bottom:1cqw;margin:0;z-index:1;font-size:1.4cqw;color:#fff}
-.tiles .prog{margin-top:.7cqw}
-.tiles.sm div{aspect-ratio:16/9;opacity:.75}
-
-/* match day */
-.match{flex:1;display:grid;grid-template-columns:1.3fr 1fr;gap:2.4cqw;min-height:0}
-.mcard{border-radius:1.6cqw;background:linear-gradient(160deg,#1c222c,#12161d);padding:3cqw;display:flex;flex-direction:column;justify-content:space-between}
-.teams{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
-.team{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;width:30%;text-align:center}
-.crest{width:8cqw;height:9cqw;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
-.crest.a{background:linear-gradient(90deg,#f0b23a 0 33%,#0a0d12 33% 66%,#f0b23a 66%)}
-.crest.b{background:linear-gradient(180deg,#5b84c4 0 50%,#e9e7e2 50%)}
-.ko{text-align:center}
-.ko b{display:block;font:500 6cqw/1 var(--fo);color:#fff}
-.ko small{color:var(--mut);font-size:1.4cqw}
-.watch{align-self:flex-start;padding:1.2cqw 2.6cqw;border-radius:1cqw;background:var(--acc);color:#0a0d12;font-weight:800}
-.mlist{display:grid;gap:1cqw;align-content:start}
-.mlist div{display:flex;justify-content:space-between;gap:1cqw;padding:1.4cqw 1.6cqw;border-radius:1cqw;background:#ffffff08;font-size:1.4cqw}
-.mlist em{font-style:normal;color:var(--acc);font-family:var(--fo)}
-
-/* ambient in the tour */
-.sc .art{position:absolute;inset:0;background:#000 url(/ragnar/img/haystackatgiverny.webp) center/cover}
-
-/* pairing */
-.pairs{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6cqw;padding:0 4cqw}
-.pairs b{display:block;font:600 4cqw/1 var(--fo);letter-spacing:.3em;margin-bottom:1.6cqw}
-.pairs small{display:block;color:var(--mut);font-size:1.7cqw}
-.pairs .code{font:600 6.4cqw/1 var(--fo);letter-spacing:.14em;color:var(--acc);margin-top:2.4cqw}
-.qr{width:24cqw;aspect-ratio:1;background:#f3f1ec;border-radius:1.6cqw;padding:1.8cqw}
-.qr svg{width:100%;height:100%}
-
-/* profiles */
-.who{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw}
-.who .h4{font-size:3cqw}
-.avs{display:flex;gap:4cqw}
-.av{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;color:#cfd2d7}
-.av i{display:grid;place-items:center;width:11cqw;height:11cqw;border-radius:50%;font:600 4cqw/1 var(--fo);font-style:normal;color:#0a0d12}
-.av:nth-child(1) i{background:linear-gradient(135deg,#f5c56b,#e0a028)}
-.av:nth-child(2) i{background:linear-gradient(135deg,#9fc3e8,#5b84c4)}
-.av:nth-child(3) i{background:linear-gradient(135deg,#c7d6a8,#7f9a5a)}
-.av:nth-child(4) i{background:#ffffff10;color:var(--mut);box-shadow:0 0 0 .2cqw #ffffff30 inset}
+.sc img{display:block;width:100%;height:100%;object-fit:cover}
+.fc-m{display:none}
+.fc{margin:14px 4px 0;color:var(--dim);font-size:12.5px;line-height:1.5;text-align:center;text-wrap:balance}
 
 /* setup and plan */
 .plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,88px);align-items:center}
@@ -187,7 +121,8 @@ footer a{color:var(--mut);text-decoration:none}
   .tour-in{grid-template-columns:1fr;gap:0}
   .tour-tv{position:sticky;top:0;z-index:3;order:-1;padding:10px 0 16px;background:linear-gradient(var(--bg) 85%,#0a0d1200);filter:none;margin:0 -20px;padding-inline:20px}
   .tour-tv .set{box-shadow:0 0 0 1px #2a2f37 inset,0 24px 40px -20px #000}
-  .tour-tv .stand{display:none}
+  .tour-tv .stand,.tour-tv .fc{display:none}
+  .fc-m{display:block;text-align:left;margin:14px 16px 0}
   .menu{margin-top:20px}
   .menu span{grid-template-rows:1fr;opacity:1}
   .menu span>i{padding-top:6px}
@@ -258,113 +193,28 @@ footer a{color:var(--mut);text-decoration:none}
         <h2 id="fh" data-t="fH">Designed for the remote.</h2>
         <p class="sub" data-t="fP">Every screen reads from across the room and every key does one thing.</p>
         <ul class="menu" role="tablist" aria-label="Ragnar screens" data-ta="menuA">
-          <li><button type="button" role="tab" id="t0" aria-controls="tvs" aria-selected="true"><b data-t="m0">Live TV and guide</b><span><i data-t="d0">Switch channels instantly and see what’s on now and next.</i></span></button></li>
-          <li><button type="button" role="tab" id="t1" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m1">Series and films</b><span><i data-t="d1">Pick up where you left off, with seasons, episodes and subtitles in order.</i></span></button></li>
-          <li><button type="button" role="tab" id="t2" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m2">Match day</b><span><i data-t="d2">Pick your team: kick-off, opponent and channel on one card.</i></span></button></li>
-          <li><button type="button" role="tab" id="t3" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m3">Ambient mode</b><span><i data-t="d3">When you’re not watching, the screen shows the time, the weather and paintings from great museums.</i></span></button></li>
-          <li><button type="button" role="tab" id="t4" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m4">Connect with your phone</b><span><i data-t="d4">Scan the QR and type your list on your phone, not with the remote.</i></span></button></li>
-          <li><button type="button" role="tab" id="t5" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m5">Profiles</b><span><i data-t="d5">Everyone keeps their own favourites, history and settings.</i></span></button></li>
+          <li><button type="button" role="tab" id="t0" aria-controls="tvs" aria-selected="true"><b data-t="m0">Everything on one screen</b><span><i data-t="d0">Films, series and live channels in rows. The card in focus opens up with its year, genre and rating.</i></span></button></li>
+          <li><button type="button" role="tab" id="t1" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m1">Film pages with Hue cinema light</b><span><i data-t="d1">With Philips Hue, your lights take the poster’s main colour on the film page and dim when the film starts. They go back to how they were when you stop.</i></span></button></li>
+          <li><button type="button" role="tab" id="t2" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m2">Subtitles that keep up</b><span><i data-t="d2">Missing subtitles are found online and synced for you. Show two languages at once, translate English with your own DeepL key and save lines to your notebook.</i></span></button></li>
+          <li><button type="button" role="tab" id="t3" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m3">Match day</b><span><i data-t="d3">Fifteen minutes before kick-off, Stadium entry shows both line-ups, recent form and a countdown while your Hue lights take the team colours. When your team scores, the room celebrates.</i></span></button></li>
+          <li><button type="button" role="tab" id="t4" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m4">Ambient mode</b><span><i data-t="d4">When you’re not watching, the screen shows the time, the weather and paintings from great museums.</i></span></button></li>
+          <li><button type="button" role="tab" id="t5" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m5">Profiles</b><span><i data-t="d5">Everyone gets their own history, list and subtitle language. Kids profiles only see kids’ categories.</i></span></button></li>
         </ul>
-        <p class="also" data-t="also">Home cameras and radio stations live in the same app. Tuned for Samsung and LG models from 2023 on.</p>
+        <p class="also" data-t="also">Live TV with a guide, radio stations and live city cameras are in the same app. Tuned for Samsung and LG models from 2023 on.</p>
+        <p class="fc fc-m" data-t="fc">Screens from the app. Film titles, posters, teams and names are invented for this page; the artwork is public-domain paintings.</p>
       </div>
 
       <figure class="tv tour-tv">
         <div class="set"><div class="scr" id="tvs" role="tabpanel" aria-labelledby="t0" aria-live="polite">
-          <div class="sc on" aria-label="Live TV and guide" data-ta="m0">
-            <div class="ui" aria-hidden="true">
-              <div class="bar"><div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div><span class="t clk tnum">21:47</span></div>
-              <div class="live">
-                <div class="chs">
-                  <div><em>1</em><span data-t="ch1">News</span></div>
-                  <div class="fx"><em>2</em><span data-t="ch2">Sport</span></div>
-                  <div><em>3</em><span data-t="ch3">Documentary</span></div>
-                  <div><em>4</em><span data-t="ch4">Cinema</span></div>
-                  <div><em>5</em><span data-t="ch5">Kids</span></div>
-                  <div><em>6</em><span data-t="ch6">Music</span></div>
-                </div>
-                <div class="now">
-                  <div class="pv"><p><span data-t="nowT">Evening highlights</span><small data-t="nowS">21:30 to 22:15</small><span class="prog"><i></i></span></p></div>
-                  <div class="epg">
-                    <div><span class="n" data-t="e1">Evening highlights</span><span data-t="e2">Studio talk</span><span data-t="e3">Late match</span></div>
-                    <div><span data-t="e4">Ocean worlds</span><span data-t="e5">The Silk Road</span><span data-t="e6">Night skies</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="sc" aria-label="Series and films" data-ta="m1">
-            <div class="ui" aria-hidden="true">
-              <div class="bar"><div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div><span class="t clk tnum">21:47</span></div>
-              <div class="rowt" data-t="cw">Continue watching</div>
-              <div class="tiles">
-                <div class="fx" style="background-image:url(/ragnar/img/viewofcollioure.webp)"><p>S2 E4<span class="prog"><i></i></span></p></div>
-                <div style="background-image:url(/ragnar/img/theninthwave.webp)"><p>S1 E9<span class="prog"><i style="width:30%"></i></span></p></div>
-                <div style="background-image:url(/ragnar/img/haystackatgiverny.webp)"><p data-t="film">Film<span class="prog"><i style="width:80%"></i></span></p></div>
-                <div style="background-image:url(/ragnar/img/waterloobridgeeffectoffog.webp)"><p>S4 E1<span class="prog"><i style="width:12%"></i></span></p></div>
-              </div>
-              <div class="rowt" data-t="ne">New episodes</div>
-              <div class="tiles sm">
-                <div style="background-image:url(/ragnar/img/waterloobridgeeffectoffog.webp);background-position:20% 60%"></div>
-                <div style="background-image:url(/ragnar/img/viewofcollioure.webp);background-position:80% 30%"></div>
-                <div style="background-image:url(/ragnar/img/theninthwave.webp);background-position:70% 80%"></div>
-                <div style="background-image:url(/ragnar/img/haystackatgiverny.webp);background-position:10% 20%"></div>
-              </div>
-            </div>
-          </div>
-          <div class="sc" aria-label="Match day" data-ta="m2">
-            <div class="ui" aria-hidden="true">
-              <div class="bar"><div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div><span class="t clk tnum">21:47</span></div>
-              <div class="match">
-                <div class="mcard">
-                  <b class="h4" data-t="today">Today</b>
-                  <div class="teams">
-                    <div class="team"><span class="crest a"></span>Kuzey SK</div>
-                    <div class="ko"><b class="tnum">20:45</b><small data-t="chan">on Sport 1</small></div>
-                    <div class="team"><span class="crest b"></span>Liman FK</div>
-                  </div>
-                  <span class="watch fx" data-t="watch">Watch</span>
-                </div>
-                <div class="mlist">
-                  <div><span data-t="sat">Saturday</span><em class="tnum">19:00</em></div>
-                  <div><span data-t="wed">Wednesday</span><em class="tnum">21:45</em></div>
-                  <div><span data-t="sun">Sunday</span><em class="tnum">17:30</em></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="sc shade" aria-label="Ambient mode" data-ta="m3">
-            <div class="art"></div>
-            <div class="amb" aria-hidden="true">
-              <div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div>
-              <div class="bt">
-                <div><div class="clk tnum">21:47</div><div class="dt">Tuesday 8 December</div><div class="wx"><i></i><span data-t="wx">Partly cloudy, 12°</span></div></div>
-                <div class="cap"><b data-t="hay">Haystack at Giverny</b>Claude Monet, 1886</div>
-              </div>
-            </div>
-          </div>
-          <div class="sc" aria-label="Connect with your phone" data-ta="m4">
-            <div class="ui" aria-hidden="true">
-              <div class="pairs">
-                <div><b>RAGNAR</b><small data-t="scan">Scan with your phone</small><div class="code tnum">482 917</div></div>
-                <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" id="qr"></svg></div>
-              </div>
-            </div>
-          </div>
-          <div class="sc" aria-label="Profiles" data-ta="m5">
-            <div class="ui" aria-hidden="true">
-              <div class="who">
-                <b class="h4" data-t="whoH">Who’s watching?</b>
-                <div class="avs">
-                  <div class="av"><i class="fx">E</i><span data-t="p1">Home</span></div>
-                  <div class="av"><i>Ç</i><span data-t="p2">Kids</span></div>
-                  <div class="av"><i>M</i><span data-t="p3">Guest</span></div>
-                  <div class="av"><i>+</i><span data-t="p4">Add</span></div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <div class="sc on"><img src="/ragnar/img/tour-home.webp" alt="Ragnar home screen: film and series posters in rows, the focused card opened with year, genre and rating" data-ta="shot0" width="1280" height="720" fetchpriority="low" decoding="async"></div>
+          <div class="sc"><img src="/ragnar/img/tour-detail.webp" alt="A film page in Ragnar with the poster artwork filling the screen" data-ta="shot1" width="1280" height="720" loading="lazy" decoding="async"></div>
+          <div class="sc"><img src="/ragnar/img/tour-subs.webp" alt="Ragnar player with two subtitles at once, German above English, and the Add to notebook button" data-ta="shot2" width="1280" height="720" loading="lazy" decoding="async"></div>
+          <div class="sc"><img src="/ragnar/img/tour-match.webp" alt="Stadium entry before kick-off: both starting line-ups, recent form and a countdown" data-ta="shot3" width="1280" height="720" loading="lazy" decoding="async"></div>
+          <div class="sc"><img src="/ragnar/img/tour-amb.webp" alt="Ragnar Ambient: a painting with its title and artist, the time and the date" data-ta="shot4" width="1280" height="720" loading="lazy" decoding="async"></div>
+          <div class="sc"><img src="/ragnar/img/tour-who.webp" alt="Ragnar profile picker with a title to continue on the right" data-ta="shot5" width="1280" height="720" loading="lazy" decoding="async"></div>
         </div></div>
         <div class="stand"></div>
+        <figcaption class="fc" data-t="fc">Screens from the app. Film titles, posters, teams and names are invented for this page; the artwork is public-domain paintings.</figcaption>
       </figure>
     </div>
   </section>
@@ -411,12 +261,6 @@ footer a{color:var(--mut);text-decoration:none}
 (function(){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* decorative QR: deterministic pattern with the three finder squares; not a real code */
-  var q=document.getElementById('qr'),N=29,s='',seed=7;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
-  function fin(x,y){s+='<path d="M'+x+' '+y+'h7v7h-7zM'+(x+1)+' '+(y+1)+'v5h5v-5z" fill-rule="evenodd"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>'}
-  for(var y=0;y<N;y++)for(var x=0;x<N;x++){var inF=(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);if(!inF&&r()>.52)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
-  fin(0,0);fin(N-7,0);fin(0,N-7);q.innerHTML='<g fill="#0a0d12">'+s+'</g>';
-
   /* clocks on every screen, the date on the ambient screens */
   var clks=document.querySelectorAll('.clk'),dts=document.querySelectorAll('.dt'),cap=document.getElementById('cap');
   function tick(){var d=new Date(),L=RG.lang==='tr'?'tr-TR':'en-GB',t=d.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit',hour12:false}),w=d.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'});
@@ -434,13 +278,20 @@ footer a{color:var(--mut);text-decoration:none}
     devS:'<b>Samsung</b> Tizen, 2023 ve sonrası',devL:'<b>LG</b> webOS, 2023 ve sonrası',
     tvAria:'Ragnar Ambient modu: saat, hava durumu ve tablo',wx:'Parçalı bulutlu, 12°',
     fH:'Kumandaya göre tasarlandı.',fP:'Her ekran on adım öteden okunur, her tuş tek bir iş yapar.',menuA:'Ragnar ekranları',
-    m0:'Canlı TV ve rehber',d0:'Kanallar arasında anında geç, şu an ve sırada ne olduğunu gör.',
-    m1:'Diziler ve filmler',d1:'Kaldığın yerden devam et; sezonlar, bölümler ve altyazılar sırayla hazır.',
-    m2:'Maç günü',d2:'Takımını seç; maç saati, rakip ve kanal tek kartta.',
-    m3:'Ambient mod',d3:'İzlemediğinde ekran saati, hava durumunu ve büyük müzelerden tabloları gösterir.',
-    m4:'Telefonla bağlan',d4:'QR’ı okut, listeni kumandayla değil telefonla yaz.',
-    m5:'Profiller',d5:'Herkesin favorileri, geçmişi ve ayarları kendine.',
-    also:'Ev kameraları ve radyo istasyonları da aynı uygulamada. 2023 ve sonrası Samsung ve LG modellerine göre ayarlandı.',
+    m0:'Her şey tek ekranda',d0:'Filmler, diziler ve canlı kanallar sıra sıra. Odaktaki kart açılır; yılı, türü ve puanı görünür.',
+    m1:'Film sayfası ve Hue sinema ışığı',d1:'Philips Hue bağlıysa film sayfasında ışıklar afişin baskın rengine bürünür, film başlayınca kısılır. Çıkınca eski hâline döner.',
+    m2:'Altyazı, eksiksiz',d2:'Eksik altyazı internetten bulunur ve eşitlenir. İki dili aynı anda göster, İngilizceyi kendi DeepL anahtarınla çevir, cümleleri defterine kaydet.',
+    m3:'Maç günü',d3:'Başlama düdüğüne 15 dakika kala Stadyuma giriş: iki takımın ilk 11’i, son maçları ve geri sayım; Hue ışıkları takım renklerine bürünür. Takımın gol atınca salon kutlar.',
+    m4:'Ambient mod',d4:'İzlemediğinde ekran saati, hava durumunu ve büyük müzelerden tabloları gösterir.',
+    m5:'Profiller',d5:'Herkesin kendi geçmişi, listesi ve altyazı dili var. Çocuk profilleri yalnızca çocuk kategorilerini görür.',
+    shot0:'Ragnar ana ekranı: film ve dizi afişleri sıra sıra, odaktaki kart yılı, türü ve puanıyla açık',
+    shot1:'Ragnar’da bir film sayfası, afiş görseli ekranı dolduruyor',
+    shot2:'Ragnar oynatıcısında aynı anda iki altyazı, üstte Almanca altta İngilizce, yanında Deftere ekle düğmesi',
+    shot3:'Maç öncesi Stadyuma giriş: iki takımın ilk 11’i, son maçları ve geri sayım',
+    shot4:'Ragnar Ambient: tablo, adı ve ressamı, saat ve tarih',
+    shot5:'Ragnar profil seçimi, sağda kaldığın yapım',
+    fc:'Ekranlar uygulamadan. Film adları, afişler, takımlar ve isimler bu sayfa için uyduruldu; görseller kamu malı tablolar.',
+    also:'Rehberli canlı TV, radyo istasyonları ve canlı şehir kameraları da aynı uygulamada. 2023 ve sonrası Samsung ve LG modellerine göre ayarlandı.',
     ch1:'Haber',ch2:'Spor',ch3:'Belgesel',ch4:'Sinema',ch5:'Çocuk',ch6:'Müzik',
     nowT:'Akşam özetleri',nowS:'21:30 ile 22:15 arası',e1:'Akşam özetleri',e2:'Stüdyo sohbeti',e3:'Gece maçı',e4:'Okyanus dünyaları',e5:'İpek Yolu',e6:'Gece gökyüzü',
     cw:'İzlemeye devam et',ne:'Yeni bölümler',film:'Film',
