@@ -6,7 +6,7 @@
 <meta property="og:image" content="https://cudlabs.com/img/ss-words.webp">
 <meta name="theme-color" content="#4A75F3">
 <link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script src="/vendor/lenis.min.js" defer></script><script src="/site.js" defer></script>
+<script src="/vendor/lenis.min.js" defer></script><script src="/site.js" defer></script><script src="/vendor/gsap.min.js" defer></script><script src="/vendor/ScrollTrigger.min.js" defer></script>
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
 :root{--nav-bg:rgba(22,55,166,.74);--nav-fg:#fff;--nav-line:rgba(255,255,255,.1)}
@@ -16,8 +16,8 @@ body{background:var(--ivory);color:var(--black)}
   background:linear-gradient(160deg,var(--blue-l) 0%,var(--blue) 45%,var(--blue-d) 100%)}
 .hero .grain{mix-blend-mode:overlay;opacity:.12}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:28px;font-size:14px;color:rgba(255,255,255,.75)}
-.eyebrow img{width:56px;height:56px;border-radius:13px;box-shadow:0 8px 20px rgba(5,20,80,.3)}
+.appicon{display:block;width:56px;height:56px;border-radius:13px;margin-bottom:26px;box-shadow:0 8px 20px rgba(5,20,80,.3)}
+.plat{margin:16px 0 0;font-size:14px;color:rgba(255,255,255,.8)}
 .hero h1{font-size:clamp(60px,8vw,124px)}
 section h2,section h3{font-family:var(--body);font-variation-settings:normal}
 section h2{font-weight:800;letter-spacing:-.04em;line-height:1.02}
@@ -59,16 +59,16 @@ section.sec{padding:96px 0}
 .card .head{display:flex;align-items:baseline;gap:12px}
 .card .art{font-weight:700;font-size:22px;color:#2E9E5B}
 .card .w{font-size:42px;font-weight:800;letter-spacing:-.035em}
-.card .en{color:#6b7078;margin-bottom:18px;font-size:15px}
+.card .en{color:#5f646c;margin-bottom:18px;font-size:15px}
 .card dl{display:grid;grid-template-columns:auto 1fr;gap:8px 20px;padding:16px 0;border-block:1px solid var(--line);font-size:15px}
-.card dt{color:#6b7078}.card dd b{font-weight:600}
+.card dt{color:#5f646c}.card dd b{font-weight:600}
 .card blockquote{margin-top:16px;font-size:19px;font-weight:600;line-height:1.35;letter-spacing:-.01em}
-.card blockquote small{display:block;margin-top:6px;font:400 14px var(--body);color:#6b7078}
+.card blockquote small{display:block;margin-top:6px;font:400 14px var(--body);color:#5f646c}
 
 .get{padding:72px 0 0!important}
 .get .wrap{display:flex;flex-wrap:wrap;gap:24px 40px;justify-content:space-between;align-items:center;padding:30px 0;border-top:1px solid var(--line)}
 .get h2{font-size:30px}
-.get p{margin-top:6px;color:#6b7078;font-size:15px}
+.get p{margin-top:6px;color:#5f646c;font-size:15px}
 .get .btn.solid{background:var(--blue);border-color:var(--blue);color:#fff}
 @media (max-width:1000px){.word{grid-template-columns:1fr 1fr}.word>div:first-child{grid-column:1/-1}}
 @media (max-width:900px){
@@ -99,10 +99,11 @@ section.sec{padding:96px 0}
   <div class="grain"></div>
   <div class="wrap">
     <div>
-      <div class="eyebrow"><img src="/img/ss-icon.webp" alt="SprachSnack app icon" width="256" height="256" decoding="async">For iPhone · TELC A1 to B2</div>
+      <img class="appicon" src="/img/ss-icon.webp" alt="SprachSnack app icon" width="256" height="256" decoding="async">
       <h1 class="wm-ss" translate="no">SprachSnack</h1>
       <p>Pass your TELC exam with the words that actually come up. 3,500+ German words, a few minutes a day.</p>
       <div class="btns"><a class="btn solid" href="https://apps.apple.com/app/id6755360072"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a></div>
+      <p class="plat">For iPhone, covering TELC levels A1 to B2.</p>
       <dl class="stats"><div><dt>3,500+</dt><dd>TELC words</dd></div><div><dt>A1–B2</dt><dd>all four levels</dd></div><div><dt>7</dt><dd>app languages</dd></div></dl>
     </div>
     <div class="stage" id="stage" role="button" tabindex="0" aria-label="Click for a bite: a wafer in the colours of the German flag">
@@ -147,7 +148,7 @@ section.sec{padding:96px 0}
 
 
 <section class="sec deep"><div class="wrap ghead"><h2>Inside the app</h2><p>Islands, streaks, a league and a review list for every mistake.</p></div>
-<div class="gallery" aria-label="Screenshots"><div class="row">
+<div class="gallery" aria-label="Screenshots"><div class="row" data-drift>
   <img src="/img/ss-repeat.webp" alt="Never forget a word: smart spaced repetition" loading="lazy" width="598" height="1300" decoding="async">
   <img src="/img/ss-play.webp" alt="Learn German by playing: quick quizzes, combos and rewards" loading="lazy" width="598" height="1300" decoding="async">
   <img src="/img/ss-mistakes.webp" alt="Turn mistakes into wins: review tricky words" loading="lazy" width="598" height="1300" decoding="async">

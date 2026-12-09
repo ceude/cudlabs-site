@@ -131,7 +131,7 @@
   --display:'Fraunces',Georgia,serif; --body:'Figtree',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
 html.lenis,html.lenis body{height:auto}
 html.lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-smooth iframe{pointer-events:none}
@@ -252,7 +252,7 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
 @keyframes nope{20%,60%{transform:translateX(-1.4cqw)}40%,80%{transform:translateX(1.4cqw)}}
 .live-quiz .cover{position:absolute;left:14%;width:72%;top:90.6%;bottom:0;background:#F4F1EC;transition:opacity .35s;pointer-events:none}
 .live-quiz.solved .cover{opacity:0}
-.quiz-hint{position:absolute;z-index:4;left:50%;top:-22px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1637A6;font:500 14px var(--body);padding:8px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(5,20,80,.3);transition:opacity .3s;animation:hintbob 2.4s ease-in-out infinite}
+.quiz-hint{position:absolute;z-index:4;left:50%;top:-22px;transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1637A6;font:500 14px var(--body);padding:8px 16px;border-radius:999px;box-shadow:0 10px 30px rgba(5,20,80,.3);transition:opacity .3s;animation:hintbob 2.4s ease-in-out 3}
 .quiz-hint::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:#fff;transform:translateX(-50%) rotate(45deg)}
 .quiz-hint.gone{opacity:0}
 @keyframes hintbob{50%{transform:translateX(-50%) translateY(-4px)}}

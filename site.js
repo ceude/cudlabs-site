@@ -24,4 +24,20 @@
     nav.addEventListener('focusin',function(){nav.classList.remove('away')});
     update();
   }
+  // Screenshot rows drift sideways as their section passes, so the last screens come into view on a
+  // wide screen without dragging. Desktop pointer only; touch keeps native swiping, reduced motion keeps it still.
+  // Runs after GSAP and ScrollTrigger, which pages that use it load with defer after this file.
+  addEventListener('DOMContentLoaded',function(){
+    var rows=document.querySelectorAll('[data-drift]');
+    if(!rows.length||!window.gsap||!window.ScrollTrigger)return;
+    gsap.registerPlugin(ScrollTrigger);
+    if(window.lenis)window.lenis.on('scroll',ScrollTrigger.update);
+    gsap.matchMedia().add('(min-width: 981px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',function(){
+      rows.forEach(function(row){
+        var box=row.parentElement,dist=function(){return Math.max(0,row.scrollWidth-box.clientWidth)};
+        gsap.fromTo(row,{x:0},{x:function(){return -dist()},ease:'none',
+          scrollTrigger:{trigger:box,start:'top 85%',end:'bottom 15%',scrub:.6,invalidateOnRefresh:true}});
+      });
+    });
+  });
 })();

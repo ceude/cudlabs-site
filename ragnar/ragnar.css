@@ -16,7 +16,7 @@
 :root{
   --bg:#0a0d12;--s1:#12161d;--s2:#1c222c;--line:#262c36;
   --acc:#f0b23a;--acc-2:#e0a028;--acc-ink:#0a0d12;
-  --tx:#f3f1ec;--mut:#a3a9b3;--dim:#666d79;
+  --tx:#f3f1ec;--mut:#a9afb8;--dim:#8b929e;
   --fo:Oswald,'Arial Narrow',Impact,sans-serif;
   --fb:Manrope,system-ui,-apple-system,'Segoe UI',sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -47,7 +47,7 @@ button,input{font:inherit;color:inherit}
 .eyebrow{font:700 12px/1 var(--fb);letter-spacing:.42em;margin-right:-.42em;text-transform:uppercase;color:var(--acc)}
 
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:12px;border:0;cursor:pointer;text-decoration:none;font:800 15px/1 var(--fb);letter-spacing:.01em;transition:transform .14s var(--ease),box-shadow .2s var(--ease),background-color .2s}
-.btn-gold{background:var(--acc);color:var(--acc-ink);box-shadow:0 1px 0 #ffffff55 inset,0 10px 30px -12px #f0b23a99}
+.btn-gold{background:var(--acc);color:var(--acc-ink);box-shadow:0 1px 0 #ffffff55 inset,0 10px 24px -14px #000c}
 .btn-ghost{background:#ffffff0a;color:var(--tx);box-shadow:0 0 0 1px var(--line) inset}
 .btn:active{transform:scale(.98)}
 @media (hover:hover) and (pointer:fine){

@@ -16,7 +16,7 @@
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('rg-lang-site')}catch(e){}if(l==='tr'){var r=document.documentElement;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait')},1500)}})()</script>
 <style>
 body{background:
-  radial-gradient(1100px 700px at 88% -8%,#f0b23a1c,transparent 60%),
+  radial-gradient(1100px 700px at 88% -8%,#f0b23a1a,transparent 60%),
   radial-gradient(900px 700px at -10% 40%,#1b2636aa,transparent 65%),
   var(--bg) no-repeat;}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
@@ -25,9 +25,8 @@ body{background:
 .top .go{min-height:40px;padding:0 16px;font-size:13px;border-radius:10px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(24px,6vh,72px) 0 clamp(24px,4vh,48px)}
-.hero h1{font:500 clamp(46px,6.3vw,92px)/1.02 var(--fo);text-transform:uppercase;letter-spacing:.005em;margin:22px 0 22px;text-wrap:balance}
-.hero h1 em{font-style:normal;color:var(--acc)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(28px,7vh,84px) 0 clamp(40px,8vh,88px)}
+.hero h1{font:500 clamp(46px,6.3vw,92px)/1.02 var(--fo);text-transform:uppercase;letter-spacing:.005em;margin:0 0 24px;text-wrap:balance}
 .lead{color:#c9ccd2;font-size:clamp(16px,1.35vw,18px);max-width:34em;margin:0 0 30px;text-wrap:pretty}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .devs{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
@@ -35,17 +34,20 @@ body{background:
 .devs svg{width:20px;color:var(--acc)}
 .devs b{color:var(--tx);font-weight:700}
 
-/* the TV: Ambient mode, as it looks on the set */
-.tv{position:relative;filter:drop-shadow(0 50px 60px #000c)}
+/* a TV set: shared by the hero and the tour */
+.tv{position:relative;margin:0;filter:drop-shadow(0 40px 50px #000b)}
 .tv .set{position:relative;aspect-ratio:16/9;border-radius:10px;padding:.8%;background:linear-gradient(#1a1d22,#08090b);box-shadow:0 0 0 1px #2a2f37 inset,0 1px 0 #ffffff14 inset}
-.scr{position:relative;height:100%;border-radius:4px;overflow:hidden;background:#000;container-type:inline-size}
-.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.8s ease,transform 9s linear}
-.scr img.on{opacity:1;transform:scale(1)}
-.scr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0,#0005 34%,transparent 60%),linear-gradient(0deg,#000b 0,transparent 42%);pointer-events:none}
+.scr{position:relative;height:100%;border-radius:4px;overflow:hidden;background:#05070a;container-type:inline-size}
+.tv .stand{width:26%;height:12px;margin:-1px auto 0;background:linear-gradient(#15181d,#0b0c0f);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:0 0 3px 3px}
+
+/* hero screen: Ambient mode */
+.hero .scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity 1.8s ease,transform 9s linear}
+.hero .scr img.on{opacity:1;transform:scale(1)}
+.shade::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000a 0,#0005 34%,transparent 60%),linear-gradient(0deg,#000b 0,transparent 42%);pointer-events:none}
 .amb{position:absolute;inset:0;z-index:2;padding:5.2cqw 5.6cqw;display:flex;flex-direction:column;justify-content:space-between;color:#fff}
-.amb .tb{display:flex;align-items:center;gap:1.2cqw;opacity:.85}
-.amb .tb svg{width:2.2cqw}
-.amb .tb b{font:600 1.7cqw/1 var(--fo);letter-spacing:.3em}
+.tb{display:flex;align-items:center;gap:1.2cqw;opacity:.85}
+.tb svg{width:2.2cqw}
+.tb b{font:600 1.7cqw/1 var(--fo);letter-spacing:.3em}
 .amb .clk{font:500 13cqw/.9 var(--fo);letter-spacing:.01em}
 .amb .dt{font:600 1.9cqw/1.3 var(--fb);margin-top:1.4cqw;color:#ffffffd9}
 .amb .wx{display:flex;align-items:center;gap:1cqw;font:600 1.7cqw/1 var(--fb);color:#ffffffc0;margin-top:1cqw}
@@ -53,89 +55,151 @@ body{background:
 .amb .bt{display:flex;align-items:flex-end;justify-content:space-between;gap:3cqw}
 .amb .cap{text-align:right;font:600 1.45cqw/1.35 var(--fb);color:#ffffffb0;max-width:30cqw}
 .amb .cap b{display:block;color:#fff;font-weight:700}
-.tv .stand{width:26%;height:12px;margin:-1px auto 0;background:linear-gradient(#15181d,#0b0c0f);clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);border-radius:0 0 3px 3px}
-.tv .glow{position:absolute;inset:8% 6% -4%;z-index:-1;background:radial-gradient(closest-side,#f0b23a22,transparent);filter:blur(30px)}
 
-section{padding:clamp(48px,7vw,96px) 0}
-.hd{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:clamp(28px,4vw,44px);flex-wrap:wrap}
-h2{font:500 clamp(34px,4.2vw,56px)/1.06 var(--fo);text-transform:uppercase;margin:18px 0 0;letter-spacing:.005em;text-wrap:balance}
-.hd p{color:var(--mut);max-width:30em;margin:0}
+section{padding:clamp(56px,8vw,104px) 0}
+h2{font:500 clamp(34px,4.2vw,56px)/1.06 var(--fo);text-transform:uppercase;margin:0;letter-spacing:.005em;text-wrap:balance}
+.sub{color:var(--mut);max-width:32em;margin:16px 0 0}
 
-/* features: cards take TV focus on hover, like the app */
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.card{position:relative;background:linear-gradient(180deg,#151a22,#10141a);border-radius:16px;padding:26px 24px 26px;box-shadow:0 0 0 1px #ffffff0d inset;transition:transform .16s var(--ease),box-shadow .16s var(--ease);min-height:200px;outline:none}
-.card svg{width:28px;height:28px;color:var(--acc);margin-bottom:34px}
-.card h3{font:800 18px/1.2 var(--fb);margin:0 0 8px;letter-spacing:-.01em}
-.card p{margin:0;color:var(--mut);font-size:15px}
-@media (hover:hover) and (pointer:fine){.card:hover{transform:scale(1.03);box-shadow:0 0 0 3px var(--acc);z-index:2}}
-.card:focus-visible{transform:scale(1.03);box-shadow:0 0 0 3px var(--acc);z-index:2}
-.card.big{grid-column:span 2;min-height:260px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;background:#000}
-.card.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.62}
-.card.big::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,#0a0d12f0 0,#0a0d1299 45%,transparent 80%)}
-.card.big>*:not(img){position:relative;z-index:2}
-.card.big p{color:#d3d6db;max-width:30em}
+/* the tour: the list works like Ragnar's own menu, the set shows that screen */
+.tour{min-height:100svh;display:flex;align-items:center;padding:clamp(40px,6vh,72px) 0}
+.tour-in{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(28px,4.5vw,64px);align-items:center}
+.menu{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:4px}
+.menu button{all:unset;box-sizing:border-box;display:block;width:100%;cursor:pointer;padding:12px 16px;border-radius:12px;color:var(--mut);transition:background-color .2s,box-shadow .2s,color .2s}
+.menu b{display:block;font:700 17px/1.3 var(--fb);color:inherit}
+.menu span{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s var(--ease),opacity .32s;opacity:0}
+.menu span>i{overflow:hidden;font-style:normal;font-size:14.5px;line-height:1.5;color:#c9ccd2}
+.menu button[aria-selected=true]{background:var(--s1);color:var(--tx);box-shadow:0 0 0 2px var(--acc)}
+.menu button[aria-selected=true] span{grid-template-rows:1fr;opacity:1}
+.menu button[aria-selected=true] span>i{padding-top:6px}
+.menu button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.menu button:hover{color:var(--tx)}}
+.also{margin:22px 16px 0;color:var(--dim);font-size:14px;max-width:34em}
+
+.sc{position:absolute;inset:0;opacity:0;transform:scale(1.015);transition:opacity .45s var(--ease),transform .6s var(--ease);visibility:hidden}
+.sc.on{opacity:1;transform:none;visibility:visible}
+.ui{position:absolute;inset:0;padding:3.6cqw 4cqw;display:flex;flex-direction:column;gap:2.4cqw;color:#e9e7e2;font:600 1.6cqw/1.3 var(--fb);background:radial-gradient(90% 80% at 85% 0,#2a2416,transparent 60%),linear-gradient(160deg,#141a24,#0b0f15)}
+.ui .bar{display:flex;align-items:center;justify-content:space-between}
+.ui .bar .t{font-weight:700;color:var(--mut)}
+.ui .h4{display:block;margin:0;font:700 2.4cqw/1.2 var(--fb);color:#fff}
+.fx{box-shadow:0 0 0 .3cqw var(--acc)!important}
+
+/* live TV */
+.live{display:grid;grid-template-columns:30% 1fr;gap:2.4cqw;flex:1;min-height:0}
+.chs{display:grid;gap:.8cqw;align-content:start}
+.chs div{display:flex;gap:1.4cqw;align-items:center;padding:1.1cqw 1.4cqw;border-radius:1cqw;background:#ffffff08}
+.chs em{font-style:normal;color:var(--acc);font-family:var(--fo);min-width:2.4cqw}
+.now{display:flex;flex-direction:column;gap:1.6cqw;min-height:0}
+.pv{position:relative;flex:1;border-radius:1.2cqw;overflow:hidden;background:#000 url(/ragnar/img/waterloobridgeeffectoffog.webp) center/cover}
+.pv::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000c,transparent 60%)}
+.pv p{position:absolute;left:2cqw;right:2cqw;bottom:1.8cqw;margin:0;z-index:1;color:#fff}
+.pv p small{display:block;color:#ffffffb0;font-size:1.4cqw}
+.prog{height:.5cqw;border-radius:1cqw;background:#ffffff26;margin-top:1cqw;overflow:hidden}
+.prog i{display:block;height:100%;width:62%;background:var(--acc)}
+.epg{display:grid;gap:.8cqw;font-size:1.4cqw}
+.epg div{display:grid;grid-template-columns:38% 34% 1fr;gap:.6cqw}
+.epg span{padding:.9cqw 1.2cqw;border-radius:.8cqw;background:#ffffff0d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#cfd2d7}
+.epg span.n{background:#f0b23a26;color:#fff}
+
+/* series and films */
+.rowt{font-size:1.5cqw;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw}
+.tiles div{position:relative;aspect-ratio:16/10;border-radius:1.2cqw;background:#000 center/cover;overflow:hidden}
+.tiles div::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000b,transparent 55%)}
+.tiles div p{position:absolute;left:1.2cqw;right:1.2cqw;bottom:1cqw;margin:0;z-index:1;font-size:1.4cqw;color:#fff}
+.tiles .prog{margin-top:.7cqw}
+.tiles.sm div{aspect-ratio:16/9;opacity:.75}
+
+/* match day */
+.match{flex:1;display:grid;grid-template-columns:1.3fr 1fr;gap:2.4cqw;min-height:0}
+.mcard{border-radius:1.6cqw;background:linear-gradient(160deg,#1c222c,#12161d);padding:3cqw;display:flex;flex-direction:column;justify-content:space-between}
+.teams{display:flex;align-items:center;justify-content:space-between;gap:2cqw}
+.team{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;width:30%;text-align:center}
+.crest{width:8cqw;height:9cqw;clip-path:polygon(0 0,100% 0,100% 62%,50% 100%,0 62%)}
+.crest.a{background:linear-gradient(90deg,#f0b23a 0 33%,#0a0d12 33% 66%,#f0b23a 66%)}
+.crest.b{background:linear-gradient(180deg,#5b84c4 0 50%,#e9e7e2 50%)}
+.ko{text-align:center}
+.ko b{display:block;font:500 6cqw/1 var(--fo);color:#fff}
+.ko small{color:var(--mut);font-size:1.4cqw}
+.watch{align-self:flex-start;padding:1.2cqw 2.6cqw;border-radius:1cqw;background:var(--acc);color:#0a0d12;font-weight:800}
+.mlist{display:grid;gap:1cqw;align-content:start}
+.mlist div{display:flex;justify-content:space-between;gap:1cqw;padding:1.4cqw 1.6cqw;border-radius:1cqw;background:#ffffff08;font-size:1.4cqw}
+.mlist em{font-style:normal;color:var(--acc);font-family:var(--fo)}
+
+/* ambient in the tour */
+.sc .art{position:absolute;inset:0;background:#000 url(/ragnar/img/haystackatgiverny.webp) center/cover}
 
 /* pairing */
-.pair{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,6vw,88px);align-items:center}
-.mini{aspect-ratio:16/9;border-radius:10px;padding:.8%;background:linear-gradient(#1a1d22,#08090b);box-shadow:0 0 0 1px #2a2f37 inset,0 40px 60px -20px #000}
-.mini .in{height:100%;border-radius:4px;background:radial-gradient(80% 90% at 90% 0,#2a2416,transparent 60%),linear-gradient(160deg,#141a24,#0b0f15);container-type:inline-size;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 7cqw;gap:6cqw}
-.mini .l{display:flex;flex-direction:column;gap:2cqw}
-.mini .l b{font:600 4.2cqw/1 var(--fo);letter-spacing:.3em}
-.mini .l small{font:600 1.9cqw/1.4 var(--fb);color:var(--mut)}
-.mini .code{font:600 6.4cqw/1 var(--fo);letter-spacing:.14em;color:var(--acc);margin-top:2cqw}
-.mini .qr{justify-self:end;width:24cqw;aspect-ratio:1;background:#f3f1ec;border-radius:1.6cqw;padding:1.8cqw}
-.mini .qr svg{width:100%;height:100%}
-ol.steps{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:0}
-ol.steps li{display:grid;grid-template-columns:52px 1fr;gap:4px 14px;padding:20px 0;border-top:1px solid var(--line)}
+.pairs{flex:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:6cqw;padding:0 4cqw}
+.pairs b{display:block;font:600 4cqw/1 var(--fo);letter-spacing:.3em;margin-bottom:1.6cqw}
+.pairs small{display:block;color:var(--mut);font-size:1.7cqw}
+.pairs .code{font:600 6.4cqw/1 var(--fo);letter-spacing:.14em;color:var(--acc);margin-top:2.4cqw}
+.qr{width:24cqw;aspect-ratio:1;background:#f3f1ec;border-radius:1.6cqw;padding:1.8cqw}
+.qr svg{width:100%;height:100%}
+
+/* profiles */
+.who{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4cqw}
+.who .h4{font-size:3cqw}
+.avs{display:flex;gap:4cqw}
+.av{display:flex;flex-direction:column;align-items:center;gap:1.4cqw;color:#cfd2d7}
+.av i{display:grid;place-items:center;width:11cqw;height:11cqw;border-radius:50%;font:600 4cqw/1 var(--fo);font-style:normal;color:#0a0d12}
+.av:nth-child(1) i{background:linear-gradient(135deg,#f5c56b,#e0a028)}
+.av:nth-child(2) i{background:linear-gradient(135deg,#9fc3e8,#5b84c4)}
+.av:nth-child(3) i{background:linear-gradient(135deg,#c7d6a8,#7f9a5a)}
+.av:nth-child(4) i{background:#ffffff10;color:var(--mut);box-shadow:0 0 0 .2cqw #ffffff30 inset}
+
+/* setup and plan */
+.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(32px,6vw,88px);align-items:center}
+ol.steps{list-style:none;margin:28px 0 0;padding:0;display:grid}
+ol.steps li{display:grid;grid-template-columns:48px 1fr;gap:4px 12px;padding:20px 0;border-top:1px solid var(--line)}
 ol.steps li:last-child{border-bottom:1px solid var(--line)}
 ol.steps .n{font:600 15px/1.5 var(--fo);color:var(--acc);letter-spacing:.12em}
 ol.steps b{font-weight:800;font-size:17px}
 ol.steps p{grid-column:2;margin:0;color:var(--mut);font-size:15px}
-
-/* plan */
-.plan{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:clamp(32px,6vw,88px);align-items:center}
-.price{position:relative;border-radius:20px;padding:34px 32px 30px;background:linear-gradient(180deg,#171c24,#0f1319);box-shadow:0 0 0 1px #f0b23a55 inset,0 40px 80px -30px #000;overflow:hidden}
-.price::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,transparent,var(--acc),transparent)}
+.price{border-radius:20px;padding:32px 30px 28px;background:linear-gradient(180deg,#171c24,#0f1319);box-shadow:0 0 0 1px #f0b23a59 inset,0 30px 60px -30px #000}
 .price .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .price .nm{font:600 22px/1 var(--fo);letter-spacing:.14em;text-transform:uppercase}
-.tag{font:800 10.5px/1 var(--fb);letter-spacing:.18em;text-transform:uppercase;color:var(--acc-ink);background:var(--acc);padding:6px 9px;border-radius:6px}
-.amt{display:flex;align-items:baseline;gap:10px;margin:26px 0 4px}
+.tag{font:800 12px/1 var(--fb);letter-spacing:.06em;color:var(--acc-ink);background:var(--acc);padding:6px 9px;border-radius:6px}
+.amt{display:flex;align-items:baseline;gap:10px;margin:24px 0 4px}
 .amt b{font:500 68px/1 var(--fo);color:var(--acc);letter-spacing:-.005em}
 .amt span{font:600 18px/1 var(--fo);letter-spacing:.12em;color:var(--tx)}
 .amt i{font-style:normal;color:var(--mut);font-size:15px}
-.price ul{list-style:none;margin:22px 0 26px;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
+.price ul{list-style:none;margin:20px 0 24px;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:11px}
 .price li{display:flex;gap:12px;align-items:center;color:#d6d9de;font-size:15px}
 .price li svg{width:18px;flex:none;color:var(--acc)}
 .price .btn{width:100%}
-.price small{display:block;text-align:center;color:var(--dim);font-size:13px;margin-top:14px}
+.price small{display:block;text-align:center;color:var(--mut);font-size:13px;margin-top:14px;text-wrap:balance}
 
-.note{border-top:1px solid var(--line);padding:28px 0 0;color:var(--dim);font-size:13.5px;max-width:62em}
+.note{border-top:1px solid var(--line);padding:28px 0 0;color:var(--dim);font-size:13.5px;max-width:62em;margin:0}
 footer{padding:44px 0 calc(40px + env(safe-area-inset-bottom));border-top:1px solid #ffffff0a;margin-top:56px}
-footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--dim);font-size:13.5px}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;color:var(--dim);font-size:13.5px}
+footer .lock{display:flex;flex-direction:column;gap:8px}
 footer .brand b{font-size:15px}
 footer .brand svg{width:20px}
+footer .slg{font:700 10.5px/1 var(--fb);letter-spacing:.45em;color:var(--acc);padding-left:32px}
+footer .meta{display:flex;gap:22px;flex-wrap:wrap}
 footer a{color:var(--mut);text-decoration:none}
-footer a:hover{color:var(--tx)}
+@media (hover:hover) and (pointer:fine){footer a:hover{color:var(--tx)}}
 
 @media (max-width:980px){
   .hero{grid-template-columns:1fr;padding-top:18px}
-  .tv{order:2}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pair,.plan{grid-template-columns:1fr}
+  .hero .tv{order:2}
+  .tour{min-height:0;display:block}
+  .tour-in{grid-template-columns:1fr;gap:0}
+  .tour-tv{position:sticky;top:0;z-index:3;order:-1;padding:10px 0 16px;background:linear-gradient(var(--bg) 85%,#0a0d1200);filter:none;margin:0 -20px;padding-inline:20px}
+  .tour-tv .set{box-shadow:0 0 0 1px #2a2f37 inset,0 24px 40px -20px #000}
+  .tour-tv .stand{display:none}
+  .menu{margin-top:20px}
+  .menu span{grid-template-rows:1fr;opacity:1}
+  .menu span>i{padding-top:6px}
+  .menu button{padding:16px}
+  .menu button[aria-selected=false]{color:var(--tx)}
+  .plan{grid-template-columns:1fr}
 }
 @media (max-width:620px){
   .top .go{display:none}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;grid-auto-flow:dense}
-  .card{min-height:0;padding:18px 16px 18px;border-radius:14px}
-  .card svg{width:24px;height:24px;margin-bottom:18px}
-  .card h3{font-size:15.5px}
-  .card p{font-size:13.5px;line-height:1.45}
-  .card.big{grid-column:1/-1;min-height:280px}
-  .card:last-child{grid-column:1/-1}
   .cta .btn{flex:1 1 auto}
   .amt b{font-size:58px}
   .price{padding:28px 22px 24px}
-  .mini .in{padding:0 5cqw}
 }
 </style>
 </head>
@@ -158,12 +222,11 @@ footer a:hover{color:var(--tx)}
 <main id="main">
   <div class="wrap hero">
     <div>
-      <div class="eyebrow" lang="en">New Generation TV</div>
-      <h1 data-t="h1">The <em>new</em> generation of TV.</h1>
-      <p class="lead" data-t="lead">Ragnar is a fast, quiet and beautiful IPTV player for Samsung and LG smart TVs. Add your list from your phone; live channels, the guide, series and films, all on one remote.</p>
+      <h1 data-t="h1">The new generation of TV.</h1>
+      <p class="lead" data-t="lead">Ragnar is a fast IPTV player for Samsung and LG smart TVs. Add your list from your phone, then live channels, the guide, series and films all answer to one remote.</p>
       <div class="cta">
         <a class="btn btn-gold" href="/ragnar/payment/" data-t="ctaPay">Extend subscription</a>
-        <a class="btn btn-ghost" href="#features" data-t="ctaMore">What’s inside</a>
+        <a class="btn btn-ghost" href="#features" data-t="ctaMore">See the screens</a>
       </div>
       <div class="devs">
         <span><svg aria-hidden="true"><use href="#tvg"/></svg><span data-t="devS"><b>Samsung</b> Tizen, 2023 and later</span></span>
@@ -171,9 +234,8 @@ footer a:hover{color:var(--tx)}
       </div>
     </div>
 
-    <figure class="tv" aria-label="Ragnar Ambient mode: clock, weather and a painting" data-ta="tvAria" style="margin:0">
-      <div class="glow"></div>
-      <div class="set"><div class="scr">
+    <figure class="tv" aria-label="Ragnar Ambient mode: clock, weather and a painting" data-ta="tvAria">
+      <div class="set"><div class="scr shade">
         <img class="on" src="/ragnar/img/theninthwave.webp" alt="" width="1280" height="845" fetchpriority="high" data-cap="Dokuzuncu Dalga|Ivan Aivazovsky, 1850" data-cap-en="The Ninth Wave|Ivan Aivazovsky, 1850">
         <img src="/ragnar/img/haystackatgiverny.webp" alt="" width="1280" height="948" loading="lazy" data-cap="Giverny'de Saman Yığını|Claude Monet, 1886" data-cap-en="Haystack at Giverny|Claude Monet, 1886">
         <img src="/ragnar/img/waterloobridgeeffectoffog.webp" alt="" width="1280" height="821" loading="lazy" data-cap="Waterloo Köprüsü, Sis|Claude Monet, 1903" data-cap-en="Waterloo Bridge, Fog|Claude Monet, 1903">
@@ -181,7 +243,7 @@ footer a:hover{color:var(--tx)}
         <div class="amb" aria-hidden="true">
           <div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div>
           <div class="bt">
-            <div><div class="clk tnum" id="clk">21:47</div><div class="dt" id="dt">Tuesday 8 December</div><div class="wx"><i></i><span data-t="wx">Partly cloudy, 12°</span></div></div>
+            <div><div class="clk tnum">21:47</div><div class="dt">Tuesday 8 December</div><div class="wx"><i></i><span data-t="wx">Partly cloudy, 12°</span></div></div>
             <div class="cap" id="cap"><b>The Ninth Wave</b>Ivan Aivazovsky, 1850</div>
           </div>
         </div>
@@ -190,44 +252,131 @@ footer a:hover{color:var(--tx)}
     </figure>
   </div>
 
-  <section id="features" class="wrap" aria-labelledby="fh">
-    <div class="hd">
-      <div><div class="eyebrow" data-t="fEy">Features</div><h2 id="fh" data-t="fH">Designed for the remote.</h2></div>
-      <p data-t="fP">Every screen reads from across the room and every key does one thing. Ragnar opens fast and stays out of your way.</p>
-    </div>
-    <div class="grid">
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="13" rx="2"/><path d="M8 2.5l4 2.5 4-2.5M6 21h12"/></svg><h3 data-t="c1h">Live TV and guide</h3><p data-t="c1p">Instant channel switching. What’s on now and next, at a glance in the guide.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M10 8.5v7l5.5-3.5z"/></svg><h3 data-t="c2h">Series and films</h3><p data-t="c2p">Pick up where you left off. Seasons, episodes and subtitles, neatly in place.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 4.5h-5L8 10z"/><path d="M12 3v4M21 10.5l-5-.5M18 19l-3.5-4.5M6 19l3.5-4.5M3 10.5l5-.5"/></svg><h3 data-t="c3h">Match day</h3><p data-t="c3p">Pick your team; kick-off time, opponent and channel on a single card.</p></article>
-      <article class="card big" tabindex="0"><img src="/ragnar/img/viewofcollioure.webp" alt="" width="1280" height="1053" loading="lazy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 15l5-5 4 4 3-3 6 6"/><circle cx="16" cy="8.5" r="1.4"/></svg><h3 data-t="c4h">Ambient mode</h3><p data-t="c4p">Your TV doesn’t go black, it turns into art: clock, weather, calendar and paintings from great museums.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.2"/><path d="M10.5 18.5h3"/><path d="M9.5 7h2v2h-2zM12.5 7h2v2h-2zM9.5 10h2v2h-2z"/></svg><h3 data-t="c5h">Connect with your phone</h3><p data-t="c5p">Scan the QR on screen and enter your list on your phone. No typing passwords with a remote.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.3.2 4 1.6 4.5 4.4"/></svg><h3 data-t="c6h">Profiles</h3><p data-t="c6p">Everyone keeps their own favourites, recently watched and settings.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5l12-3.5 1.5 5L4.5 13.5z"/><path d="M16 7.5l4.5-1.5v6L17 10.5"/><path d="M7 13v3.5H4"/></svg><h3 data-t="c7h">Cameras and radio</h3><p data-t="c7p">Your home cameras and favourite stations in the same app, on the same remote.</p></article>
-      <article class="card" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/></svg><h3 data-t="c8h">Fast and light</h3><p data-t="c8p">Tuned for Samsung and LG models from 2023 on. Press play the moment it opens.</p></article>
+  <section id="features" class="tour" aria-labelledby="fh">
+    <div class="wrap tour-in">
+      <div>
+        <h2 id="fh" data-t="fH">Designed for the remote.</h2>
+        <p class="sub" data-t="fP">Every screen reads from across the room and every key does one thing.</p>
+        <ul class="menu" role="tablist" aria-label="Ragnar screens" data-ta="menuA">
+          <li><button type="button" role="tab" id="t0" aria-controls="tvs" aria-selected="true"><b data-t="m0">Live TV and guide</b><span><i data-t="d0">Switch channels instantly and see what’s on now and next.</i></span></button></li>
+          <li><button type="button" role="tab" id="t1" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m1">Series and films</b><span><i data-t="d1">Pick up where you left off, with seasons, episodes and subtitles in order.</i></span></button></li>
+          <li><button type="button" role="tab" id="t2" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m2">Match day</b><span><i data-t="d2">Pick your team: kick-off, opponent and channel on one card.</i></span></button></li>
+          <li><button type="button" role="tab" id="t3" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m3">Ambient mode</b><span><i data-t="d3">When you’re not watching, the screen shows the time, the weather and paintings from great museums.</i></span></button></li>
+          <li><button type="button" role="tab" id="t4" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m4">Connect with your phone</b><span><i data-t="d4">Scan the QR and type your list on your phone, not with the remote.</i></span></button></li>
+          <li><button type="button" role="tab" id="t5" aria-controls="tvs" aria-selected="false" tabindex="-1"><b data-t="m5">Profiles</b><span><i data-t="d5">Everyone keeps their own favourites, history and settings.</i></span></button></li>
+        </ul>
+        <p class="also" data-t="also">Home cameras and radio stations live in the same app. Tuned for Samsung and LG models from 2023 on.</p>
+      </div>
+
+      <figure class="tv tour-tv">
+        <div class="set"><div class="scr" id="tvs" role="tabpanel" aria-labelledby="t0" aria-live="polite">
+          <div class="sc on" aria-label="Live TV and guide" data-ta="m0">
+            <div class="ui" aria-hidden="true">
+              <div class="bar"><div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div><span class="t clk tnum">21:47</span></div>
+              <div class="live">
+                <div class="chs">
+                  <div><em>1</em><span data-t="ch1">News</span></div>
+                  <div class="fx"><em>2</em><span data-t="ch2">Sport</span></div>
+                  <div><em>3</em><span data-t="ch3">Documentary</span></div>
+                  <div><em>4</em><span data-t="ch4">Cinema</span></div>
+                  <div><em>5</em><span data-t="ch5">Kids</span></div>
+                  <div><em>6</em><span data-t="ch6">Music</span></div>
+                </div>
+                <div class="now">
+                  <div class="pv"><p><span data-t="nowT">Evening highlights</span><small data-t="nowS">21:30 to 22:15</small><span class="prog"><i></i></span></p></div>
+                  <div class="epg">
+                    <div><span class="n" data-t="e1">Evening highlights</span><span data-t="e2">Studio talk</span><span data-t="e3">Late match</span></div>
+                    <div><span data-t="e4">Ocean worlds</span><span data-t="e5">The Silk Road</span><span data-t="e6">Night skies</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sc" aria-label="Series and films" data-ta="m1">
+            <div class="ui" aria-hidden="true">
+              <div class="bar"><div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div><span class="t clk tnum">21:47</span></div>
+              <div class="rowt" data-t="cw">Continue watching</div>
+              <div class="tiles">
+                <div class="fx" style="background-image:url(/ragnar/img/viewofcollioure.webp)"><p>S2 E4<span class="prog"><i></i></span></p></div>
+                <div style="background-image:url(/ragnar/img/theninthwave.webp)"><p>S1 E9<span class="prog"><i style="width:30%"></i></span></p></div>
+                <div style="background-image:url(/ragnar/img/haystackatgiverny.webp)"><p data-t="film">Film<span class="prog"><i style="width:80%"></i></span></p></div>
+                <div style="background-image:url(/ragnar/img/waterloobridgeeffectoffog.webp)"><p>S4 E1<span class="prog"><i style="width:12%"></i></span></p></div>
+              </div>
+              <div class="rowt" data-t="ne">New episodes</div>
+              <div class="tiles sm">
+                <div style="background-image:url(/ragnar/img/waterloobridgeeffectoffog.webp);background-position:20% 60%"></div>
+                <div style="background-image:url(/ragnar/img/viewofcollioure.webp);background-position:80% 30%"></div>
+                <div style="background-image:url(/ragnar/img/theninthwave.webp);background-position:70% 80%"></div>
+                <div style="background-image:url(/ragnar/img/haystackatgiverny.webp);background-position:10% 20%"></div>
+              </div>
+            </div>
+          </div>
+          <div class="sc" aria-label="Match day" data-ta="m2">
+            <div class="ui" aria-hidden="true">
+              <div class="bar"><div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div><span class="t clk tnum">21:47</span></div>
+              <div class="match">
+                <div class="mcard">
+                  <b class="h4" data-t="today">Today</b>
+                  <div class="teams">
+                    <div class="team"><span class="crest a"></span>Kuzey SK</div>
+                    <div class="ko"><b class="tnum">20:45</b><small data-t="chan">on Sport 1</small></div>
+                    <div class="team"><span class="crest b"></span>Liman FK</div>
+                  </div>
+                  <span class="watch fx" data-t="watch">Watch</span>
+                </div>
+                <div class="mlist">
+                  <div><span data-t="sat">Saturday</span><em class="tnum">19:00</em></div>
+                  <div><span data-t="wed">Wednesday</span><em class="tnum">21:45</em></div>
+                  <div><span data-t="sun">Sunday</span><em class="tnum">17:30</em></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="sc shade" aria-label="Ambient mode" data-ta="m3">
+            <div class="art"></div>
+            <div class="amb" aria-hidden="true">
+              <div class="tb"><svg viewBox="0 0 200 270"><use href="#helm"/></svg><b>RAGNAR</b></div>
+              <div class="bt">
+                <div><div class="clk tnum">21:47</div><div class="dt">Tuesday 8 December</div><div class="wx"><i></i><span data-t="wx">Partly cloudy, 12°</span></div></div>
+                <div class="cap"><b data-t="hay">Haystack at Giverny</b>Claude Monet, 1886</div>
+              </div>
+            </div>
+          </div>
+          <div class="sc" aria-label="Connect with your phone" data-ta="m4">
+            <div class="ui" aria-hidden="true">
+              <div class="pairs">
+                <div><b>RAGNAR</b><small data-t="scan">Scan with your phone</small><div class="code tnum">482 917</div></div>
+                <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" id="qr"></svg></div>
+              </div>
+            </div>
+          </div>
+          <div class="sc" aria-label="Profiles" data-ta="m5">
+            <div class="ui" aria-hidden="true">
+              <div class="who">
+                <b class="h4" data-t="whoH">Who’s watching?</b>
+                <div class="avs">
+                  <div class="av"><i class="fx">E</i><span data-t="p1">Home</span></div>
+                  <div class="av"><i>Ç</i><span data-t="p2">Kids</span></div>
+                  <div class="av"><i>M</i><span data-t="p3">Guest</span></div>
+                  <div class="av"><i>+</i><span data-t="p4">Add</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+        <div class="stand"></div>
+      </figure>
     </div>
   </section>
 
-  <section class="wrap pair" aria-labelledby="ph">
-    <div class="mini" aria-hidden="true"><div class="in">
-      <div class="l"><b>RAGNAR</b><small data-t="mTv">Connect with your phone</small><div class="code tnum">482 917</div></div>
-      <div class="qr"><svg viewBox="0 0 29 29" shape-rendering="crispEdges" id="qr"></svg></div>
-    </div></div>
+  <section class="wrap plan" id="plan" aria-labelledby="ph">
     <div>
-      <div class="eyebrow" data-t="pEy">Setup</div>
       <h2 id="ph" data-t="pH">Ready in three steps.</h2>
       <ol class="steps">
         <li><span class="n">01</span><b data-t="s1h">Install Ragnar on your TV</b><p data-t="s1p">Coming soon to Samsung Apps and LG Content Store.</p></li>
         <li><span class="n">02</span><b data-t="s2h">Scan the QR with your phone</b><p data-t="s2p">Add your list from your phone. Your details are stored only on your TV.</p></li>
-        <li><span class="n">03</span><b data-t="s3h">Sit back</b><p data-t="s3p">Channels, guide and library ready in seconds.</p></li>
+        <li><span class="n">03</span><b data-t="s3h">Choose a channel</b><p data-t="s3p">Channels, guide and library are ready in seconds.</p></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="wrap plan" id="plan" aria-labelledby="prh">
-    <div>
-      <div class="eyebrow" data-t="prEy">Subscription</div>
-      <h2 id="prh" data-t="prH">One plan.<br>All year.</h2>
-      <p class="lead" style="margin-top:20px" data-t="prP">No hidden fees, no tiers. Scan the QR on your TV or enter its code and extend your subscription in a minute.</p>
     </div>
     <div class="price">
       <div class="row"><span class="nm" data-t="plN">Yearly plan</span><span class="tag" data-t="plT">12 months</span></div>
@@ -238,7 +387,7 @@ footer a:hover{color:var(--tx)}
         <li><svg aria-hidden="true"><use href="#ok"/></svg><span data-t="pl3">No ads, updates included</span></li>
       </ul>
       <a class="btn btn-gold" href="/ragnar/payment/" data-t="plB">Extend subscription</a>
-      <small data-t="plS">Your remaining time is kept; 12 months are added on top.</small>
+      <small data-t="plS">Scan the QR on your TV or enter its code. Your remaining time is kept and 12 months are added on top.</small>
     </div>
   </section>
 
@@ -247,84 +396,112 @@ footer a:hover{color:var(--tx)}
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
-    <span>CUD Apps · <a href="mailto:support@cudlabs.com">support@cudlabs.com</a> · © 2026</span>
+    <div class="lock">
+      <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
+      <span class="slg" lang="en">NEW GENERATION TV</span>
+    </div>
+    <div class="meta"><a href="mailto:support@cudlabs.com">support@cudlabs.com</a><span>© 2026 CUD Apps</span></div>
   </div>
 </footer>
 
 <script src="/ragnar/i18n.js"></script>
+<script src="/vendor/gsap.min.js"></script>
+<script src="/vendor/ScrollTrigger.min.js"></script>
 <script>
 (function(){
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   /* decorative QR: deterministic pattern with the three finder squares; not a real code */
   var q=document.getElementById('qr'),N=29,s='',seed=7;function r(){seed=(seed*16807)%2147483647;return seed/2147483647}
   function fin(x,y){s+='<path d="M'+x+' '+y+'h7v7h-7zM'+(x+1)+' '+(y+1)+'v5h5v-5z" fill-rule="evenodd"/><rect x="'+(x+2)+'" y="'+(y+2)+'" width="3" height="3"/>'}
   for(var y=0;y<N;y++)for(var x=0;x<N;x++){var inF=(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);if(!inF&&r()>.52)s+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'}
   fin(0,0);fin(N-7,0);fin(0,N-7);q.innerHTML='<g fill="#0a0d12">'+s+'</g>';
 
-  /* Ambient: live clock and slow painting changes */
-  var clk=document.getElementById('clk'),dt=document.getElementById('dt'),cap=document.getElementById('cap');
-  function tick(){var d=new Date(),L=RG.lang==='tr'?'tr-TR':'en-GB';
-    clk.textContent=d.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit',hour12:false});
-    var t=d.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'});dt.textContent=t.charAt(0).toUpperCase()+t.slice(1)}
-  var imgs=[].slice.call(document.querySelectorAll('.scr img')),i=0;
+  /* clocks on every screen, the date on the ambient screens */
+  var clks=document.querySelectorAll('.clk'),dts=document.querySelectorAll('.dt'),cap=document.getElementById('cap');
+  function tick(){var d=new Date(),L=RG.lang==='tr'?'tr-TR':'en-GB',t=d.toLocaleTimeString(L,{hour:'2-digit',minute:'2-digit',hour12:false}),w=d.toLocaleDateString(L,{weekday:'long',day:'numeric',month:'long'});
+    w=w.charAt(0).toUpperCase()+w.slice(1);clks.forEach(function(e){e.textContent=t});dts.forEach(function(e){e.textContent=w})}
+  var imgs=[].slice.call(document.querySelectorAll('.hero .scr img')),i=0;
   function setCap(){var c=(RG.lang==='tr'?imgs[i].dataset.cap:imgs[i].dataset.capEn).split('|');cap.innerHTML='<b></b>';cap.firstChild.textContent=c[0];cap.appendChild(document.createTextNode(c[1]))}
   document.addEventListener('rg:lang',function(){tick();setCap()});
+
   RG.init({
     __title:'Ragnar: Samsung ve LG televizyonlar için yeni nesil oynatıcı',
-    skip:'İçeriğe geç',
-    navPay:'Aboneliği uzat',
-    h1:'İzlemenin <em>yeni</em> nesli.',
-    lead:'Ragnar, Samsung ve LG akıllı televizyonlar için hızlı, sade ve şık bir IPTV oynatıcısı. Listeni telefonundan ekle; canlı yayınlar, rehber, diziler ve filmler tek kumandada.',
-    ctaPay:'Aboneliği uzat',
-    ctaMore:'Neler var?',
-    devS:'<b>Samsung</b> Tizen, 2023 ve sonrası',
-    devL:'<b>LG</b> webOS, 2023 ve sonrası',
-    tvAria:'Ragnar Ambient modu: saat, hava durumu ve tablo',
-    wx:'Parçalı bulutlu, 12°',
-    fEy:'Özellikler',
-    fH:'Kumandaya göre tasarlandı.',
-    fP:'Her ekran on adım öteden okunur, her tuş tek bir şey yapar. Ragnar hızlı açılır ve yolundan çekilir.',
-    c1h:'Canlı TV ve rehber',
-    c1p:'Kanallar arasında anında geçiş. Şu an ve sırada ne var, yayın akışında tek bakışta.',
-    c2h:'Diziler ve filmler',
-    c2p:'Kaldığın yerden devam et. Sezonlar, bölümler ve altyazılar düzenli ve hazır.',
-    c3h:'Maç günü',
-    c3p:'Takımını seç; maçın saati, rakibi ve yayınlandığı kanal tek kartta.',
-    c4h:'Ambient mod',
-    c4p:'Televizyon kararmaz, sanata döner: saat, hava durumu, takvim ve müzelerden tablolar. Salonun en güzel köşesi olur.',
-    c5h:'Telefonla bağlan',
-    c5p:'Ekrandaki QR’ı okut, listeni telefondan gir. Kumandayla şifre yazmak yok.',
-    c6h:'Profiller',
-    c6p:'Herkesin favorileri, son izlenenleri ve ayarları kendine.',
-    c7h:'Kameralar ve radyo',
-    c7p:'Ev kameraların ve sevdiğin radyolar aynı uygulamada, aynı kumandada.',
-    c8h:'Hızlı ve hafif',
-    c8p:'2023 ve sonrası Samsung ve LG modellerine göre ayarlandı. Açılır açılmaz izlemeye başla.',
-    mTv:'Telefonla bağlan',
-    pEy:'Kurulum',
+    skip:'İçeriğe geç',navPay:'Aboneliği uzat',
+    h1:'İzlemenin yeni nesli.',
+    lead:'Ragnar, Samsung ve LG akıllı televizyonlar için hızlı bir IPTV oynatıcısı. Listeni telefonundan ekle; canlı yayınlar, rehber, diziler ve filmler tek kumandaya bağlansın.',
+    ctaPay:'Aboneliği uzat',ctaMore:'Ekranları gör',
+    devS:'<b>Samsung</b> Tizen, 2023 ve sonrası',devL:'<b>LG</b> webOS, 2023 ve sonrası',
+    tvAria:'Ragnar Ambient modu: saat, hava durumu ve tablo',wx:'Parçalı bulutlu, 12°',
+    fH:'Kumandaya göre tasarlandı.',fP:'Her ekran on adım öteden okunur, her tuş tek bir iş yapar.',menuA:'Ragnar ekranları',
+    m0:'Canlı TV ve rehber',d0:'Kanallar arasında anında geç, şu an ve sırada ne olduğunu gör.',
+    m1:'Diziler ve filmler',d1:'Kaldığın yerden devam et; sezonlar, bölümler ve altyazılar sırayla hazır.',
+    m2:'Maç günü',d2:'Takımını seç; maç saati, rakip ve kanal tek kartta.',
+    m3:'Ambient mod',d3:'İzlemediğinde ekran saati, hava durumunu ve büyük müzelerden tabloları gösterir.',
+    m4:'Telefonla bağlan',d4:'QR’ı okut, listeni kumandayla değil telefonla yaz.',
+    m5:'Profiller',d5:'Herkesin favorileri, geçmişi ve ayarları kendine.',
+    also:'Ev kameraları ve radyo istasyonları da aynı uygulamada. 2023 ve sonrası Samsung ve LG modellerine göre ayarlandı.',
+    ch1:'Haber',ch2:'Spor',ch3:'Belgesel',ch4:'Sinema',ch5:'Çocuk',ch6:'Müzik',
+    nowT:'Akşam özetleri',nowS:'21:30 ile 22:15 arası',e1:'Akşam özetleri',e2:'Stüdyo sohbeti',e3:'Gece maçı',e4:'Okyanus dünyaları',e5:'İpek Yolu',e6:'Gece gökyüzü',
+    cw:'İzlemeye devam et',ne:'Yeni bölümler',film:'Film',
+    today:'Bugün',chan:'Spor 1’de',watch:'İzle',sat:'Cumartesi',wed:'Çarşamba',sun:'Pazar',
+    hay:'Giverny’de Saman Yığını',scan:'Telefonunla okut',whoH:'Kim izliyor?',p1:'Ev',p2:'Çocuklar',p3:'Misafir',p4:'Ekle',
     pH:'Üç adımda hazır.',
-    s1h:'Ragnar’ı televizyonuna kur',
-    s1p:'Samsung Apps ve LG Content Store’da çok yakında.',
-    s2h:'QR’ı telefonla okut',
-    s2p:'Listeni telefonundan ekle. Bilgilerin yalnızca televizyonunda saklanır.',
-    s3h:'Arkana yaslan',
-    s3p:'Kanallar, rehber ve arşivin saniyeler içinde hazır.',
-    prEy:'Abonelik',
-    prH:'Tek paket.<br>Bütün yıl.',
-    prP:'Gizli ücret yok, kademeli paket yok. Televizyonundaki QR’ı okut ya da kodu gir, aboneliğini bir dakikada uzat.',
-    plN:'Yıllık paket',
-    plT:'12 ay',
-    plPer:'/ yıl',
-    pl1:'Tüm özellikler dahil',
-    pl2:'Bir televizyon için 12 ay',
-    pl3:'Reklam yok, güncellemeler dahil',
-    plB:'Aboneliği uzat',
-    plS:'Kalan süren korunur, 12 ay üzerine eklenir.',
+    s1h:'Ragnar’ı televizyonuna kur',s1p:'Samsung Apps ve LG Content Store’da çok yakında.',
+    s2h:'QR’ı telefonla okut',s2p:'Listeni telefonundan ekle. Bilgilerin yalnızca televizyonunda saklanır.',
+    s3h:'Bir kanal seç',s3p:'Kanallar, rehber ve arşivin saniyeler içinde hazır.',
+    plN:'Yıllık paket',plT:'12 ay',plPer:'/ yıl',
+    pl1:'Tüm özellikler dahil',pl2:'Bir televizyon için 12 ay',pl3:'Reklam yok, güncellemeler dahil',
+    plB:'Aboneliği uzat',plS:'Televizyondaki QR’ı okut ya da kodu gir. Kalan süren korunur, üzerine 12 ay eklenir.',
     legal:'Ragnar bir medya oynatıcısıdır. Kanal, film ya da yayın listesi sağlamaz ve satmaz; yalnızca kullanım hakkına sahip olduğun listelerle kullanılır. Samsung, Tizen, LG ve webOS ilgili şirketlerin ticari markalarıdır.'
   },{initial:'en',store:'rg-lang-site'});
   tick();setInterval(tick,15000);
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!reduce)setInterval(function(){if(document.hidden)return;imgs[i].classList.remove('on');i=(i+1)%imgs.length;imgs[i].classList.add('on');setCap()},9000);
+
+  /* the tour: one screen per menu item. Desktop pins the section and steps through on scroll;
+     phones keep the set at the top and follow the row being read. */
+  var tabs=[].slice.call(document.querySelectorAll('.menu [role=tab]')),scs=[].slice.call(document.querySelectorAll('.tour-tv .sc')),n=tabs.length,cur=0,panel=document.getElementById('tvs'),st=null;
+  function show(k,focus){
+    if(k===cur){if(focus)tabs[k].focus();return}cur=k;
+    tabs.forEach(function(t,j){var on=j===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1});
+    scs.forEach(function(e,j){e.classList.toggle('on',j===k)});
+    panel.setAttribute('aria-labelledby',tabs[k].id);
+    if(focus)tabs[k].focus();
+  }
+  function go(k,focus){
+    k=(k+n)%n;
+    if(st){var y=st.start+(st.end-st.start)*k/(n-1);show(k,focus);window.scrollTo({top:y,behavior:reduce?'auto':'smooth'})}
+    else show(k,focus);
+  }
+  tabs.forEach(function(t,j){
+    t.addEventListener('click',function(){go(j)});
+    t.addEventListener('keydown',function(e){
+      var d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];
+      if(d){e.preventDefault();go(cur+d,true)}else if(e.key==='Home'){e.preventDefault();go(0,true)}else if(e.key==='End'){e.preventDefault();go(n-1,true)}
+    });
+  });
+
+  var phone=matchMedia('(max-width: 980px)'),io=null;
+  function watchRows(){
+    if(io){io.disconnect();io=null}
+    if(!phone.matches||!('IntersectionObserver' in window))return;
+    io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)show(tabs.indexOf(e.target))})},{rootMargin:'-62% 0px -32% 0px'});
+    tabs.forEach(function(t){io.observe(t)});
+  }
+  watchRows();phone.addEventListener('change',watchRows);
+
+  if(window.gsap&&window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add('(min-width: 981px) and (prefers-reduced-motion: no-preference)',function(){
+      st=ScrollTrigger.create({
+        trigger:'#features',start:'top top',end:function(){return '+='+Math.round(innerHeight*.6*(n-1))},
+        pin:true,anticipatePin:1,
+        snap:{snapTo:1/(n-1),duration:{min:.2,max:.45},delay:.08,ease:'power2.out'},
+        onUpdate:function(self){show(Math.round(self.progress*(n-1)))}
+      });
+      return function(){st=null};
+    });
+  }
 })();
 </script>
 </body>
