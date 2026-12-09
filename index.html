@@ -14,7 +14,8 @@
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;
   background:linear-gradient(180deg,#2A2547 0%,#5B4A6E 26%,#B98479 52%,#E9B892 72%,#F3D7BC 100%)}
 .hero::after{content:"";position:absolute;left:50%;bottom:-18%;width:120vw;height:60vh;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,214,160,.75),rgba(255,214,160,0));pointer-events:none;z-index:1}
-#sky{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .5s ease-out}
+#sky.on{opacity:1}
 .hills{position:absolute;left:0;right:0;bottom:0;width:100%;height:28vh;z-index:1;pointer-events:none}
 .hero-copy{position:relative;z-index:3;height:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:40px;padding:60px 0 120px;color:var(--ivory);pointer-events:none}
 .hero-copy>*{pointer-events:auto}
@@ -167,7 +168,7 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 <script src="/live-phone.js"></script>
 <script src="/live-quiz.js"></script>
 <script src="/home.js"></script>
-<script type="module">
+<script type="module" async>
 import {THREE,createBalloon,makeRenderer,lights,reduced,DESIGNS} from '/balloon.js';
 const canvas=document.getElementById('sky'),hero=canvas.parentElement;
 const renderer=makeRenderer(canvas),scene=new THREE.Scene();
@@ -183,32 +184,40 @@ function size(){const w=hero.clientWidth,h=hero.clientHeight;if(w===sw&&h===sh)r
 size();addEventListener('resize',size);
 let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
 const ray=new THREE.Raycaster(),v=new THREE.Vector2(),clock=new THREE.Clock();
-hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const r=canvas.getBoundingClientRect();
-  v.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(v,cam);
-  const hit=ray.intersectObjects(balloons,true)[0];if(!hit)return;let o=hit.object;while(!balloons.includes(o))o=o.parent;
-  o.userData.burnUntil=clock.elapsedTime+1.6;});
+// the balloon under the pointer fires its burner: hovering keeps it lit on desktop, a tap gives one long burn
+function pick(x,y){const r=canvas.getBoundingClientRect();
+  v.set((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);ray.setFromCamera(v,cam);
+  const hit=ray.intersectObjects(balloons,true)[0];if(!hit)return null;let o=hit.object;while(!balloons.includes(o))o=o.parent;return o;}
+hero.addEventListener('click',e=>{if(e.target.closest('a'))return;const o=pick(e.clientX,e.clientY);if(o)o.userData.burnUntil=clock.elapsedTime+1.6;});
+let hx=null,hy=0;
+hero.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){hx=e.clientX;hy=e.clientY}});
+hero.addEventListener('pointerleave',()=>{hx=null});
 let visible=true;new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);
 // opening: the balloons rise into the sky one after another and fire on arrival
 const rise=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,4);
-balloons.forEach((b,i)=>{b.userData.delay=reduced?-9:.12+i*.16;b.userData.arrived=reduced;});
+balloons.forEach((b,i)=>{b.userData.delay=reduced?-9:i*.07;b.userData.arrived=reduced;});
 const copy=hero.querySelector('.hero-copy');let sp=0,py=0;
+let frames=0;
 function frame(){
   const t=clock.getElapsedTime();
+  if(hx!==null&&frames%3===0){const o=pick(hx,hy);if(o&&o.userData.arrived)o.userData.burnUntil=Math.max(o.userData.burnUntil||0,t+.45);}frames++;
   // scroll: the camera climbs as the hero leaves, so near balloons slide faster than far ones
   const hp=Math.min(1.2,Math.max(0,scrollY/hero.clientHeight));sp+=(hp-sp)*.12;
   copy.style.transform=`translate3d(0,${(Math.min(scrollY,hero.clientHeight)*.18).toFixed(1)}px,0)`;
   for(const b of balloons){const u=b.userData;
-    const k=rise((t-u.delay)/2.8);
+    const k=rise((t-u.delay)/1.5);
     if(!u.arrived&&k>.82){u.arrived=true;u.burnUntil=t+1.1;u.next=t+4+Math.random()*5;}
     if(!reduced&&u.arrived&&t>u.next){u.burnUntil=t+.9+Math.random()*.9;u.next=t+5+Math.random()*7;}
     const burning=t<(u.burnUntil||0);u.burn=burning?1:0;
     u.lift+=((burning?.35:-.05)-u.lift)*.01;
-    b.position.y=u.base+Math.sin(t*.35+u.phase)*.18+u.lift-(1-k)*(9+Math.max(0,-b.position.z)*.35);
+    b.position.y=u.base+Math.sin(t*.35+u.phase)*.18+u.lift-(1-k)*(2.2+Math.max(0,-b.position.z)*.12);
     b.rotation.y=t*u.spin;b.rotation.z=Math.sin(t*.3+u.phase)*.025;
     u.update(t);}
   cam.position.x+=(mx*.6-cam.position.x)*.03;py+=(-my*.4-py)*.03;cam.position.y=py+sp*3.2;cam.lookAt(0,.4+sp*3.2,0);
   renderer.render(scene,cam);
+  if(!frames||frames===1)canvas.classList.add('on');
 }
+renderer.compile(scene,cam); // build the shaders before the clock starts, so the rise is not cut short by the first frame
 if(reduced)frame();else renderer.setAnimationLoop(()=>{if(visible)frame()});
 </script>
 </body></html>
