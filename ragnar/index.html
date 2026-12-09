@@ -16,18 +16,26 @@
 <script>(function(){var l=new URLSearchParams(location.search).get('lang');try{l=l||localStorage.getItem('rg-lang-site')}catch(e){}if(l==='tr'){var r=document.documentElement;r.classList.add('i18n-wait');setTimeout(function(){r.classList.remove('i18n-wait')},1500)}})()</script>
 <style>
 @font-face{font-family:Fraunces;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/fraunces-latin.woff2) format('woff2');unicode-range:U+0000-00FF}
-.cud{border-bottom:1px solid #ffffff0f;background:#ffffff03;padding:calc(10px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) 10px max(20px,env(safe-area-inset-left))}
-.cud-in{width:min(1180px,100%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.cud-logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--tx);font:800 19px/1 Fraunces,Georgia,serif;letter-spacing:-.03em;font-variation-settings:'SOFT' 100,'opsz' 48}
-.cud-logo img{width:26px;height:26px}
+@font-face{font-family:Figtree;font-style:normal;font-weight:300 900;font-display:swap;src:url(/fonts/figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF}
+/* cud.labs bar: same metrics as the bar on the other cudlabs.com pages, so it never shifts between pages */
+.cud{padding:calc(26px + env(safe-area-inset-top)) 0 26px;view-transition-name:nav}
+.cud-in{width:min(1200px,100% - 56px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.cud-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--tx);font:800 24px/1.65 Fraunces,Georgia,serif;letter-spacing:-.03em;font-variation-settings:'SOFT' 100,'opsz' 48}
+.cud-logo img{width:36px;height:36px}
 .cud-logo i{font-style:normal;color:var(--acc)}
-.cud ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:13.5px;font-weight:600;white-space:nowrap}
-.cud ul a{color:var(--mut);text-decoration:none;transition:color .2s}
-.cud ul a:hover,.cud ul a[aria-current]{color:var(--tx)}
-.cud ul a[aria-current]{box-shadow:inset 0 -1.5px 0 var(--acc);padding-bottom:3px}
-.top{padding-top:18px!important}
-@media (max-width:560px){.cud ul{gap:14px;font-size:12.5px}.cud-logo{font-size:17px;gap:6px}.cud-logo img{width:22px;height:22px}}
-@media (max-width:370px){.cud ul{gap:11px;font-size:12px}.cud-logo{font-size:16px;gap:5px}.cud-logo img{width:20px;height:20px}}
+.cud ul{display:flex;gap:30px;list-style:none;margin:0;padding:0;font:500 15px/1.65 Figtree,system-ui,sans-serif}
+.cud ul a{color:var(--tx);text-decoration:none;opacity:.8;transition:opacity .2s}
+.cud ul a:hover,.cud ul a[aria-current]{opacity:1}
+.cud ul a[aria-current]{box-shadow:inset 0 -1.5px 0 var(--acc);padding-bottom:4px}
+.top{padding-top:0!important}
+@media (max-width:720px){.cud-in{width:min(1200px,100% - 40px)}.cud ul{gap:16px;font-size:14px;white-space:nowrap}.cud ul .hide-s{display:none}.cud-logo{font-size:21px;gap:8px}.cud-logo img{width:30px;height:30px}}
+@media (max-width:430px){.cud ul{gap:13px;font-size:13px}.cud-logo{font-size:18px;gap:6px}.cud-logo img{width:24px;height:24px}}
+@media (max-width:370px){.cud ul{gap:11px;font-size:12px}.cud-logo{font-size:16px;gap:5px}.cud-logo img{width:21px;height:21px}}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .22s ease both}
+::view-transition-new(root){animation:vt-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vt-out{to{opacity:0}}
+@keyframes vt-in{from{opacity:0}}
 body{background:
   radial-gradient(1100px 700px at 88% -8%,#f0b23a1a,transparent 60%),
   radial-gradient(900px 700px at -10% 40%,#1b2636aa,transparent 65%),
@@ -161,7 +169,7 @@ footer a{color:var(--mut);text-decoration:none}
 
 <div class="cud"><div class="cud-in">
   <a class="cud-logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="26" height="26" decoding="async"><span translate="no">cud<i>.</i>labs</span></a>
-  <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="/ragnar/" aria-current="page">Ragnar</a></li></ul>
+  <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="/ragnar/" aria-current="page">Ragnar</a></li><li class="hide-s"><a href="/#contact">Contact</a></li></ul>
 </div></div>
 <header class="top">
   <a class="brand" href="/ragnar/" aria-label="Ragnar"><svg viewBox="0 0 200 270" aria-hidden="true"><use href="#helm"/></svg><b>RAGNAR</b></a>
