@@ -42,6 +42,7 @@
 .phones{position:relative;height:600px}
 .phone{position:absolute;width:42%;border-radius:38px;overflow:hidden;border:9px solid #0E0C1A;box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px rgba(5,3,20,.55)}
 .phones,.cards{--p:1;--mx:0;--my:0}
+.phone.shot{border:0;border-radius:26px;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px rgba(5,3,20,.55)}
 .phone:nth-child(1){left:2%;top:80px;transform:translate(calc((1 - var(--p))*64% + var(--mx)*-6px),calc((1 - var(--p))*-50px + var(--my)*-4px)) rotate(calc(var(--p)*-6deg))}
 .phone:nth-child(2){left:29%;top:0;z-index:2;transform:translate(calc(var(--mx)*10px),calc((1 - var(--p))*40px + var(--my)*8px))}
 .phone:nth-child(3){right:2%;top:100px;transform:translate(calc((1 - var(--p))*-64% + var(--mx)*-6px),calc((1 - var(--p))*-70px + var(--my)*-4px)) rotate(calc(var(--p)*6deg))}
@@ -128,9 +129,9 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
     <p class="plat">New on iPhone and iPad.</p>
   </div>
   <div class="phones" data-fan>
-    <img class="phone" src="/img/bb-home.webp" alt="Your balloon company's town at dawn" loading="lazy" width="600" height="1300" decoding="async">
-    <div class="phone live-flight"><img src="/img/bb-flight.webp" alt="Flying a balloon over Cappadocia. Press the burner button to fire the burner." loading="lazy" width="600" height="1300" decoding="async"><span class="glow"></span><span class="flame"></span><span class="alt"><b>300 m</b></span><span class="vs"><b>↓0.2</b></span><button class="burner" type="button" aria-label="Fire the burner (hold)"></button></div>
-    <img class="phone" src="/img/bb-winter.webp" alt="The town in winter" loading="lazy" width="600" height="1300" decoding="async">
+    <img class="phone shot" src="/img/bb-store-02.webp" alt="Five regions, one empire: Cappadocia to the Maasai Mara." width="640" height="1390" loading="lazy" decoding="async">
+    <img class="phone shot" src="/img/bb-store-05.webp" alt="From one basket to big business: day 2 to day 132." width="640" height="1390" loading="lazy" decoding="async">
+    <img class="phone shot" src="/img/bb-store-10.webp" alt="A giant show in the night sky: the whole fleet." width="640" height="1390" loading="lazy" decoding="async">
   </div>
 </div></section>
 
@@ -165,7 +166,6 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 </div></footer>
 
 <script src="/bands.js"></script>
-<script src="/live-phone.js"></script>
 <script src="/live-quiz.js"></script>
 <script src="/home.js"></script>
 <script type="module" async>
