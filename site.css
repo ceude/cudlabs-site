@@ -258,4 +258,5 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
 @keyframes hintbob{50%{transform:translateX(-50%) translateY(-4px)}}
 .live-quiz img{border-radius:26px}
 @media (max-width:430px){.nav ul{gap:13px;font-size:13px}.nav .logo{font-size:18px;gap:6px}.nav .logo img{width:24px;height:24px}}
-@media (max-width:370px){.nav ul .hide-xs{display:none}}
+@media (max-width:370px){.nav ul{gap:11px;font-size:12px}.nav .logo{font-size:16px;gap:5px}.nav .logo img{width:21px;height:21px}}
+.nav ul a[aria-current]{opacity:1;box-shadow:inset 0 -1.5px 0 var(--cur,currentColor);padding-bottom:4px}
