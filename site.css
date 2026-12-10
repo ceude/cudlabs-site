@@ -265,6 +265,9 @@ footer a{text-decoration:none;opacity:.75;transition:opacity .2s}
 @keyframes hintbob{50%{transform:translateX(-50%) translateY(-4px)}}
 .live-quiz img{border-radius:26px}
 @media (max-width:430px){.nav ul{gap:13px;font-size:13px}.nav .logo{font-size:18px;gap:6px}.nav .logo img{width:24px;height:24px}}
+/* the German word next to each meaning is the answer key: show it only once that option is tapped or the quiz is solved */
+.live-quiz .opt i{display:none}
+.live-quiz .opt.wrong i,.live-quiz.solved .opt i{display:inline}
 @media (max-width:370px){.nav ul{gap:11px;font-size:12px}.nav .logo{font-size:16px;gap:5px}.nav .logo img{width:21px;height:21px}}
 .nav ul a[aria-current]{opacity:1;position:relative}
 .navline{position:absolute;left:0;right:0;bottom:-4px;height:1.5px;border-radius:1px;background:var(--cur,currentColor);view-transition-name:navline;pointer-events:none}
