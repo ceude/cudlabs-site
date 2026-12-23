@@ -3,7 +3,7 @@
    Uses cross-document View Transitions; browsers without them simply load the page as before. */
 (function(){
   if(!('onpagereveal' in window)) return;
-  var wash={'/':'#3a3057','/balloon-baron/':'#4a3a61','/sprachsnack/':'#2f5ee8','/ragnar/':'#0b0e13','/mini/':'#fbf9f4'};
+  var wash={'/':'#3a3057','/balloon-baron/':'#4a3a61','/sprachsnack/':'#2f5ee8','/ragnar/':'#0b0e13','/mini/':'#fbf9f4','/bagsmith/':'#f1ede6'};
   var colour=function(){var m=document.querySelector('meta[name=theme-color]');return wash[location.pathname]||(m&&m.content)||''};
 
   addEventListener('pageswap',function(e){
