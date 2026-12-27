@@ -7,7 +7,7 @@
 <meta name="description" content="Every cud.labs app in one place: Foldsmith, Balloon Baron, SprachSnack and Bagsmith. One tap to the App Store.">
 <meta property="og:type" content="website"><meta property="og:site_name" content="cud.labs"><meta property="og:url" content="https://cudlabs.com/apps/"><meta property="og:title" content="Apps by cud.labs"><meta property="og:description" content="One tap to the App Store."><meta property="og:image" content="https://cudlabs.com/img/og-cudlabs.jpg">
 <meta name="theme-color" content="#15131C">
-<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
 <style>
 @font-face{font-family:'Funnel Display';src:url(/foldsmith/funnel.woff2) format('woff2');font-weight:500;font-display:swap}
@@ -18,10 +18,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:radial-gradient(60% 40% at 15% 0%,rgba(255,77,141,.13),transparent 70%),radial-gradient(50% 40% at 100% 30%,rgba(74,117,243,.12),transparent 70%)}
 .page{width:min(100% - 24px,560px);margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom))}
 .top{display:flex;justify-content:center;height:44px;align-items:center}
-.top .logo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff}
-.top .logo img{width:30px;height:30px;border-radius:8px;background:#fff;padding:3px}
-.top .logo span{font:700 18px var(--body);letter-spacing:-.02em}
-.top .logo i{font-style:normal;color:#FF4D8D}
+/* the same mark as the top left of the home page */
+.top .logo{display:inline-flex;color:#F6F2EA;font-size:22px;gap:8px}
+.top .logo img{width:30px;height:30px}
 /* four cards share one phone screen: each takes a quarter of what is left below the logo */
 .apps{list-style:none;display:grid;gap:10px;margin-top:8px;--h:clamp(116px,calc((100svh - 64px - 30px - 24px - env(safe-area-inset-top))/4),190px)}
 .app{--bg:#222;--fg:#fff;--soft:rgba(255,255,255,.72);--btn:#fff;--btnfg:#000;
@@ -68,7 +67,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 }
 @media (min-width:760px){
   .page{width:min(100% - 64px,980px);padding-top:40px}
-  .top{height:56px}.top .logo img{width:36px;height:36px}.top .logo span{font-size:21px}
+  .top{height:56px}.top .logo{font-size:24px;gap:10px}.top .logo img{width:36px;height:36px}
   .apps{grid-template-columns:1fr 1fr;gap:18px;margin-top:24px;--h:240px}
   .app{grid-template-columns:1fr 170px;border-radius:32px}
   .app .txt{padding:26px 6px 24px 26px}
