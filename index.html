@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>cud.labs: Balloon Baron, SprachSnack and Ragnar TV player</title>
 <script src="/vt.js"></script>
-<meta name="description" content="cud.labs (cudlabs) is an independent app studio. We make Balloon Baron: Cappadocia, a hot air balloon tycoon game, SprachSnack, a German vocabulary app for TELC, and Ragnar, a TV player for Samsung and LG TVs.">
+<meta name="description" content="cud.labs (cudlabs) is an independent app studio. We make Balloon Baron: Cappadocia, a hot air balloon tycoon game, SprachSnack, a German vocabulary app for TELC, Foldsmith, box templates in any size, and Ragnar, a TV player for Samsung and LG TVs.">
 <link rel="canonical" href="https://cudlabs.com/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="cud.labs"><meta property="og:url" content="https://cudlabs.com/"><meta property="og:title" content="cud.labs: apps worth chewing on"><meta property="og:description" content="Balloon Baron, SprachSnack and the Ragnar TV player, made by the independent studio cud.labs."><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cudlabs.com/#org","name":"cud.labs","alternateName":["cudlabs","cud labs","CUD Labs","CUD Apps"],"url":"https://cudlabs.com/","logo":"https://cudlabs.com/logo.svg","email":"support@cudlabs.com","description":"cud.labs is an independent app studio making Balloon Baron: Cappadocia, the SprachSnack German vocabulary app and the Ragnar TV player for Samsung and LG TVs."},{"@type":"WebSite","@id":"https://cudlabs.com/#site","name":"cud.labs","alternateName":["cudlabs","CUD Labs"],"url":"https://cudlabs.com/","publisher":{"@id":"https://cudlabs.com/#org"}}]}</script><meta property="og:image" content="https://cudlabs.com/img/og-cudlabs.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="cud.labs">
@@ -66,6 +66,21 @@
 .cards>*:nth-child(2){left:30%;top:0;z-index:2;transform:translate(calc(var(--mx)*10px),calc((1 - var(--p))*40px + var(--my)*8px))}
 .cards>*:nth-child(3){right:2%;top:60px;transform:translate(calc((1 - var(--p))*-70% + var(--mx)*-6px),calc((1 - var(--p))*-40px + var(--my)*-4px)) rotate(calc(var(--p)*6deg))}
 
+@font-face{font-family:'Funnel Display';src:url(/foldsmith/funnel.woff2) format('woff2');font-weight:500;font-display:swap}
+.fsm{background-color:#1B5A50;color:#D7EEE6;padding:110px 0 100px;position:relative;overflow:hidden;isolation:isolate}
+.fsm::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background:linear-gradient(rgba(60,131,119,.55) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(60,131,119,.55) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(rgba(60,131,119,.25) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(60,131,119,.25) 1px,transparent 1px) 0 0/24px 24px}
+.fsm .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:72px;align-items:center}
+.fsm .appicon{box-shadow:0 10px 26px -10px rgba(0,0,0,.55)}
+.fsm h2{font-family:'Funnel Display',var(--body);font-weight:500;font-variation-settings:normal;letter-spacing:-.03em;font-size:clamp(48px,5.8vw,86px);color:#fff}
+.fsm h2 span{display:block;font-family:var(--body);letter-spacing:0;font-size:15px;font-weight:500;color:#FFD84A;margin-top:16px}
+.fsm p{margin:26px 0 30px;font-size:18px;color:#D7EEE6}
+.fsm .plat{color:rgba(215,238,230,.7)}
+.fsm dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:8px 40px;margin:0 0 40px;padding-top:24px;border-top:1px solid rgba(215,238,230,.18)}
+.fsm dt{font-family:'Funnel Display',var(--body);font-weight:500;font-size:32px;letter-spacing:-.02em;color:#fff}
+.fsm dd{font-size:13px;color:rgba(215,238,230,.7)}
+.fsm .btn{color:#fff}.fsm .btn.solid{background:#FFD84A;border-color:#FFD84A;color:#13463E}
+.fsm .phone.shot{box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -20px rgba(5,25,20,.6)}
 @font-face{font-family:'Bagsmith Display';src:url(/fonts/rokkitt-bagsmith.woff2) format('woff2');font-weight:400;font-display:swap}
 .bsm{background:#F1EDE6 url(/bagsmith/img/linen.webp) 0 0/400px;color:#1E1C1A;padding:110px 0 100px;position:relative;overflow:hidden}
 .bsm .wrap{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:center}
@@ -91,7 +106,8 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 
 @media (max-width:900px){
   .hero-copy{grid-template-columns:1fr;padding-bottom:110px;gap:28px}
-  .bb .wrap,.ss .wrap,.bsm .wrap,.studio .wrap{grid-template-columns:1fr}
+  .bb .wrap,.ss .wrap,.fsm .wrap,.bsm .wrap,.studio .wrap{grid-template-columns:1fr}
+  .fsm .wrap>div:last-child{order:-1}.fsm dl{gap:4px 24px}
   .cards{height:min(600px,112vw)}.ss .wrap>div:last-child{order:-1}
   .phones{height:min(600px,112vw)}
   .bb{padding:120px 0 56px}.ss{padding:64px 0}
@@ -169,6 +185,22 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
   </div>
 </div></section>
 
+<section class="fsm" id="foldsmith"><div class="wrap">
+  <div class="phones" data-fan>
+    <img class="phone shot" src="/foldsmith/img/store-2.webp" alt="Set the size. The box follows." width="640" height="1391" loading="lazy" decoding="async">
+    <img class="phone shot" src="/foldsmith/img/store-1.webp" alt="Box templates in any size" width="640" height="1391" loading="lazy" decoding="async">
+    <img class="phone shot" src="/foldsmith/img/store-3.webp" alt="Print at true size or cut as SVG" width="640" height="1391" loading="lazy" decoding="async">
+  </div>
+  <div>
+    <img class="appicon" src="/foldsmith/img/icon.webp" alt="Foldsmith app icon" width="256" height="256" loading="lazy" decoding="async">
+    <h2 translate="no">Foldsmith<span>Box templates in any size</span></h2>
+    <p>Say what goes in, and Foldsmith draws the box to fit. Watch it fold in 3D, then print the template at true size or send it to your cutting machine.</p>
+    <dl><div><dt>58</dt><dd>boxes</dd></div><div><dt>1:1</dt><dd>true-size PDF</dd></div><div><dt>SVG·DXF</dt><dd>for cutting machines</dd></div></dl>
+    <div class="btns"><a class="btn solid" href="https://apps.apple.com/app/id6851560422"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a><a class="btn" href="/foldsmith/">Discover Foldsmith</a></div>
+    <p class="plat">For iPhone and iPad.</p>
+  </div>
+</div></section>
+
 <section class="bsm" id="bagsmith"><div class="wrap">
   <div>
     <img class="appicon" src="/bagsmith/img/icon.webp" alt="Bagsmith app icon" width="256" height="256" loading="lazy" decoding="async">
@@ -186,9 +218,9 @@ body>footer{background:var(--ink);color:var(--ivory)}body>footer .wrap{border-co
 </div></section>
 
 <section class="studio" id="contact"><div class="wrap">
-  <div><img class="cow" src="/logo.svg" alt="The cud.labs cow" width="120" height="120" decoding="async"><h2>Three apps so far. Plenty more to chew on.</h2></div>
+  <div><img class="cow" src="/logo.svg" alt="The cud.labs cow" width="120" height="120" decoding="async"><h2>Four apps so far. Plenty more to chew on.</h2></div>
   <div>
-    <p>cud.labs makes Balloon Baron, SprachSnack and Ragnar, a TV player for Samsung and LG TVs. Bagsmith, bag sewing patterns in any size, is coming soon. We build small, careful apps and answer every message ourselves. Questions, ideas or a bug to report? Write to us.</p>
+    <p>cud.labs makes Balloon Baron, SprachSnack, Foldsmith, box templates in any size, and Ragnar, a TV player for Samsung and LG TVs. Bagsmith, bag sewing patterns in any size, is coming soon. We build small, careful apps and answer every message ourselves. Questions, ideas or a bug to report? Write to us.</p>
     <a class="btn" href="mailto:support@cudlabs.com">support@cudlabs.com</a>
   </div>
 </div></section>
