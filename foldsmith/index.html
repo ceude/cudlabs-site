@@ -40,6 +40,13 @@ body{background:var(--mat);color:var(--on)}
   -webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%);mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%)}
 .film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4);transform-origin:50% 30%}
 .film .tall{display:none}
+.cam{position:absolute;inset:0;will-change:transform;transform:translate3d(var(--cx,0px),var(--cy,0px),0) scale(var(--cs,1))}
+.again{position:absolute;left:50%;bottom:22%;z-index:3;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 14px;border-radius:999px;border:0;cursor:pointer;
+  background:rgba(19,70,62,.7);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 0 0 1px rgba(215,238,230,.2) inset;color:var(--on);font:500 14px var(--body);
+  opacity:0;transform:translate(-50%,8px) scale(.96);pointer-events:none;transition:opacity .5s var(--ease),transform .6s var(--spring),background .25s}
+.again svg{width:16px;height:16px}
+.film.done .again{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.again:active{transform:translate(-50%,0) scale(.95)}
 
 /* dieline */
 .die{padding:120px 0 130px}
@@ -116,6 +123,7 @@ body{background:var(--mat);color:var(--on)}
 footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
 
 @media (hover:hover) and (pointer:fine){
+  .again:hover{background:rgba(19,70,62,.92)}
   .get:hover{background:#FFE27A;transform:translateY(-2px)}
   .boxes li:hover{transform:translateY(-6px);background:rgba(19,70,62,.85)}
   .boxes li:hover img{transform:scale(1.07) rotate(-2deg)}
@@ -131,9 +139,10 @@ footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
 @media (max-width:620px){
   .hero{padding-top:110px}
   .hero h1{font-size:clamp(50px,14vw,68px);margin:26px 0 18px}
-  .film{aspect-ratio:780/1300;max-width:none;margin:0 -20px;width:calc(100% + 40px);-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+  .film{aspect-ratio:780/880;max-width:none;margin:0 -20px;width:calc(100% + 40px);-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
   .film .wide{display:none}.film .tall{display:block}
-  .film video,.film img{transform:none}
+  .film video,.film img{transform:none;object-position:50% 27%}
+  .again{bottom:7%}
   .die{padding:80px 0 90px}
   .sheet{border-radius:26px}
   .railsec{padding-top:84px}
@@ -169,9 +178,12 @@ footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
       <span class="note3">Free for iPhone and iPad</span>
     </div>
   </div>
-  <div class="film" aria-hidden="true">
-    <video class="wide" muted playsinline preload="auto" poster="img/opening-wide.webp" data-src="vid/opening-wide.mp4"></video>
-    <video class="tall" muted playsinline preload="auto" poster="img/opening-tall.webp" data-src="vid/opening-tall.mp4"></video>
+  <div class="film" id="film">
+    <div class="cam" id="cam" aria-hidden="true">
+      <video class="wide" muted playsinline preload="auto" poster="img/opening-wide.webp" data-src="vid/opening-wide.mp4"></video>
+      <video class="tall" muted playsinline preload="auto" poster="img/opening-tall.webp" data-src="vid/opening-tall.mp4"></video>
+    </div>
+    <button class="again" id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Fold again</button>
   </div>
 </div></section>
 
@@ -242,9 +254,29 @@ footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
 (function(){
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  /* opening film: plays once, then rests on its last frame */
-  var vids=[].slice.call(document.querySelectorAll('.film video'));
-  if(!reduced)vids.forEach(function(v){if(getComputedStyle(v).display==='none')return;v.src=v.dataset.src;v.addEventListener('canplay',function(){var p=v.play();if(p&&p.catch)p.catch(function(){})},{once:true})});
+  /* opening film: plays once, then the camera keeps drifting around the boxes; tap to fold them again */
+  var film=document.getElementById('film'),cam=document.getElementById('cam'),again=document.getElementById('again');
+  var vids=[].slice.call(document.querySelectorAll('.film video')),vid=null;
+  vids.forEach(function(v){if(getComputedStyle(v).display!=='none')vid=v});
+  if(reduced||!vid){again.hidden=true}else{
+    vid.src=vid.dataset.src;
+    vid.addEventListener('canplay',function(){var p=vid.play();if(p&&p.catch)p.catch(function(){film.classList.add('done')})},{once:true});
+    vid.addEventListener('ended',function(){film.classList.add('done');t0=performance.now()});
+    function replay(){film.classList.remove('done');vid.currentTime=0;var p=vid.play();if(p&&p.catch)p.catch(function(){})}
+    again.addEventListener('click',replay);
+    /* camera: slow orbit once the boxes stand, follows the pointer, rises a little with the scroll */
+    var t0=0,mx=0,my=0,tx=0,ty=0,amp=0,hero=document.querySelector('.hero');
+    if(fine)hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5});
+    if(fine)hero.addEventListener('pointerleave',function(){tx=ty=0});
+    (function loop(now){
+      var done=film.classList.contains('done');amp+=((done?1:0)-amp)*.03;
+      mx+=(tx-mx)*.06;my+=(ty-my)*.06;
+      var k=(now-t0)/1000,sy=Math.min(scrollY,innerHeight);
+      var x=amp*Math.sin(k*.5)*10-mx*18,y=amp*Math.cos(k*.37)*7-my*12-sy*.06,sc=1+amp*(.025+Math.sin(k*.29)*.012)+sy/innerHeight*.05;
+      cam.style.setProperty('--cx',x.toFixed(2)+'px');cam.style.setProperty('--cy',y.toFixed(2)+'px');cam.style.setProperty('--cs',sc.toFixed(4));
+      if(sy<innerHeight*1.2||amp<.99)requestAnimationFrame(loop);else addEventListener('scroll',function w(){if(scrollY<innerHeight*1.2){removeEventListener('scroll',w);requestAnimationFrame(loop)}},{passive:true});
+    })(performance.now());
+  }
 
   /* shelves */
   var N={"gift":"Gift box","drawer":"Drawer box","bag":"Gift bag","hinged":"Hinged box","book":"Book box","hex":"Hexagon box","round":"Round box","heart":"Heart box","star":"Star box","flower":"Flower box","oval":"Oval box","petal":"Petal box","pillow":"Pillow box","shoulder":"Shoulder box","chest":"Treasure chest","gem":"Gem","cutcorner":"Cut-corner box","coffin":"Coffin box","tetra":"Triangle box","mailer":"Shipping box","tuck":"Folding carton","tray":"Tray","sleeve":"Sleeve","hangtab":"Hanging box","shipper":"Parcel box","bookwrap":"Book wrap","display":"Counter display","locktray":"No-glue tray","dispenser":"Dispenser","prism":"Prism box","slipcase":"Slipcase","takeout":"Takeout box","cakebox":"Cake box","popcorn":"Popcorn cup","cup":"Cup","fries":"Fries box","burger":"Burger box","milk":"Milk carton","carry":"Box with handle","slice":"Cake slice","sandwich":"Sandwich box","explosion":"Explosion box","house":"House","lantern":"Lantern","basket":"Basket","cracker":"Candy box","pyramid":"Pyramid","cone":"Cone","card":"Card box","envelope":"Envelope","pointed":"Pointed envelope","pocket":"Small packet","matchbook":"Matchbook","folder":"Folder with pockets","divider":"Box dividers","insert":"Insert with holes","file":"Magazine file","frame":"Shadow box"};
