@@ -38,7 +38,13 @@ body{background:var(--mat);color:var(--on)}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
 .film{position:relative;align-self:end;aspect-ratio:1376/1500;width:100%;max-width:720px;justify-self:end;
   -webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%);mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%)}
-.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4);transform-origin:50% 30%}
+.film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4);transform-origin:50% 30%}
+.plate{position:absolute;inset:0;transform:scale(1.4);transform-origin:50% 30%;pointer-events:none}
+.stage{position:absolute;opacity:0;transition:opacity .25s linear}
+.film.still .stage{opacity:1;pointer-events:auto}
+.stage>img{position:absolute;display:block;max-width:none;-webkit-user-drag:none;user-select:none}
+.stage .floor{left:0;top:0;width:100%;height:100%}
+.stage .bx{will-change:transform;transform-origin:50% 92%;cursor:pointer}
 .film .tall{display:none}
 .cam{position:absolute;inset:0;will-change:transform;transform:translate3d(var(--cx,0px),var(--cy,0px),0) scale(var(--cs,1))}
 .again{position:absolute;left:50%;bottom:22%;z-index:3;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px 0 14px;border-radius:999px;border:0;cursor:pointer;
@@ -141,7 +147,7 @@ footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
   .hero h1{font-size:clamp(50px,14vw,68px);margin:26px 0 18px}
   .film{aspect-ratio:780/880;max-width:none;margin:0 -20px;width:calc(100% + 40px);-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
   .film .wide{display:none}.film .tall{display:block}
-  .film video,.film img{transform:none;object-position:50% 27%}
+  .film video,.plate{transform:none}.film video{object-position:50% 27%}
   .again{bottom:7%}
   .die{padding:80px 0 90px}
   .sheet{border-radius:26px}
@@ -179,9 +185,26 @@ footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
     </div>
   </div>
   <div class="film" id="film">
-    <div class="cam" id="cam" aria-hidden="true">
+    <div class="cam" id="cam">
       <video class="wide" muted playsinline preload="auto" poster="img/opening-wide.webp" data-src="vid/opening-wide.mp4"></video>
       <video class="tall" muted playsinline preload="auto" poster="img/opening-tall.webp" data-src="vid/opening-tall.mp4"></video>
+      <div class="plate" aria-hidden="true"><div class="stage wide" data-w="2752" data-h="3000">
+        <img class="floor" src="img/still/wide/floor.webp" alt="" decoding="async">
+        <img class="bx" data-b="bag" src="img/still/wide/bag.webp" alt="" decoding="async" style="left:55.342%;top:18.267%;width:14.753%;height:21.133%">
+        <img class="bx" data-b="large" src="img/still/wide/large.webp" alt="" decoding="async" style="left:36.555%;top:22.700%;width:20.240%;height:13.000%">
+        <img class="bx" data-b="round" src="img/still/wide/round.webp" alt="" decoding="async" style="left:40.007%;top:18.833%;width:13.227%;height:9.033%">
+        <img class="bx" data-b="pyramid" src="img/still/wide/pyramid.webp" alt="" decoding="async" style="left:30.196%;top:31.233%;width:7.122%;height:8.833%">
+        <img class="bx" data-b="gift" src="img/still/wide/gift.webp" alt="" decoding="async" style="left:38.953%;top:31.400%;width:13.408%;height:10.500%">
+        <img class="bx" data-b="pillow" src="img/still/wide/pillow.webp" alt="" decoding="async" style="left:49.128%;top:37.933%;width:17.006%;height:8.200%">
+      </div><div class="stage tall" data-w="1170" data-h="2550">
+        <img class="floor" src="img/still/tall/floor.webp" alt="" decoding="async">
+        <img class="bx" data-b="bag" src="img/still/tall/bag.webp" alt="" decoding="async" style="left:62.735%;top:20.392%;width:35.299%;height:25.333%">
+        <img class="bx" data-b="large" src="img/still/tall/large.webp" alt="" decoding="async" style="left:17.607%;top:25.725%;width:48.547%;height:15.569%">
+        <img class="bx" data-b="round" src="img/still/tall/round.webp" alt="" decoding="async" style="left:25.897%;top:21.098%;width:31.709%;height:10.784%">
+        <img class="bx" data-b="pyramid" src="img/still/tall/pyramid.webp" alt="" decoding="async" style="left:2.308%;top:35.961%;width:17.094%;height:10.588%">
+        <img class="bx" data-b="gift" src="img/still/tall/gift.webp" alt="" decoding="async" style="left:23.333%;top:36.118%;width:32.222%;height:12.588%">
+        <img class="bx" data-b="pillow" src="img/still/tall/pillow.webp" alt="" decoding="async" style="left:47.778%;top:43.961%;width:40.769%;height:9.882%">
+      </div></div>
     </div>
     <button class="again" id="again" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Fold again</button>
   </div>
@@ -254,15 +277,44 @@ footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
 (function(){
   var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-  /* opening film: plays once, then the camera keeps drifting around the boxes; tap to fold them again */
+  /* opening film: plays once. Then it hands over to the same picture taken apart, so every box can move on its own,
+     and the camera keeps drifting around them. Tap a box to make it jump; Fold again plays the film once more. */
   var film=document.getElementById('film'),cam=document.getElementById('cam'),again=document.getElementById('again');
-  var vids=[].slice.call(document.querySelectorAll('.film video')),vid=null;
-  vids.forEach(function(v){if(getComputedStyle(v).display!=='none')vid=v});
-  if(reduced||!vid){again.hidden=true}else{
+  var vid=null,stage=null;
+  [].forEach.call(document.querySelectorAll('.film video'),function(v){if(getComputedStyle(v).display!=='none')vid=v});
+  [].forEach.call(document.querySelectorAll('.film .stage'),function(st){if(getComputedStyle(st).display!=='none')stage=st});
+  /* lay the stage exactly over the film, as object-fit:cover places it */
+  function place(){
+    if(!stage)return;var cw=film.clientWidth,ch=film.clientHeight,sw=+stage.dataset.w,sh=+stage.dataset.h,k=Math.max(cw/sw,ch/sh),w=sw*k,h=sh*k;
+    var py=parseFloat((getComputedStyle(vid).objectPosition.split(' ')[1])||'50')/100;
+    stage.style.width=w+'px';stage.style.height=h+'px';stage.style.left=(cw-w)/2+'px';stage.style.top=(ch-h)*py+'px';
+  }
+  place();addEventListener('resize',place);
+  var B={};if(stage)[].forEach.call(stage.querySelectorAll('.bx'),function(i){B[i.dataset.b]=i});
+  /* one jump: up, a turn in the air, a soft landing with a little squash */
+  function hop(n,lift,turn,delay){
+    var el=B[n];if(!el||!el.animate)return;var h=stage.clientHeight*lift;
+    var kf=[{transform:'translateY(0) rotate(0) scale(1,1)'},{transform:'translateY(1px) scale(1.04,.95)',offset:.12},{transform:'translateY('+(-h)+'px) rotate('+turn+'deg) scale(.98,1.03)',offset:.45,easing:'cubic-bezier(.4,0,.7,.4)'},
+      {transform:'translateY(0) rotate(0) scale(1.05,.94)',offset:.78},{transform:'translateY(0) rotate(0) scale(1,1)'}];
+    el.animate(kf,{duration:900,delay:delay||0,easing:'cubic-bezier(.3,.7,.3,1)'});
+    if(n==='large'&&B.round)B.round.animate([{transform:'translateY(0)'},{transform:'translateY(1px)',offset:.12},{transform:'translateY('+(-h)+'px) rotate('+turn+'deg)',offset:.45,easing:'cubic-bezier(.4,0,.7,.4)'},{transform:'translateY(0)',offset:.78},{transform:'translateY(0)'}],{duration:900,delay:delay||0,easing:'cubic-bezier(.3,.7,.3,1)'});
+  }
+  function sway(n,deg,delay){var el=B[n];if(!el||!el.animate)return;el.animate([{transform:'rotate(0)'},{transform:'rotate('+deg+'deg)'},{transform:'rotate('+(-deg*.55)+'deg)'},{transform:'rotate('+(deg*.25)+'deg)'},{transform:'rotate(0)'}],{duration:1500,delay:delay||0,easing:'ease-in-out'})}
+  var MOVES={pyramid:function(d){hop('pyramid',.03,-8,d)},gift:function(d){hop('gift',.04,5,d)},pillow:function(d){hop('pillow',.026,-4,d)},
+    round:function(d){hop('round',.045,10,d)},bag:function(d){sway('bag',3,d)},large:function(d){hop('large',.014,-1.5,d)}};
+  var timer=0;
+  function dance(){ /* the boxes take turns, then rest a while */
+    MOVES.pyramid(0);MOVES.gift(260);MOVES.round(560);MOVES.pillow(900);MOVES.bag(1150);
+    timer=setTimeout(dance,6400);
+  }
+  if(stage)Object.keys(B).forEach(function(n){B[n].addEventListener('click',function(){MOVES[n](0)});
+    if(fine)B[n].addEventListener('pointerenter',function(){if(!B[n].getAnimations||!B[n].getAnimations().length)MOVES[n](0)})});
+  function still(){film.classList.add('still','done');clearTimeout(timer);timer=setTimeout(dance,700)}
+  if(reduced||!vid){again.hidden=true;if(stage)film.classList.add('still')}else{
     vid.src=vid.dataset.src;
-    vid.addEventListener('canplay',function(){var p=vid.play();if(p&&p.catch)p.catch(function(){film.classList.add('done')})},{once:true});
-    vid.addEventListener('ended',function(){film.classList.add('done');t0=performance.now()});
-    function replay(){film.classList.remove('done');vid.currentTime=0;var p=vid.play();if(p&&p.catch)p.catch(function(){})}
+    vid.addEventListener('canplay',function(){var p=vid.play();if(p&&p.catch)p.catch(function(){still()})},{once:true});
+    vid.addEventListener('ended',function(){place();still();t0=performance.now()});
+    function replay(){clearTimeout(timer);film.classList.remove('done','still');vid.currentTime=0;var p=vid.play();if(p&&p.catch)p.catch(function(){})}
     again.addEventListener('click',replay);
     /* camera: slow orbit once the boxes stand, follows the pointer, rises a little with the scroll */
     var t0=0,mx=0,my=0,tx=0,ty=0,amp=0,hero=document.querySelector('.hero');
