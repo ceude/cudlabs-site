@@ -41,3 +41,7 @@
     });
   });
 })();
+/* on a phone, bring the current page's menu item into view */
+(function(){var ul=document.querySelector('.nav ul'),cur=ul&&ul.querySelector('[aria-current]');
+  if(!ul||!cur||ul.scrollWidth<=ul.clientWidth)return;
+  var li=cur.parentNode,over=li.offsetLeft+li.offsetWidth-ul.clientWidth+18;if(over>0)ul.scrollLeft=over;})();

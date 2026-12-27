@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apps by cud.labs</title>
+<script src="/vt.js"></script>
+<meta name="robots" content="noindex">
+<meta name="description" content="Every cud.labs app in one place: Foldsmith, Balloon Baron, SprachSnack and Bagsmith. One tap to the App Store.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="cud.labs"><meta property="og:url" content="https://cudlabs.com/apps/"><meta property="og:title" content="Apps by cud.labs"><meta property="og:description" content="One tap to the App Store."><meta property="og:image" content="https://cudlabs.com/img/og-cudlabs.jpg">
+<meta name="theme-color" content="#15131C">
+<link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
+<style>
+@font-face{font-family:'Funnel Display';src:url(/foldsmith/funnel.woff2) format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'Bagsmith Display';src:url(/fonts/rokkitt-bagsmith.woff2) format('woff2');font-weight:100 900;font-display:swap}
+html{background:#15131C}
+body{background:#15131C;color:#F3F0F7;min-height:100svh;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(60% 40% at 15% 0%,rgba(255,77,141,.13),transparent 70%),radial-gradient(50% 40% at 100% 30%,rgba(74,117,243,.12),transparent 70%)}
+.page{width:min(100% - 32px,560px);margin:0 auto;padding:calc(34px + env(safe-area-inset-top)) 0 calc(40px + env(safe-area-inset-bottom))}
+.top{display:flex;flex-direction:column;align-items:center;text-align:center}
+.top .logo{display:inline-flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.top .logo img{width:76px;height:76px;border-radius:20px;background:#fff;padding:7px;box-shadow:0 18px 40px -18px rgba(0,0,0,.8)}
+.top .logo span{font:700 24px var(--body);letter-spacing:-.02em}
+.top .logo i{font-style:normal;color:#FF4D8D}
+.top p{margin-top:8px;font-size:15px;color:rgba(243,240,247,.62)}
+.apps{list-style:none;display:grid;gap:14px;margin-top:30px}
+.app{--bg:#222;--fg:#fff;--soft:rgba(255,255,255,.72);--btn:#fff;--btnfg:#000;
+  position:relative;display:grid;grid-template-columns:1fr 132px;align-items:stretch;min-height:178px;border-radius:28px;overflow:hidden;
+  background:var(--bg);color:var(--fg);text-decoration:none;isolation:isolate;
+  box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 24px 50px -30px rgba(0,0,0,.9);
+  transition:transform .5s cubic-bezier(.34,1.3,.5,1)}
+.app:active{transform:scale(.975);transition-duration:.15s}
+.app .txt{position:relative;z-index:2;padding:20px 6px 20px 20px;display:flex;flex-direction:column}
+.app .id{display:flex;align-items:center;gap:12px}
+.app .id img{width:52px;height:52px;border-radius:12px;flex:0 0 auto;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.app h2{font:600 21px/1.1 var(--body);letter-spacing:-.02em;color:var(--fg);margin:0}
+.app h2 small{display:block;margin-top:4px;font:500 13px/1.25 var(--body);letter-spacing:0;color:var(--soft)}
+.app .line{margin-top:12px;font-size:14px;line-height:1.45;color:var(--soft);max-width:28ch}
+.app .get{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:10px}
+.app .get b{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 17px 0 14px;border-radius:999px;background:var(--btn);color:var(--btnfg);font:700 14px var(--body);letter-spacing:.01em}
+.app .get b svg{width:15px;height:15px;fill:currentColor}
+.app .get span{font-size:12px;color:var(--soft)}
+.app .art{position:relative;z-index:1}
+.app .art img{position:absolute;top:18px;left:16px;width:118px;height:auto;border-radius:18px;border:3px solid rgba(10,10,12,.9);
+  box-shadow:0 24px 40px -16px rgba(0,0,0,.7);transform:rotate(6deg);transform-origin:20% 0;transition:transform .7s cubic-bezier(.34,1.3,.5,1)}
+.app::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--tex,none)}
+
+/* each app in its own colours */
+.fold{--bg:#1B5A50;--fg:#fff;--soft:#D7EEE6;--btn:#FFD84A;--btnfg:#13463E;
+  --tex:linear-gradient(rgba(60,131,119,.5) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(60,131,119,.5) 1px,transparent 1px) 0 0/24px 24px}
+.fold h2{font-family:'Funnel Display',var(--body);font-weight:500}
+.baron{--bg:linear-gradient(160deg,#2C2550 0%,#1F1B36 60%,#17142A 100%);--fg:#FFF4EA;--soft:rgba(255,236,220,.72);--btn:#E9B892;--btnfg:#1F1B36;
+  --tex:radial-gradient(90% 70% at 100% 100%,rgba(233,184,146,.28),transparent 70%)}
+.snack{--bg:linear-gradient(160deg,#4A75F3 0%,#2F5EE8 45%,#1637A6 100%);--fg:#fff;--soft:rgba(255,255,255,.8);--btn:#F3B41B;--btnfg:#10245F;
+  --tex:radial-gradient(70% 60% at 0% 0%,rgba(255,255,255,.16),transparent 70%)}
+.bag{--bg:#F1EDE6 url(/bagsmith/img/linen.webp) 0 0/300px;--fg:#1E1C1A;--soft:#6E6860;--btn:transparent;--btnfg:#B4552D}
+.bag h2{font-family:'Bagsmith Display',serif;font-weight:500;font-size:23px}
+.bag .get b{box-shadow:0 0 0 1.5px #B4552D inset;border-radius:999px}
+.bag::before{content:"";position:absolute;inset:7px;border-radius:22px;border:1.5px dashed rgba(180,85,45,.55);pointer-events:none;z-index:3}
+
+.foot{margin-top:34px;text-align:center;font-size:13px;color:rgba(243,240,247,.5);display:flex;flex-direction:column;gap:8px}
+.foot a{color:rgba(243,240,247,.78);text-decoration:none}
+
+@media (hover:hover) and (pointer:fine){
+  .app:hover{transform:translateY(-4px)}
+  .app:hover .art img{transform:rotate(2deg) translateY(-6px)}
+}
+@media (min-width:760px){
+  .page{width:min(100% - 64px,980px);padding-top:70px}
+  .top .logo img{width:88px;height:88px;border-radius:23px}
+  .top .logo span{font-size:28px}
+  .apps{grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+  .app{min-height:240px;grid-template-columns:1fr 170px;border-radius:32px}
+  .app .txt{padding:26px 0 26px 26px}
+  .app h2{font-size:24px}
+  .app .art img{width:150px;top:24px;left:12px;border-radius:22px}
+}
+@media (max-width:360px){.app{grid-template-columns:1fr 108px}.app .art img{width:100px;left:12px}.app .line{font-size:13px}}
+@media (prefers-reduced-motion:reduce){.app,.app .art img{transition:none}}
+</style></head>
+<body>
+<main class="page">
+  <header class="top">
+    <a class="logo" href="/"><img src="/logo.svg" alt="" width="120" height="120"><span translate="no">cud<i>.</i>labs</span></a>
+    <p>Our apps for iPhone and iPad. One tap to the App Store.</p>
+  </header>
+
+  <ul class="apps">
+    <li><a class="app fold" href="https://apps.apple.com/app/id6851560422">
+      <div class="txt">
+        <div class="id"><img src="/foldsmith/img/icon.webp" alt="" width="256" height="256"><h2 translate="no">Foldsmith<small>Box templates in any size</small></h2></div>
+        <p class="line">Say what goes in, watch the box fold in 3D, print or cut it.</p>
+        <div class="get"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Get</b><span>Free</span></div>
+      </div>
+      <div class="art" aria-hidden="true"><img src="/foldsmith/img/ph-home.webp" alt="" width="600" height="1304" loading="eager" decoding="async"></div>
+    </a></li>
+
+    <li><a class="app baron" href="https://apps.apple.com/app/id6826829538">
+      <div class="txt">
+        <div class="id"><img src="/img/bb-icon.webp" alt="" width="256" height="256"><h2 translate="no">Balloon Baron<small>Cappadocia</small></h2></div>
+        <p class="line">Fly over the fairy chimneys and build a balloon company.</p>
+        <div class="get"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Get</b><span>Free game</span></div>
+      </div>
+      <div class="art" aria-hidden="true"><img src="/img/bb-store-01.webp" alt="" width="640" height="1390" loading="eager" decoding="async"></div>
+    </a></li>
+
+    <li><a class="app snack" href="https://apps.apple.com/app/id6755360072">
+      <div class="txt">
+        <div class="id"><img src="/img/ss-icon.webp" alt="" width="256" height="256"><h2 translate="no">SprachSnack<small>German words, A1 to B2</small></h2></div>
+        <p class="line">3,500+ TELC words, a few minutes a day.</p>
+        <div class="get"><b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Get</b><span>Free</span></div>
+      </div>
+      <div class="art" aria-hidden="true"><img src="/img/ss-play.webp" alt="" width="598" height="1300" loading="eager" decoding="async"></div>
+    </a></li>
+
+    <li><a class="app bag" href="/bagsmith/">
+      <div class="txt">
+        <div class="id"><img src="/bagsmith/img/icon.webp" alt="" width="256" height="256"><h2 translate="no">Bagsmith<small>Bag sewing patterns in any size</small></h2></div>
+        <p class="line">Eleven bags, true-scale PDF, every step in 3D.</p>
+        <div class="get"><b>Coming soon</b></div>
+      </div>
+      <div class="art" aria-hidden="true"><img src="/bagsmith/img/ph-insidetote.webp" alt="" width="640" height="1391" loading="eager" decoding="async"></div>
+    </a></li>
+  </ul>
+
+  <footer class="foot">
+    <a href="/">cudlabs.com</a>
+    <a href="mailto:support@cudlabs.com">support@cudlabs.com</a>
+  </footer>
+</main>
+</body></html>

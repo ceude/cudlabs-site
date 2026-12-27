@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Foldsmith: box templates in any size, for iPhone and iPad · cud.labs</title>
+<script src="/vt.js"></script>
+<meta name="description" content="Foldsmith draws box templates in exactly the size you need. 58 boxes for gifts, shipping, food and parties. Watch the box fold in 3D, print at true size or cut SVG and DXF. On the App Store for iPhone and iPad.">
+<link rel="canonical" href="https://cudlabs.com/foldsmith/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="cud.labs"><meta property="og:url" content="https://cudlabs.com/foldsmith/"><meta property="og:title" content="Foldsmith: box templates in any size"><meta property="og:description" content="Say what goes in. See the box fold in 3D. Print a template that fits."><meta property="og:image" content="https://cudlabs.com/img/og-foldsmith.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://cudlabs.com/#org","name":"cud.labs","alternateName":["cudlabs","cud labs","CUD Labs","CUD Apps"],"url":"https://cudlabs.com/","logo":"https://cudlabs.com/img/og-cudlabs.jpg","email":"support@cudlabs.com"},{"@type":"MobileApplication","name":"Foldsmith","alternateName":"Foldsmith: Box Templates","url":"https://cudlabs.com/foldsmith/","sameAs":"https://apps.apple.com/app/id6851560422","installUrl":"https://apps.apple.com/app/id6851560422","operatingSystem":"iOS, iPadOS","applicationCategory":"DesignApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Box templates in any size: 58 boxes, folded in 3D, printed at true size or cut as SVG and DXF.","image":"https://cudlabs.com/foldsmith/img/icon-512.webp","publisher":{"@id":"https://cudlabs.com/#org"}}]}</script>
+<meta name="theme-color" content="#1B5A50">
+<link rel="preload" href="/foldsmith/funnel.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script src="/vendor/lenis.min.js" defer></script><script src="/site.js" defer></script><script src="/vendor/gsap.min.js" defer></script><script src="/vendor/ScrollTrigger.min.js" defer></script>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css">
+<style>
+@font-face{font-family:'Funnel Display';src:url(/foldsmith/funnel.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--cur:#FFD84A;--mat:#1B5A50;--deep:#13463E;--mline:#3C8377;--on:#D7EEE6;--ink3:#15201E;--soft3:#5A6865;--wash:#EFF4F2;--cut:#E6007E;--crease:#009FE3;--sun:#FFD84A;
+  --nav-bg:rgba(19,70,62,.82);--nav-fg:#EFF4F2;--nav-line:rgba(215,238,230,.1);--fun:'Funnel Display',system-ui,sans-serif;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.32,.5,1)}
+body{background:var(--mat);color:var(--on)}
+.fs h1,.fs h2,.fs h3{font-family:var(--fun);font-weight:500;font-variation-settings:normal;letter-spacing:-.025em;line-height:1.02}
+.mat{position:relative;background-color:var(--mat);isolation:isolate}
+.mat::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background:linear-gradient(rgba(60,131,119,.55) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(60,131,119,.55) 1px,transparent 1px) 0 0/120px 120px,
+  linear-gradient(rgba(60,131,119,.25) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(60,131,119,.25) 1px,transparent 1px) 0 0/24px 24px}
+.wm3{display:flex;align-items:center;gap:14px;font:500 26px var(--fun);letter-spacing:-.02em;color:#fff}
+.wm3 img{width:56px;height:56px;border-radius:13px;box-shadow:0 10px 24px -10px rgba(0,0,0,.5)}
+.get{display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px 0 22px;border-radius:999px;background:var(--sun);color:var(--deep);font:600 16px var(--body);text-decoration:none;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 14px 30px -14px rgba(0,0,0,.55);transition:transform .25s var(--spring),background .25s}
+.get svg{width:18px;height:18px;fill:currentColor}
+.get:active{transform:scale(.97)}
+.note3{font-size:14px;color:rgba(215,238,230,.7)}
+
+/* hero */
+.hero{min-height:min(100svh,1000px);padding:130px 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;min-height:calc(min(100svh,1000px) - 130px)}
+.hero h1{font-size:clamp(56px,6.4vw,100px);color:#fff;margin:34px 0 24px}
+.hero h1 em{font-style:normal;color:var(--sun)}
+.hero .sub{font-size:19px;line-height:1.6;color:var(--on);max-width:32ch}
+.hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
+.film{position:relative;align-self:end;aspect-ratio:1376/1500;width:100%;max-width:720px;justify-self:end;
+  -webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%);mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%)}
+.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4);transform-origin:50% 30%}
+.film .tall{display:none}
+
+/* dieline */
+.die{padding:120px 0 130px}
+.die .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.die h2,.rail-h h2,.shelves h2,.own3 h2,.end3 h2{font-size:clamp(46px,5.4vw,82px);color:#fff}
+.die p{font-size:18px;color:var(--on);margin-top:24px;max-width:38ch}
+.legend{display:flex;flex-wrap:wrap;gap:22px;margin-top:30px;font-size:14px;color:var(--on)}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.legend i{width:30px;height:0;border-top:2.5px solid var(--cut)}
+.legend i.c{border-top:2.5px dashed var(--crease)}
+.sheet{position:relative;aspect-ratio:1;border-radius:34px;background:#F7F5EE;box-shadow:0 2px 0 rgba(255,255,255,.6) inset,0 50px 90px -40px rgba(0,0,0,.6);overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,159,227,.08) 1px,transparent 1px) 0 0/30px 30px,linear-gradient(90deg,rgba(0,159,227,.08) 1px,transparent 1px) 0 0/30px 30px}
+.sheet svg{position:absolute;inset:7%;width:86%;height:86%;overflow:visible}
+.sheet .paper{fill:var(--sun);opacity:var(--fill,0);transition:none}
+.sheet .cutl{fill:none;stroke:var(--cut);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.sheet .cr{fill:none;stroke:var(--crease);stroke-width:2.2;stroke-dasharray:7 6;opacity:var(--cr,0)}
+.sheet .blade{fill:var(--cut);opacity:var(--bl,0)}
+.sheet .blade+circle{fill:none;stroke:var(--cut);stroke-width:1.5;opacity:calc(var(--bl,0)*.4)}
+.sheet .dim{position:absolute;font:500 12px var(--body);color:#5A6865;letter-spacing:.02em}
+.sheet .dim.w{left:50%;top:3%;transform:translateX(-50%)}
+.sheet .dim.h{right:2.4%;top:50%;transform:translateY(-50%) rotate(90deg)}
+
+/* store rail */
+.railsec{background:var(--wash);color:var(--ink3);padding:110px 0 0;overflow:hidden}
+.rail-h{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:50px}
+.railsec h2{color:var(--ink3)}
+.rail-h p{font-size:18px;color:var(--soft3);max-width:40ch}
+.rail{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:max(28px,calc((100vw - 1200px)/2));cursor:grab;user-select:none}
+.rail::-webkit-scrollbar{display:none}
+.rail.drag{cursor:grabbing;scroll-snap-type:none}.rail img{-webkit-user-drag:none}
+.track{display:flex;width:max-content;gap:24px;padding:0 max(28px,calc((100vw - 1200px)/2)) 110px;will-change:transform}
+.shot{flex:0 0 auto;width:300px;border-radius:30px;overflow:hidden;scroll-snap-align:start;box-shadow:0 30px 60px -36px rgba(20,52,45,.55);transition:transform .6s var(--spring)}
+.shot img{display:block;width:100%;height:auto}
+
+/* shelves */
+.shelves{padding:120px 0 110px}
+.shelves .head{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:end;margin-bottom:40px}
+.shelves .head p{font-size:18px;color:var(--on);max-width:40ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:4px;margin:0 -4px 30px;}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;height:44px;padding:0 20px;border-radius:999px;border:1px solid rgba(215,238,230,.25);background:transparent;color:var(--on);font:500 15px var(--body);cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tabs button span{opacity:.6;margin-left:6px;font-size:13px}
+.tabs button[aria-selected=true]{background:var(--on);color:var(--deep);border-color:var(--on)}
+.boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;list-style:none}
+.boxes li{position:relative;border-radius:28px;background:rgba(19,70,62,.55);box-shadow:0 0 0 1px rgba(60,131,119,.45) inset;padding:22px 20px 18px;display:flex;flex-direction:column;transition:transform .6s var(--spring),background .4s}
+.boxes .pic{height:170px;display:flex;align-items:center;justify-content:center}
+.boxes img{max-width:88%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.32));transition:transform .7s var(--spring)}
+.boxes b{font:500 19px var(--fun);letter-spacing:-.01em;color:#fff;margin-top:12px}
+.boxes .free{position:absolute;right:16px;top:16px;height:26px;padding:0 11px;display:inline-flex;align-items:center;border-radius:999px;background:var(--sun);color:var(--deep);font-size:12px;font-weight:600}
+.boxes li.in{animation:pop .55s var(--spring) both;animation-delay:calc(var(--i,0)*30ms)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
+
+/* own */
+.own3{background:var(--wash);color:var(--ink3);padding:120px 0}
+.own3 .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.own3 h2{color:var(--ink3)}
+.own3 .lead{font-size:19px;color:var(--soft3);margin-top:26px;max-width:36ch}
+.own3 .terms{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.own3 .terms span{height:40px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;box-shadow:0 0 0 1px rgba(21,32,30,.08) inset}
+.list3{position:relative;border-radius:34px;background:#fff;padding:40px 40px 34px;box-shadow:0 40px 80px -50px rgba(20,52,45,.5)}
+.list3::before{content:"";position:absolute;inset:12px;border-radius:24px;border:2px dashed rgba(0,159,227,.5);pointer-events:none}
+.list3 h3{font-size:26px;margin-bottom:18px;color:var(--ink3)}
+.list3 ul{list-style:none;display:grid;gap:14px}
+.list3 li{position:relative;padding-left:32px;font-size:16px;line-height:1.5;color:#33423E}
+.list3 li::before{content:"";position:absolute;left:2px;top:5px;width:16px;height:16px;border-radius:50%;background:var(--mat) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.3 2.3 4.7-5' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100%}
+
+/* end */
+.end3{padding:110px 0 120px;text-align:center}
+.end3 .wrap{display:flex;flex-direction:column;align-items:center}
+.end3 img{width:112px;height:112px;border-radius:26px;box-shadow:0 30px 50px -20px rgba(0,0,0,.55)}
+.end3 h2{margin:30px 0 30px;font-size:clamp(40px,4.6vw,66px)}
+.end3 p{margin-top:22px}
+.end3 p a{color:inherit}
+footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
+
+@media (hover:hover) and (pointer:fine){
+  .get:hover{background:#FFE27A;transform:translateY(-2px)}
+  .boxes li:hover{transform:translateY(-6px);background:rgba(19,70,62,.85)}
+  .boxes li:hover img{transform:scale(1.07) rotate(-2deg)}
+  .shot:hover{transform:translateY(-6px)}
+  .tabs button:hover{border-color:var(--on)}
+}
+@media (max-width:980px){
+  .hero .wrap,.die .wrap,.rail-h,.shelves .head,.own3 .wrap{grid-template-columns:1fr;gap:40px}
+  .hero .wrap{min-height:0}
+  .film{justify-self:center;max-width:600px}
+  .boxes{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:620px){
+  .hero{padding-top:110px}
+  .hero h1{font-size:clamp(50px,14vw,68px);margin:26px 0 18px}
+  .film{aspect-ratio:780/1300;max-width:none;margin:0 -20px;width:calc(100% + 40px);-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+  .film .wide{display:none}.film .tall{display:block}
+  .film video,.film img{transform:none}
+  .die{padding:80px 0 90px}
+  .sheet{border-radius:26px}
+  .railsec{padding-top:84px}
+  .rail{scroll-padding-inline:20px;scroll-snap-type:x mandatory}
+  .track{padding:0 20px 80px;gap:14px}
+  .shot{width:min(250px,70vw);border-radius:24px}
+  .shelves{padding:84px 0 80px}
+  .boxes{grid-template-columns:repeat(2,1fr);gap:12px}
+  .boxes li{border-radius:22px;padding:16px 14px 14px}
+  .boxes .pic{height:120px}
+  .boxes b{font-size:16px}
+  .own3{padding:84px 0}
+  .list3{padding:34px 26px 28px}
+  .end3{padding:84px 0 90px}
+}
+@media (prefers-reduced-motion:reduce){.boxes li.in{animation:none}}
+</style></head>
+<body class="fs">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav on-dark"><div class="wrap">
+  <a class="logo" href="/" aria-label="cud.labs home"><img src="/logo.svg" alt="" width="120" height="120" decoding="async"><span translate="no">cud<i>.</i>labs</span></a>
+  <ul><li><a href="/balloon-baron/">Balloon Baron</a></li><li><a href="/sprachsnack/">SprachSnack</a></li><li><a href="/bagsmith/">Bagsmith</a></li><li><a href="/foldsmith/" aria-current="page">Foldsmith<span class="navline" aria-hidden="true"></span></a></li><li class="hide-s"><a href="/#contact">Contact</a></li></ul>
+</div></header>
+<main id="main">
+
+<section class="hero mat"><div class="wrap">
+  <div>
+    <div class="wm3"><img src="img/icon.webp" alt="Foldsmith app icon" width="256" height="256" decoding="async"><span translate="no">Foldsmith</span></div>
+    <h1>Box templates<br>in <em>any size.</em></h1>
+    <p class="sub">Say what goes in. See the box fold in 3D. Print a template that fits, or send it to your cutting machine.</p>
+    <div class="cta">
+      <a class="get" href="https://apps.apple.com/app/id6851560422"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+      <span class="note3">Free for iPhone and iPad</span>
+    </div>
+  </div>
+  <div class="film" aria-hidden="true">
+    <video class="wide" muted playsinline preload="auto" poster="img/opening-wide.webp" data-src="vid/opening-wide.mp4"></video>
+    <video class="tall" muted playsinline preload="auto" poster="img/opening-tall.webp" data-src="vid/opening-tall.mp4"></video>
+  </div>
+</div></section>
+
+<section class="die mat" id="die"><div class="wrap">
+  <div>
+    <h2>Print it at true size, or cut it.</h2>
+    <p>Every template comes out at the size you set, with the thickness of your paper worked into each fold. Print a PDF at home, or send SVG and DXF to a Cricut, Silhouette or laser cutter.</p>
+    <div class="legend"><span><i></i>Cut line</span><span><i class="c"></i>Crease</span></div>
+  </div>
+  <div class="sheet" id="sheet" aria-hidden="true">
+    <svg viewBox="0 0 600 600">
+      <path class="paper" d="M200,60 H400 L428,88 V172 L400,200 H540 V400 H400 L428,428 V512 L400,540 H200 L172,512 V428 L200,400 H60 V200 H200 L172,172 V88 Z"/>
+      <path class="cr" d="M200,200H400 M400,200V400 M400,400H200 M200,400V200 M400,60V200 M200,60V200 M400,400V540 M200,400V540"/>
+      <path class="cutl" id="cutl" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M200,60 H400 L428,88 V172 L400,200 H540 V400 H400 L428,428 V512 L400,540 H200 L172,512 V428 L200,400 H60 V200 H200 L172,172 V88 Z"/>
+      <circle class="blade" id="blade" r="6" cx="200" cy="60"/><circle id="ring" r="14" cx="200" cy="60"/>
+    </svg>
+    <span class="dim w">120 mm</span><span class="dim h">120 mm</span>
+  </div>
+</div></section>
+
+<section class="railsec">
+  <div class="wrap rail-h"><h2>Set the size.<br>The box follows.</h2><p>Type what goes in, or set width, depth and height yourself. Turn the box, zoom in and watch it fold, step by step.</p></div>
+  <div class="rail" id="rail"><div class="track" id="track">
+    <div class="shot"><img src="img/store-1.webp" alt="Box templates in any size" width="640" height="1391" loading="lazy" decoding="async"></div>
+    <div class="shot"><img src="img/store-2.webp" alt="Set the size. The box follows." width="640" height="1391" loading="lazy" decoding="async"></div>
+    <div class="shot"><img src="img/store-3.webp" alt="Print at true size or cut as SVG" width="640" height="1391" loading="lazy" decoding="async"></div>
+    <div class="shot"><img src="img/store-4.webp" alt="Fold along, step by step" width="640" height="1391" loading="lazy" decoding="async"></div>
+    <div class="shot"><img src="img/store-5.webp" alt="58 boxes to choose from" width="640" height="1391" loading="lazy" decoding="async"></div>
+  </div></div>
+</section>
+
+<section class="shelves mat"><div class="wrap">
+  <div class="head"><h2>58 boxes<br>to choose from.</h2><p>From a gift box to a treasure chest, a takeout box to a lantern. Four of them are free to print in any size.</p></div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <ul class="boxes" id="boxes"></ul>
+</div></section>
+
+<section class="own3"><div class="wrap">
+  <div>
+    <h2>Free to start.<br>Yours to keep.</h2>
+    <p class="lead">The gift box, folding carton, envelope and tray are free to print in any size. One payment unlocks every box, SVG and DXF.</p>
+    <div class="terms"><span>No account</span><span>Works offline</span><span>Sell what you make</span></div>
+  </div>
+  <div class="list3">
+    <h3>What you get</h3>
+    <ul>
+      <li>Inside measurements: what you type is what fits</li>
+      <li>Material thickness worked into every fold, from paper to corrugated cardboard</li>
+      <li>True-size PDF for A4, A3, Letter, Legal and Tabloid, split over pages with marks for joining</li>
+      <li>Colors and patterns to print on the outside</li>
+      <li>Folding step by step, with the box in 3D</li>
+      <li>SVG for Cricut, DXF for Silhouette Studio and laser cutters, cut and score on separate layers</li>
+      <li>Millimeters or inches, in seven languages</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="end3 mat"><div class="wrap">
+  <img src="img/icon.webp" alt="Foldsmith app icon" width="256" height="256" loading="lazy" decoding="async">
+  <h2>Make a box that fits.</h2>
+  <a class="get" href="https://apps.apple.com/app/id6851560422"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9C6.1 6.8 4.5 7.8 3.6 9.4c-1.8 3.1-.5 7.8 1.3 10.4.9 1.3 1.9 2.7 3.2 2.6 1.3 0 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.6 1-1.5 1.4-2.9 1.4-3-.1 0-2.8-1-2.8-4.2zM14 5.1c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg>Download on the App Store</a>
+  <p class="note3">Free for iPhone and iPad · Questions? <a href="mailto:support@cudlabs.com">support@cudlabs.com</a></p>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 cud.labs</span><nav><a href="/">cud.labs</a><a href="/balloon-baron/">Balloon Baron</a><a href="/sprachsnack/">SprachSnack</a><a href="/bagsmith/">Bagsmith</a><a href="/foldsmith/privacy/">Privacy</a><a href="mailto:support@cudlabs.com">support@cudlabs.com</a></nav></div></footer>
+
+<script>
+(function(){
+  var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  /* opening film: plays once, then rests on its last frame */
+  var vids=[].slice.call(document.querySelectorAll('.film video'));
+  if(!reduced)vids.forEach(function(v){if(getComputedStyle(v).display==='none')return;v.src=v.dataset.src;v.addEventListener('canplay',function(){var p=v.play();if(p&&p.catch)p.catch(function(){})},{once:true})});
+
+  /* shelves */
+  var N={"gift":"Gift box","drawer":"Drawer box","bag":"Gift bag","hinged":"Hinged box","book":"Book box","hex":"Hexagon box","round":"Round box","heart":"Heart box","star":"Star box","flower":"Flower box","oval":"Oval box","petal":"Petal box","pillow":"Pillow box","shoulder":"Shoulder box","chest":"Treasure chest","gem":"Gem","cutcorner":"Cut-corner box","coffin":"Coffin box","tetra":"Triangle box","mailer":"Shipping box","tuck":"Folding carton","tray":"Tray","sleeve":"Sleeve","hangtab":"Hanging box","shipper":"Parcel box","bookwrap":"Book wrap","display":"Counter display","locktray":"No-glue tray","dispenser":"Dispenser","prism":"Prism box","slipcase":"Slipcase","takeout":"Takeout box","cakebox":"Cake box","popcorn":"Popcorn cup","cup":"Cup","fries":"Fries box","burger":"Burger box","milk":"Milk carton","carry":"Box with handle","slice":"Cake slice","sandwich":"Sandwich box","explosion":"Explosion box","house":"House","lantern":"Lantern","basket":"Basket","cracker":"Candy box","pyramid":"Pyramid","cone":"Cone","card":"Card box","envelope":"Envelope","pointed":"Pointed envelope","pocket":"Small packet","matchbook":"Matchbook","folder":"Folder with pockets","divider":"Box dividers","insert":"Insert with holes","file":"Magazine file","frame":"Shadow box"};
+  var G=[["For gifts","gift drawer bag hinged book hex round heart star flower oval petal pillow shoulder chest gem cutcorner coffin tetra"],["For things you sell","mailer tuck tray sleeve hangtab shipper bookwrap display locktray dispenser prism slipcase"],["For food","takeout cakebox popcorn cup fries burger milk carry slice sandwich"],["For parties","explosion house lantern basket cracker pyramid cone card"],["For letters","envelope pointed pocket matchbook folder"],["For your home","divider insert file frame"]];
+  var FREE={gift:1,tuck:1,tray:1,envelope:1};
+  var tabs=document.getElementById('tabs'),boxes=document.getElementById('boxes');
+  G.forEach(function(g,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-selected',i===0);b.innerHTML=g[0]+'<span>'+g[1].split(' ').length+'</span>';b.onclick=function(){show(i,true)};tabs.appendChild(b)});
+  function show(i,anim){
+    [].forEach.call(tabs.children,function(b,k){b.setAttribute('aria-selected',k===i)});
+    boxes.innerHTML=G[i][1].split(' ').map(function(id,k){return '<li'+(anim&&!reduced?' class="in" style="--i:'+k+'"':'')+'>'+(FREE[id]?'<span class="free">Free</span>':'')+'<div class="pic"><img src="img/box/'+id+'.webp" alt="" loading="lazy" decoding="async"></div><b>'+N[id]+'</b></li>'}).join('');
+  }
+  show(0,false);
+
+  /* drag the screenshot row with a mouse */
+  var rail=document.getElementById('rail');
+  if(fine){var down=false,sx=0,sl=0,v=0,lx=0,raf=0;
+    rail.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;e.preventDefault();down=true;sx=lx=e.clientX;sl=rail.scrollLeft;cancelAnimationFrame(raf)});
+    addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx;if(Math.abs(dx)>4)rail.classList.add('drag');v=e.clientX-lx;lx=e.clientX;rail.scrollLeft=sl-dx});
+    addEventListener('pointerup',function(){if(!down)return;down=false;(function glide(){v*=.92;rail.scrollLeft-=v;if(Math.abs(v)>.4)raf=requestAnimationFrame(glide);else rail.classList.remove('drag')})()});
+  }
+
+  addEventListener('load',function(){
+    var sheet=document.getElementById('sheet'),cut=document.getElementById('cutl'),blade=document.getElementById('blade'),ring=document.getElementById('ring');
+    var L=cut.getTotalLength?0:0;
+    function draw(k){
+      cut.setAttribute('stroke-dashoffset',String(1-k));
+      var len=cut.getTotalLength(),pt=cut.getPointAtLength(len*k);
+      blade.setAttribute('cx',pt.x);blade.setAttribute('cy',pt.y);ring.setAttribute('cx',pt.x);ring.setAttribute('cy',pt.y);
+    }
+    if(reduced||!window.gsap||!window.ScrollTrigger){draw(1);sheet.style.setProperty('--cr',1);sheet.style.setProperty('--fill',.9);return}
+    gsap.registerPlugin(ScrollTrigger);
+    var o={k:0};
+    /* the blade cuts the outline, the creases follow, then the paper fills in */
+    gsap.timeline({scrollTrigger:{trigger:sheet,start:'top 80%',end:'bottom 40%',scrub:.8}})
+      .fromTo(sheet,{'--bl':0},{'--bl':1,duration:.05},0)
+      .fromTo(o,{k:0},{k:1,duration:.7,ease:'power1.inOut',onUpdate:function(){draw(o.k)}},0)
+      .to(sheet,{'--bl':0,duration:.06},.7)
+      .fromTo(sheet,{'--cr':0},{'--cr':1,duration:.15},.62)
+      .fromTo(sheet,{'--fill':0},{'--fill':.92,duration:.25},.78);
+    /* screenshot row drifts a little as the page passes */
+    gsap.fromTo('#track',{x:60},{x:-160,ease:'none',scrollTrigger:{trigger:'.railsec',start:'top bottom',end:'bottom top',scrub:.8}});
+  });
+})();
+</script>
+</body></html>
