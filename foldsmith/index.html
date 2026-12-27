@@ -36,8 +36,10 @@ body{background:var(--mat);color:var(--on)}
 .hero h1 em{font-style:normal;color:var(--sun)}
 .hero .sub{font-size:19px;line-height:1.6;color:var(--on);max-width:32ch}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
-.film{position:relative;align-self:end;aspect-ratio:1376/1500;width:100%;max-width:720px;justify-self:end;
-  -webkit-mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%);mask:radial-gradient(70% 62% at 50% 46%,#000 55%,transparent 100%)}
+.film{position:relative;align-self:end;aspect-ratio:1376/1500;width:100%;max-width:720px;justify-self:end;--fm:radial-gradient(50% 48% at 50% 40%,#000 40%,transparent 100%)}
+/* the film's table melts into the page: its own edges fade out, and the mat's lines fade away around it */
+.film video,.plate{-webkit-mask:var(--fm);mask:var(--fm)}
+.hero.mat::before{-webkit-mask:radial-gradient(34% 46% at 74% 50%,transparent 35%,#000 100%);mask:radial-gradient(34% 46% at 74% 50%,transparent 35%,#000 100%)}
 .film video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.4);transform-origin:50% 30%}
 .plate{position:absolute;inset:0;transform:scale(1.4);transform-origin:50% 30%;pointer-events:none}
 .stage{position:absolute;opacity:0;transition:opacity .25s linear}
@@ -145,7 +147,8 @@ footer{color:var(--on)}footer .wrap{border-color:rgba(215,238,230,.16)}
 @media (max-width:620px){
   .hero{padding-top:110px}
   .hero h1{font-size:clamp(50px,14vw,68px);margin:26px 0 18px}
-  .film{aspect-ratio:780/880;max-width:none;margin:0 -20px;width:calc(100% + 40px);-webkit-mask:linear-gradient(transparent,#000 14%,#000 80%,transparent);mask:linear-gradient(transparent,#000 14%,#000 80%,transparent)}
+  .film{aspect-ratio:780/880;max-width:none;margin:0 -20px;width:calc(100% + 40px);--fm:linear-gradient(transparent,#000 16%,#000 78%,transparent)}
+  .hero.mat::before{-webkit-mask:radial-gradient(90% 26% at 50% 80%,transparent 35%,#000 100%);mask:radial-gradient(90% 26% at 50% 80%,transparent 35%,#000 100%)}
   .film .wide{display:none}.film .tall{display:block}
   .film video,.plate{transform:none}.film video{object-position:50% 27%}
   .again{bottom:7%}

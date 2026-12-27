@@ -34,7 +34,7 @@ body{background:var(--bs) url(img/linen.webp) 0 0/400px;color:var(--ink2)}
 .hero .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:36px}
 .hero .cta small{font-size:14px;color:var(--soft)}
 .stage{position:relative;perspective:1400px}
-.tile{position:relative;border-radius:44px;background:var(--tile);aspect-ratio:1000/977;transform-style:preserve-3d;will-change:transform;
+.tile{position:relative;border-radius:44px;background:transparent;aspect-ratio:1000/977;transform-style:preserve-3d;will-change:transform;
   box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 3px rgba(70,45,20,.06),0 40px 80px -40px rgba(90,55,25,.45)}
 .tile img{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;object-fit:cover}
 .tile svg.stitch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
@@ -80,8 +80,8 @@ body{background:var(--bs) url(img/linen.webp) 0 0/400px;color:var(--ink2)}
 .card p{font-size:15.5px;color:var(--soft);margin-top:10px;line-height:1.55}
 
 /* opening: leather doors over the hero, then the tote settles into its tile */
-.hero{position:relative;--gv:visible;--v:1;--sh:0;--tp:0}
-.no-open .hero{--gv:hidden;--v:0;--sh:1;--tp:1}
+.hero{position:relative;--gv:visible;--v:1;--sh:0;--tp:0;--bd:0}
+.no-open .hero{--gv:hidden;--v:0;--sh:1;--tp:1;--bd:1}
 .veil,.gate{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;pointer-events:none}
 .veil{z-index:15;background:var(--tile);opacity:var(--v,0)}
 .gate{z-index:25;overflow:hidden;visibility:var(--gv,hidden)}
@@ -98,7 +98,7 @@ body{background:var(--bs) url(img/linen.webp) 0 0/400px;color:var(--ink2)}
 .stage{z-index:20}
 .lift{position:relative;transform-origin:50% 50%;will-change:transform}
 .tile{box-shadow:none}
-.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--sh,1);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 3px rgba(70,45,20,.06),0 40px 80px -40px rgba(90,55,25,.45);pointer-events:none}
+.tile::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:var(--bd,1);background:var(--tile);box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 2px 3px rgba(70,45,20,.06),0 40px 80px -40px rgba(90,55,25,.45);pointer-events:none}
 .tape{opacity:var(--tp,1);transform:translateY(calc((1 - var(--tp,1))*18px))}
 /* own */
 .own{padding:130px 0 120px}
@@ -184,7 +184,7 @@ footer{position:relative;z-index:2}
 }
 @media (prefers-reduced-motion:reduce){
   .gate,.veil{display:none}
-  .hero{--sh:1;--tp:1}
+  .hero{--sh:1;--tp:1;--bd:1}
 }
 </style></head>
 <body class="bs">
@@ -210,7 +210,7 @@ footer{position:relative;z-index:2}
   </div>
   <div class="stage" aria-hidden="true">
     <div class="lift" id="lift"><div class="tile" id="tile">
-      <img src="img/bag-tote.webp" alt="" width="1000" height="977" fetchpriority="high" decoding="async">
+      <img src="img/bag-tote-cut.webp" alt="" width="1000" height="977" fetchpriority="high" decoding="async">
       <svg class="stitch" viewBox="0 0 1000 977" preserveAspectRatio="none"><rect id="seam" x="24" y="24" width="952" height="929" rx="28" ry="28" vector-effect="non-scaling-stroke"/></svg>
     </div></div>
     <div class="tape" id="tape"><div class="ticks" id="ticks"></div><span class="pin"></span></div>
@@ -342,6 +342,7 @@ footer{position:relative;z-index:2}
     tl.fromTo(hero,{'--p':0},{'--p':1,duration:.45,ease:'power2.inOut'},0)
       .fromTo(lift,{x:function(){return start().x},y:function(){return start().y},scale:function(){return start().s}},{x:0,y:0,scale:1,duration:.55,ease:'power2.inOut',immediateRender:false},.32)
       .fromTo(hero,{'--v':1,'--sh':0},{'--v':0,'--sh':1,duration:.4,ease:'power1.inOut'},.42)
+      .fromTo(hero,{'--bd':0},{'--bd':1,duration:.14,ease:'power1.out'},.8)
       .fromTo(hero,{'--tp':0},{'--tp':1,duration:.2},.78)
       .fromTo(sewObj,{o:1},{o:0,duration:.24,onUpdate:function(){sewSet(sewObj.o)}},.76);
     /* bags drift a little inside their tiles */
