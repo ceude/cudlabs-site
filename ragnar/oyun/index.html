@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#120e0a">
+<title>Elmas Avı</title>
+<link rel="icon" href="/ragnar/helmet.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(/ragnar/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/ragnar/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(/ragnar/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:500 800;font-display:swap;src:url(/ragnar/fonts/manrope-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#120e0a;color:#f3ead8;font-family:Manrope,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{background:radial-gradient(ellipse at 50% 0%,#2a2118 0%,#120e0a 60%,#070605 100%)}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 14px);max-width:520px;margin:0 auto}
+svg{display:block;width:100%;height:100%}
+.top{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}.logo i{width:22px;height:22px}
+.rnd{margin-left:auto;font-size:14px;color:#c9b99a}.rnd b{color:#f3ead8;font-size:16px}
+.net{width:9px;height:9px;border-radius:5px;background:#e5484d;margin-left:8px}.net.ok{background:#30a46c}
+.av{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:800;font-size:18px;color:#1a1208;flex:none;background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),linear-gradient(180deg,rgba(255,255,255,0) 50%,rgba(0,0,0,.28));box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 3px 8px rgba(0,0,0,.4)}
+.me{display:flex;align-items:center;gap:10px;margin-top:14px}.me b{font-size:18px}
+.wallet{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wb{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:16px;padding:10px 12px;min-height:88px}
+.wb small{display:block;color:#c9b99a;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
+.wb .n{font-size:26px;font-weight:800;color:#ffd36a;line-height:1;margin-bottom:6px}
+.gs{display:flex;flex-wrap:wrap;gap:2px;align-items:center}.gi{width:24px;height:24px;display:inline-block;margin:0 -2px}.gm{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:14px}.gm i{width:20px;height:20px}
+.rl{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-size:13px;color:#ffd36a}.rl i{width:18px;height:18px}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;padding:8px 0}
+.st{font-size:22px;font-weight:800;line-height:1.25}.sub{margin-top:6px;color:#c9b99a;font-size:15px;line-height:1.4}
+.cnt{margin-top:10px;font-size:15px;color:#c9b99a}.cnt b{color:#f5c518;font-size:18px}
+.lastc{margin-top:12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:8px 12px;font-size:15px}.lastc i{width:40px;height:40px;flex:none}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:min(38vh,260px)}
+.cd{border:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;font-size:20px;color:#120e0a;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s,opacity .2s}
+.cd i{width:46%;max-width:110px;aspect-ratio:1}.cd svg{overflow:visible}
+.cd.g{background:radial-gradient(circle at 50% 28%,#6b4519 0%,#2a190a 70%,#160d05 100%);color:#ffe3a0;box-shadow:inset 0 0 0 2px rgba(255,214,130,.65),inset 0 0 0 7px rgba(0,0,0,.3),0 12px 26px rgba(0,0,0,.55)}.cd.c{background:radial-gradient(circle at 50% 28%,#236a50 0%,#0c2e22 70%,#06170f 100%);color:#c9f3de;box-shadow:inset 0 0 0 2px rgba(150,235,195,.6),inset 0 0 0 7px rgba(0,0,0,.3),0 12px 26px rgba(0,0,0,.55)}.cd:before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%);pointer-events:none}
+.cd small{font-weight:600;font-size:13px;opacity:.75}
+.cd.sel{transform:translateY(-6px) scale(1.02)}.cd.g.sel{box-shadow:0 0 0 3px #f5c518,0 0 30px rgba(245,197,24,.55),inset 0 0 0 2px rgba(255,214,130,.65)}.cd.c.sel{box-shadow:0 0 0 3px #6fe0ad,0 0 30px rgba(111,224,173,.5),inset 0 0 0 2px rgba(150,235,195,.6)}
+.cd.dim{opacity:.35}.cd:disabled{opacity:.18;cursor:default}
+.cd.sel::after{content:'✓';position:absolute;top:10px;right:12px;width:28px;height:28px;border-radius:14px;background:#f3ead8;color:#120e0a;display:flex;align-items:center;justify-content:center;font-size:16px}
+.form{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.form h1{margin:0;font-size:28px}.form p{margin:0;color:#c9b99a;font-size:15px;line-height:1.45}
+input{width:100%;height:54px;border-radius:14px;border:2px solid #4a3d2e;background:#1c1610;color:#f3ead8;font:inherit;font-size:19px;padding:0 14px;outline:none}input:focus{border-color:#f5c518}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.col{aspect-ratio:1;border-radius:50%;border:3px solid transparent;cursor:pointer}.col.sel{border-color:#f3ead8;box-shadow:0 0 0 3px rgba(243,234,216,.25)}.col.tk{opacity:.18;cursor:default}
+.btn{height:56px;border-radius:16px;border:0;background:#f5c518;color:#120e0a;font:inherit;font-weight:800;font-size:19px;cursor:pointer}.btn:disabled{opacity:.4}
+.lnk{background:none;border:0;color:#c9b99a;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:10px}
+.pl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.pl span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:20px;padding:4px 12px 4px 4px;font-size:15px}.pl .av{width:28px;height:28px;font-size:14px}
+.rk{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:14px}.rk div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.07);border-radius:14px;padding:8px 12px;font-size:16px}.rk div.me2{outline:2px solid #f5c518}.rk em{margin-left:auto;font-style:normal;font-weight:800;color:#ffd36a}.rk .av{width:30px;height:30px;font-size:14px}
+.err{color:#ff8a7a;font-size:14px;min-height:18px}
+.boom{animation:boom .5s}@keyframes boom{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+</style>
+</head><body><div id="app"></div>
+<script>
+/* Ragnar · Elmas Avı: telefon tarafı. TV oyunun hakemidir; bu sayfa yalnız katılır, durumu gösterir ve karar gönderir.
+   Haberleşme: Supabase canlı yayın (anlık) + Supabase fonksiyonları (yedek). Mesajlar mid ile tekilleşir. */
+const SB_URL='https://kuuwdpzyeovkfjoradwq.supabase.co';
+const SB_KEY='sb_publishable_M-QnplymNuUQVcbHQr0_RQ_wLh2YFOp';
+const COLS=['#e5484d','#3e8ef7','#30a46c','#f5c518','#a46be0','#f7862a'];
+/* Elmas Avı çizimleri: tek bir gizli SVG'de semboller. TV (game.js) ve telefon sayfası aynı çizimleri kullanır.
+   Filtre (bulanıklık) yok: TV'lerde ağır. Derinlik yalnız degradeler, yüzeyler ve parlamalarla veriliyor. */
+const EG_DEFS='<svg id="eg-defs" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true"><defs>'+
+/* ---- elmas degradeleri ---- */
+'<linearGradient id="egR1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc2cc"/><stop offset="1" stop-color="#ff4662"/></linearGradient>'+
+'<linearGradient id="egR2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6d85"/><stop offset="1" stop-color="#c3102d"/></linearGradient>'+
+'<linearGradient id="egR3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2243f"/><stop offset="1" stop-color="#6e0717"/></linearGradient>'+
+'<linearGradient id="egR4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8102a"/><stop offset="1" stop-color="#4a040e"/></linearGradient>'+
+'<linearGradient id="egR5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8ea0"/><stop offset="1" stop-color="#d11a38"/></linearGradient>'+
+'<linearGradient id="egD1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d6ecff"/></linearGradient>'+
+'<linearGradient id="egD2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef8ff"/><stop offset="1" stop-color="#9cc8ee"/></linearGradient>'+
+'<linearGradient id="egD3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4e0f8"/><stop offset="1" stop-color="#5f93c9"/></linearGradient>'+
+'<linearGradient id="egD4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fb9e2"/><stop offset="1" stop-color="#3c6ea6"/></linearGradient>'+
+'<linearGradient id="egD5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f5ff"/></linearGradient>'+
+'<radialGradient id="egGlowR" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff3a58" stop-opacity=".45"/><stop offset="1" stop-color="#ff3a58" stop-opacity="0"/></radialGradient>'+
+'<radialGradient id="egGlowD" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#cfe8ff" stop-opacity=".55"/><stop offset="1" stop-color="#cfe8ff" stop-opacity="0"/></radialGradient>'+
+/* ---- tehlike, kalıntı, meşale, çadır degradeleri ---- */
+'<radialGradient id="egSpB" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#4b4b52"/><stop offset=".55" stop-color="#17171b"/><stop offset="1" stop-color="#050507"/></radialGradient>'+
+'<linearGradient id="egSn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a6e36c"/><stop offset=".5" stop-color="#4f9e2e"/><stop offset="1" stop-color="#1f5212"/></linearGradient>'+
+'<linearGradient id="egSnH" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9bdc63"/><stop offset="1" stop-color="#2d6b1b"/></linearGradient>'+
+'<linearGradient id="egF1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7a2a"/><stop offset="1" stop-color="#b3200c"/></linearGradient>'+
+'<linearGradient id="egF2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc23a"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient>'+
+'<linearGradient id="egF3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0"/><stop offset="1" stop-color="#ffd84a"/></linearGradient>'+
+'<linearGradient id="egWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a6436"/><stop offset="1" stop-color="#4a2a12"/></linearGradient>'+
+'<radialGradient id="egRock" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#c9c0b2"/><stop offset=".6" stop-color="#7d756a"/><stop offset="1" stop-color="#3e3932"/></radialGradient>'+
+'<linearGradient id="egMum" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b8a478"/><stop offset=".45" stop-color="#f3e8cc"/><stop offset="1" stop-color="#a8956a"/></linearGradient>'+
+'<radialGradient id="egEye" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc21a"/><stop offset="1" stop-color="#ffc21a" stop-opacity="0"/></radialGradient>'+
+'<radialGradient id="egGold" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fff4b8"/><stop offset=".45" stop-color="#eab63a"/><stop offset="1" stop-color="#8a5806"/></radialGradient>'+
+'<linearGradient id="egGoldL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#b57b12"/></linearGradient>'+
+'<radialGradient id="egTq" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#b8fff2"/><stop offset="1" stop-color="#138a7a"/></radialGradient>'+
+'<linearGradient id="egTent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fa27a"/><stop offset=".5" stop-color="#2a7f5e"/><stop offset="1" stop-color="#14503a"/></linearGradient>'+
+'<radialGradient id="egFireGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb43a" stop-opacity=".7"/><stop offset="1" stop-color="#ffb43a" stop-opacity="0"/></radialGradient>'+
+/* ---- kırmızı elmas (1) ---- */
+'<symbol id="eg-red" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="48" ry="46" fill="url(#egGlowR)"/><ellipse cx="50" cy="91" rx="26" ry="4" fill="#000" opacity=".35"/>'+
+'<g stroke="#ffd6dd" stroke-opacity=".45" stroke-width=".9" stroke-linejoin="round">'+
+'<polygon points="6,40 30,18 22,40" fill="url(#egR1)"/><polygon points="30,18 38,40 22,40" fill="url(#egR2)"/><polygon points="30,18 70,18 62,40 38,40" fill="url(#egR5)"/><polygon points="70,18 78,40 62,40" fill="url(#egR2)"/><polygon points="70,18 94,40 78,40" fill="url(#egR3)"/>'+
+'<polygon points="6,40 22,40 50,86" fill="url(#egR3)"/><polygon points="22,40 38,40 50,86" fill="url(#egR5)"/><polygon points="38,40 62,40 50,86" fill="url(#egR4)"/><polygon points="62,40 78,40 50,86" fill="url(#egR2)"/><polygon points="78,40 94,40 50,86" fill="url(#egR4)"/></g>'+
+'<polygon points="33,20 52,20 46,30 36,30" fill="#fff" opacity=".55"/><polygon points="25,42 34,42 46,74" fill="#fff" opacity=".22"/>'+
+'<path d="M28 14l1.6 5 5 1.6-5 1.6-1.6 5-1.6-5-5-1.6 5-1.6z" fill="#fff"/></symbol>'+
+/* ---- beyaz elmas (5 kırmızı) ---- */
+'<symbol id="eg-white" viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="48" ry="46" fill="url(#egGlowD)"/><ellipse cx="50" cy="92" rx="28" ry="4" fill="#000" opacity=".3"/>'+
+'<g stroke="#ffffff" stroke-opacity=".6" stroke-width=".9" stroke-linejoin="round">'+
+'<polygon points="4,38 26,14 17,38" fill="url(#egD1)"/><polygon points="26,14 34,38 17,38" fill="url(#egD2)"/><polygon points="26,14 50,14 42,26" fill="url(#egD5)"/><polygon points="50,14 74,14 58,26" fill="url(#egD1)"/><polygon points="26,14 42,26 34,38" fill="url(#egD1)"/><polygon points="42,26 58,26 66,38 34,38" fill="url(#egD5)"/><polygon points="50,14 58,26 42,26" fill="url(#egD2)"/><polygon points="74,14 66,38 58,26" fill="url(#egD3)"/><polygon points="74,14 83,38 66,38" fill="url(#egD2)"/><polygon points="74,14 96,38 83,38" fill="url(#egD3)"/>'+
+'<polygon points="4,38 17,38 50,88" fill="url(#egD2)"/><polygon points="17,38 34,38 50,88" fill="url(#egD4)"/><polygon points="34,38 50,38 50,88" fill="url(#egD1)"/><polygon points="50,38 66,38 50,88" fill="url(#egD3)"/><polygon points="66,38 83,38 50,88" fill="url(#egD4)"/><polygon points="83,38 96,38 50,88" fill="url(#egD3)"/></g>'+
+'<polygon points="36,39 44,39 49,70" fill="#ffe7a3" opacity=".55"/><polygon points="58,39 64,39 52,72" fill="#bdf3ff" opacity=".6"/><polygon points="30,16 48,16 42,24" fill="#fff" opacity=".9"/>'+
+'<path d="M24 8l2 6.4 6.4 2-6.4 2-2 6.4-2-6.4-6.4-2 6.4-2z" fill="#fff"/><path d="M80 44l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z" fill="#fff" opacity=".85"/></symbol>'+
+/* ---- örümcek ---- */
+'<symbol id="eg-orumcek" viewBox="0 0 100 100"><g stroke="#ffffff" stroke-opacity=".28" stroke-width=".8" fill="none"><path d="M50 2V98M2 50H98M14 14 86 86M86 14 14 86"/><polygon points="50,14 75,25 86,50 75,75 50,86 25,75 14,50 25,25"/><polygon points="50,26 67,33 74,50 67,67 50,74 33,67 26,50 33,33"/></g>'+
+'<g stroke="#0b0b0e" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M44 48Q30 36 20 40T8 30"/><path d="M43 54Q28 50 18 56T6 56"/><path d="M44 60Q32 66 24 76T14 86"/><path d="M46 64Q40 76 36 88"/><path d="M56 48Q70 36 80 40T92 30"/><path d="M57 54Q72 50 82 56T94 56"/><path d="M56 60Q68 66 76 76T86 86"/><path d="M54 64Q60 76 64 88"/></g>'+
+'<ellipse cx="50" cy="66" rx="14" ry="17" fill="url(#egSpB)"/><path d="M50 56l5 8-5 8-5-8z" fill="#e0213f"/><circle cx="50" cy="44" r="10" fill="url(#egSpB)"/>'+
+'<circle cx="46" cy="41" r="2.2" fill="#ff3b3b"/><circle cx="54" cy="41" r="2.2" fill="#ff3b3b"/><circle cx="45.4" cy="40.3" r=".8" fill="#fff"/><circle cx="53.4" cy="40.3" r=".8" fill="#fff"/><ellipse cx="44" cy="60" rx="4" ry="6" fill="#fff" opacity=".18"/></symbol>'+
+/* ---- yılan ---- */
+'<symbol id="eg-yilan" viewBox="0 0 100 100"><ellipse cx="50" cy="88" rx="34" ry="6" fill="#000" opacity=".25"/>'+
+'<path d="M22 80c-14-4-10-22 8-22h30c16 0 18-18 2-20-10-1-14 6-12 12" stroke="#173d0d" stroke-width="15" fill="none" stroke-linecap="round"/>'+
+'<path d="M22 80c-14-4-10-22 8-22h30c16 0 18-18 2-20-10-1-14 6-12 12" stroke="url(#egSn)" stroke-width="12" fill="none" stroke-linecap="round"/>'+
+'<path d="M22 80c-14-4-10-22 8-22h30c16 0 18-18 2-20-10-1-14 6-12 12" stroke="#d9f5a8" stroke-opacity=".5" stroke-width="3" stroke-dasharray="2 5" fill="none" stroke-linecap="round"/>'+
+'<path d="M44 46c-6-12 0-24 12-24s16 10 12 18c-3 6-12 8-18 6z" fill="url(#egSnH)" stroke="#173d0d" stroke-width="1.5"/>'+
+'<ellipse cx="60" cy="30" rx="4.2" ry="3.6" fill="#ffe14a"/><ellipse cx="60.4" cy="30" rx="1" ry="3" fill="#111"/><path d="M71 38l9 2-9 2M80 40l4-3M80 40l4 3" stroke="#e5303b" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+'<path d="M50 26c3-3 8-4 12-2" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>'+
+/* ---- ateş ---- */
+'<symbol id="eg-ates" viewBox="0 0 100 100"><circle cx="50" cy="60" r="44" fill="url(#egFireGlow)"/>'+
+'<path d="M50 4c12 14 22 24 20 42 10-6 10-18 8-24 12 14 14 34 4 48-6 9-18 16-32 16s-26-7-32-16c-10-14-6-30 4-40 0 8 4 12 8 14-2-16 8-28 20-40z" fill="url(#egF1)"/>'+
+'<path d="M50 30c8 9 14 17 12 28 6-3 7-10 6-14 7 9 7 20 1 28-4 6-11 10-19 10s-15-4-19-10c-6-9-3-18 3-24 0 5 2 8 5 9-1-11 5-19 11-27z" fill="url(#egF2)"/>'+
+'<path d="M50 54c5 6 8 11 6 18-2 5-4 8-6 8s-5-3-6-8c-2-5 1-9 3-12 0 2 1 3 2 3 0-3 0-6 1-9z" fill="url(#egF3)"/>'+
+'<rect x="20" y="84" width="60" height="8" rx="4" fill="url(#egWood)" transform="rotate(-8 50 88)"/><rect x="20" y="84" width="60" height="8" rx="4" fill="url(#egWood)" transform="rotate(8 50 88)"/>'+
+'<circle cx="28" cy="30" r="1.6" fill="#ffd84a"/><circle cx="74" cy="20" r="1.3" fill="#ffb02e"/><circle cx="66" cy="8" r="1" fill="#ffd84a"/></symbol>'+
+/* ---- kaya düşmesi ---- */
+'<symbol id="eg-kaya" viewBox="0 0 100 100"><ellipse cx="50" cy="92" rx="44" ry="6" fill="#000" opacity=".3"/>'+
+'<ellipse cx="30" cy="80" rx="22" ry="12" fill="#cbbfa8" opacity=".25"/><ellipse cx="72" cy="82" rx="20" ry="10" fill="#cbbfa8" opacity=".2"/>'+
+'<path d="M8 90l6-20 16-8 14 6 6 22z" fill="url(#egRock)"/><path d="M46 90l4-24 18-10 20 8 6 26z" fill="url(#egRock)"/>'+
+'<path d="M34 40l10-12 16 2 6 14-10 12-18-2z" fill="url(#egRock)"/><path d="M62 12l8-4 8 4 0 10-8 4-8-4z" fill="url(#egRock)"/><path d="M18 20l6-3 5 4-2 6-7 1z" fill="url(#egRock)"/>'+
+'<g stroke="#2a2620" stroke-width="1.4" fill="none" opacity=".6"><path d="M58 64l6 8-2 10M20 74l6 6M44 36l6 6 6-2"/></g>'+
+'<g stroke="#e8dcc6" stroke-width="1.6" stroke-linecap="round" opacity=".55"><path d="M50 30v-8M70 30v-6M26 34v-6"/></g></symbol>'+
+/* ---- mumya ---- */
+'<symbol id="eg-mumya" viewBox="0 0 100 100"><ellipse cx="50" cy="94" rx="26" ry="4" fill="#000" opacity=".3"/>'+
+'<path d="M26 46c-8 0-18-2-22-6M74 46c8 0 18-2 22-6" stroke="#cdbb90" stroke-width="9" stroke-linecap="round" fill="none"/>'+
+'<path d="M26 46c-8 0-18-2-22-6M74 46c8 0 18-2 22-6" stroke="#8d7a52" stroke-width="1.4" stroke-dasharray="3 4" fill="none"/>'+
+'<rect x="28" y="8" width="44" height="86" rx="20" fill="url(#egMum)"/>'+
+'<g stroke="#8d7a52" stroke-width="1.6" fill="none" opacity=".8"><path d="M28 24l44 6M28 36l44-4M28 50l44 7M28 62l44-5M28 74l44 6M30 86l40-4"/></g>'+
+'<g stroke="#fff8e6" stroke-width="1.4" fill="none" opacity=".6"><path d="M30 27l40 6M30 53l40 7M30 77l40 6"/></g>'+
+'<rect x="34" y="18" width="32" height="10" rx="5" fill="#1a150d"/><circle cx="42" cy="23" r="5" fill="url(#egEye)"/><circle cx="58" cy="23" r="5" fill="url(#egEye)"/></symbol>'+
+/* ---- kalıntı (altın put) ---- */
+'<symbol id="eg-relic" viewBox="0 0 100 100"><g fill="#ffe08a" opacity=".22"><polygon points="50,50 44,0 56,0"/><polygon points="50,50 100,44 100,56"/><polygon points="50,50 0,44 0,56"/><polygon points="50,50 85,8 92,15"/><polygon points="50,50 15,8 8,15"/></g>'+
+'<ellipse cx="50" cy="92" rx="26" ry="4" fill="#000" opacity=".35"/>'+
+'<path d="M30 14h40l-5 14H35z" fill="url(#egGoldL)" stroke="#7a4d06" stroke-width="1"/><circle cx="50" cy="44" r="19" fill="url(#egGold)" stroke="#7a4d06" stroke-width="1"/>'+
+'<ellipse cx="43" cy="41" rx="4" ry="3.2" fill="url(#egTq)"/><ellipse cx="57" cy="41" rx="4" ry="3.2" fill="url(#egTq)"/><path d="M41 52q9 6 18 0" stroke="#6a3f04" stroke-width="2.4" fill="none" stroke-linecap="round"/>'+
+'<path d="M32 66h36l6 24H26z" fill="url(#egGoldL)" stroke="#7a4d06" stroke-width="1"/><path d="M40 66v24M60 66v24" stroke="#7a4d06" stroke-width="1" opacity=".6"/><ellipse cx="42" cy="36" rx="5" ry="3" fill="#fff" opacity=".5"/></symbol>'+
+/* ---- meşale ---- */
+'<symbol id="eg-torch" viewBox="0 0 100 100"><circle cx="50" cy="30" r="30" fill="url(#egFireGlow)"/>'+
+'<path d="M44 46h12l-4 50h-4z" fill="url(#egWood)"/><path d="M40 40h20l-2 10H42z" fill="#5b3a1b"/><path d="M40 44h20M41 48h18" stroke="#c9a06a" stroke-width="1.4"/>'+
+'<path d="M50 2c9 9 14 16 12 26-1 6-6 12-12 12s-11-6-12-12c-1-8 4-12 7-16 1 5 3 7 5 7 0-6-1-11 0-17z" fill="url(#egF1)"/>'+
+'<path d="M50 14c5 5 8 10 6 16-1 4-3 6-6 6s-5-2-6-6c-1-4 1-7 3-9 0 3 1 4 2 4 0-3 0-6 1-11z" fill="url(#egF2)"/><path d="M50 26c2 3 3 5 2 8-1 2-1 3-2 3s-2-1-2-3c-1-3 1-5 2-8z" fill="url(#egF3)"/></symbol>'+
+/* ---- kamp çadırı ---- */
+'<symbol id="eg-tent" viewBox="0 0 100 100"><circle cx="80" cy="80" r="18" fill="url(#egFireGlow)"/>'+
+'<path d="M50 10 8 86h84z" fill="url(#egTent)"/><path d="M50 10 34 86h32z" fill="#0f3d2c"/><path d="M50 44 41 86h18z" fill="#04140e"/><path d="M50 10v4" stroke="#c9a06a" stroke-width="3"/>'+
+'<path d="M50 10 8 86" stroke="#7fd1ad" stroke-width="1.6" opacity=".6"/><path d="M4 86h92" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>'+
+'<path d="M80 74c3 3 4 5 3 8-1 2-2 3-3 3s-2-1-3-3c-1-3 1-5 3-8z" fill="url(#egF2)"/></symbol>'+
+/* ---- kart sırtı deseni ---- */
+'<pattern id="egLat" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M8 0L16 8L8 16L0 8Z" fill="none" stroke="#c9a45a" stroke-opacity=".22" stroke-width="1"/></pattern>'+
+'<symbol id="eg-back" viewBox="0 0 100 140"><rect width="100" height="140" fill="url(#egLat)"/><rect x="8" y="8" width="84" height="124" rx="8" fill="none" stroke="#c9a45a" stroke-opacity=".55" stroke-width="1.4"/>'+
+'<circle cx="50" cy="70" r="24" fill="#1c140b" stroke="#c9a45a" stroke-width="1.6"/><use href="#eg-white" x="32" y="52" width="36" height="36"/></symbol>'+
+'</defs></svg>';
+function egUse(id,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100"><use href="#eg-'+id+'"/></svg>'}
+
+document.body.insertAdjacentHTML('afterbegin',EG_DEFS);
+const HZ={orumcek:{tr:'Örümcekler',en:'Spiders',de:'Spinnen'},yilan:{tr:'Yılanlar',en:'Snakes',de:'Schlangen'},ates:{tr:'Ateş',en:'Fire',de:'Feuer'},kaya:{tr:'Kaya düşmesi',en:'Rockfall',de:'Steinschlag'},mumya:{tr:'Mumya',en:'Mummy',de:'Mumie'}};
+const LANG=(new URLSearchParams(location.search).get('lang')||navigator.language||'tr').slice(0,2).toLowerCase();
+const L=LANG==='de'?'de':LANG==='tr'?'tr':'en';
+const T={
+ tr:{title:'Elmas Avı',code:'Oda kodu',codeP:'TV ekranındaki 4 harfli kod',go:'Devam',name:'Adın',nameP:'Adını yaz',color:'Rengini seç',join:'Katıl',conn:'TV\'ye bağlanılıyor…',notv:'TV bulunamadı. Kodu kontrol et ve TV\'de oyunun açık olduğundan emin ol.',joined:'Katıldın!',waitStart:'Oyunun TV\'den başlatılmasını bekle',leave:'Ayrıl',full:'Oyun dolu (6 oyuncu).',started:'Oyun başladı. Bir sonraki oyunu bekle.',round:'Tur',carry:'Bu tur taşıdığın',tent:'Kampındaki',torch:'Meşale',torchS:'Devam et',camp:'Kamp',campS:'Kampa dön',decide:'Karar ver',decided:'Kararın:',others:'karar verdi',change:'Diğerleri karar verene kadar değiştirebilirsin',reveal:'Kararlar açılıyor…',next:'Sıradaki kart…',inCamp:'Kamptasın',inCampS:'Elmasların güvende. Bu turun bitmesini bekle.',boom:'Mağara çöktü!',boomLost:'Bu tur taşıdıklarını kaybettin',boomSafe:'Kampta olduğun için elmasların güvende',roundEnd:'Tur bitti',nextRound:'Sıradaki tur TV\'den başlatılacak',end:'Oyun bitti',youWon:'Kazandın!',place:'sıradasın',closed:'TV oyunu kapattı.',treasure:'Hazine',share:'sana',left:'kartta kaldı',relic:'Kalıntı',relicS:'Tek başına kampa dönen alır',hazard:'Tehlike!',hazardS:'Aynısı bir daha gelirse mağara çöker',auto:'Bağlantın koptuğu için kampa döndün',gained:'Kampa getirdin'},
+ en:{title:'Gem Hunt',code:'Room code',codeP:'The 4-letter code on the TV',go:'Continue',name:'Your name',nameP:'Type your name',color:'Pick your color',join:'Join',conn:'Connecting to the TV…',notv:'TV not found. Check the code and make sure the game is open on the TV.',joined:'You\'re in!',waitStart:'Wait for the game to start on the TV',leave:'Leave',full:'The game is full (6 players).',started:'The game has started. Wait for the next one.',round:'Round',carry:'Carrying this round',tent:'In your camp',torch:'Torch',torchS:'Keep going',camp:'Camp',campS:'Go back',decide:'Make your choice',decided:'Your choice:',others:'decided',change:'You can change it until everyone has decided',reveal:'Revealing choices…',next:'Next card…',inCamp:'You\'re at camp',inCampS:'Your gems are safe. Wait for the round to end.',boom:'The cave collapsed!',boomLost:'You lost what you carried this round',boomSafe:'You were at camp, your gems are safe',roundEnd:'Round over',nextRound:'The next round starts on the TV',end:'Game over',youWon:'You won!',place:'place',closed:'The TV closed the game.',treasure:'Treasure',share:'you get',left:'left on the card',relic:'Relic',relicS:'Taken only by a player returning alone',hazard:'Danger!',hazardS:'If the same one appears again, the cave collapses',auto:'You lost connection, so you went back to camp',gained:'Brought to camp'},
+ de:{title:'Edelsteinjagd',code:'Raumcode',codeP:'Der 4-stellige Code auf dem Fernseher',go:'Weiter',name:'Dein Name',nameP:'Name eingeben',color:'Wähle deine Farbe',join:'Beitreten',conn:'Verbinde mit dem Fernseher…',notv:'Fernseher nicht gefunden. Prüfe den Code und ob das Spiel am Fernseher offen ist.',joined:'Du bist dabei!',waitStart:'Warte, bis das Spiel am Fernseher startet',leave:'Verlassen',full:'Das Spiel ist voll (6 Spieler).',started:'Das Spiel läuft schon. Warte auf das nächste.',round:'Runde',carry:'Diese Runde dabei',tent:'In deinem Lager',torch:'Fackel',torchS:'Weitergehen',camp:'Lager',campS:'Zurückkehren',decide:'Entscheide dich',decided:'Deine Wahl:',others:'entschieden',change:'Du kannst sie ändern, bis alle entschieden haben',reveal:'Entscheidungen werden aufgedeckt…',next:'Nächste Karte…',inCamp:'Du bist im Lager',inCampS:'Deine Steine sind sicher. Warte auf das Rundenende.',boom:'Die Höhle ist eingestürzt!',boomLost:'Du hast verloren, was du diese Runde getragen hast',boomSafe:'Du warst im Lager, deine Steine sind sicher',roundEnd:'Runde vorbei',nextRound:'Die nächste Runde startet am Fernseher',end:'Spiel vorbei',youWon:'Gewonnen!',place:'Platz',closed:'Der Fernseher hat das Spiel beendet.',treasure:'Schatz',share:'für dich',left:'bleiben auf der Karte',relic:'Relikt',relicS:'Nur wer allein zurückkehrt, bekommt es',hazard:'Gefahr!',hazardS:'Kommt dieselbe noch einmal, stürzt die Höhle ein',auto:'Verbindung verloren, du bist ins Lager zurückgekehrt',gained:'Ins Lager gebracht'}
+}[L];
+document.documentElement.lang=L;document.title=T.title;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let PID=ls('rg-elmas-pid');if(!PID){PID=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);ls('rg-elmas-pid',PID)}
+let ROOM=(new URLSearchParams(location.search).get('r')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+let S=null,lastQ=0,lastStAt=0,myDec=null,decRound='',myCol=+(ls('rg-elmas-col')||-1),myName=ls('rg-elmas-name')||'',err='',net=null,prevMe=null,vib=navigator.vibrate?x=>{try{navigator.vibrate(x)}catch(e){}}:()=>{};
+
+function gems(n){n=Math.max(0,n|0);const w=Math.floor(n/5),r=n%5;let h='';if(!n)return '';if(w>6)h+=`<span class="gm"><i>${egUse('white')}</i>×${w}</span>`;else for(let i=0;i<w;i++)h+=`<i class="gi">${egUse('white')}</i>`;for(let j=0;j<r;j++)h+=`<i class="gi">${egUse('red')}</i>`;return `<div class="gs">${h}</div>`}
+const av=p=>`<span class="av" style="background-color:${COLS[p.c]||'#888'}">${esc((p.n||'?').trim().charAt(0).toLocaleUpperCase(L))}</span>`;
+
+/* ---------- haberleşme ---------- */
+function RTC(room,onMsg,onSt){const wsu=SB_URL.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0',topic='realtime:'+room;
+ let ws=null,ref=0,jref=null,hb=null,alive=false,retry=0,q=[];
+ const send=o=>{try{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}catch(e){}};
+ function later(){setTimeout(open,Math.min(8000,700*Math.pow(2,retry++)))}
+ function open(){try{ws=new WebSocket(wsu)}catch(e){return later()}
+  ws.onopen=()=>{retry=0;jref=String(++ref);send({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}},ref:jref,join_ref:jref});clearInterval(hb);hb=setInterval(()=>send({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)}),25000)};
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+   if(m.event==='phx_reply'&&m.ref===jref){alive=!!(m.payload&&m.payload.status==='ok');onSt(alive);if(alive){const Q=q;q=[];Q.forEach(pub)}}
+   else if(m.event==='broadcast'&&m.payload&&m.payload.event==='m')onMsg(m.payload.payload)};
+  ws.onclose=()=>{alive=false;clearInterval(hb);onSt(false);later()};ws.onerror=()=>{}}
+ function pub(p){if(!alive){if(q.length<10)q.push(p);return}send({topic,event:'broadcast',payload:{type:'broadcast',event:'m',payload:p},ref:String(++ref),join_ref:jref})}
+ open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ws&&ws.readyState>1){clearTimeout(open._t);open._t=setTimeout(open,100)}});
+ return {pub,get ok(){return alive}}}
+async function rpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:await r.json()}finally{clearTimeout(t)}}
+let MID=0,dbV=0,dbOk=false,rtOk=false;
+function send(m){m.pid=PID;m.mid=PID+'-'+(++MID);net.pub(m);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:m}).then(()=>{dbOk=true},()=>{})}
+function onState(m){if(!m||m.t!=='st'||!m.s)return;if(m.s.ph==='closed'){S={ph:'closed'};draw();return}if(m.q&&m.q<=lastQ)return;lastQ=m.q||lastQ;lastStAt=Date.now();const old=S;S=m.s;react(old,S);draw()}
+async function poll(){/* canlı yayından 5 sn durum gelmediyse yedek yoldan oku */
+ if(ROOM&&Date.now()-lastStAt>5000){try{const r=await rpc('ragnar_game_get',{p_room:ROOM,p_v:dbV});dbOk=true;if(r&&r[0]){dbV=r[0].v;onState(r[0].state)}}catch(e){}}
+ setTimeout(poll,Date.now()-lastStAt>5000?700:2000)}
+function start(){net=RTC('rg-elmas-'+ROOM,m=>{if(m&&m.t==='st')onState(m)},ok=>{rtOk=ok;if(ok)send({t:'hello'});draw()});
+ send({t:'hello'});poll();setInterval(()=>{if(me())net.pub({t:'hb',pid:PID,mid:PID+'-h'+Date.now()})},5000);
+ setInterval(()=>{if(me()&&Date.now()-lastStAt>5000)rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:{t:'hb',pid:PID,mid:PID+'-d'+Date.now()}}).catch(()=>{})},10000);
+ setTimeout(()=>{if(!S){err=T.notv;draw()}},12000)}
+const me=()=>S&&S.P?S.P.find(p=>p.id===PID):null;
+
+/* yeni durumda küçük tepkiler: titreşim, karar sıfırlama */
+function react(o,s){const m=s.P&&s.P.find(p=>p.id===PID),om=o&&o.P&&o.P.find(p=>p.id===PID);
+ if(s.ph==='turn'&&(!o||o.ph!=='turn'||o.path.length!==s.path.length)){myDec=null}
+ if(m&&om&&s.ev==='boom'&&o.ev!=='boom'&&om.i){vib([220,90,220]);document.body.classList.remove('boom');void document.body.offsetWidth;document.body.classList.add('boom')}
+ else if(m&&om&&m.cy>om.cy)vib(25);
+ if(m&&typeof m.c==='number'&&m.c>=0){myCol=m.c;ls('rg-elmas-col',m.c)}}
+
+/* ---------- ekranlar ---------- */
+function draw(){const a=$('#app');const top=`<div class="top"><div class="logo"><i>${egUse('white')}</i>${T.title}</div>${S&&S.r&&S.ph!=='lobby'?`<div class="rnd">${T.round} <b>${S.r}/${S.R||5}</b></div>`:'<div class="rnd"></div>'}<div class="net${rtOk||dbOk?' ok':''}"></div></div>`;
+ if(!ROOM){a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><p>${T.codeP}</p><input id="rc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:8px;font-weight:800;text-align:center;font-size:28px"><button class="btn" id="rg">${T.go}</button></div>`;
+  $('#rg').onclick=()=>{const v=$('#rc').value.toUpperCase().replace(/[^A-Z]/g,'');if(v.length===4){ROOM=v;history.replaceState(null,'','?r='+v);start();draw()}};return}
+ if(S&&S.ph==='closed'){a.innerHTML=top+`<div class="mid"><div class="st">${T.closed}</div></div>`;return}
+ const m=me();
+ if(!S){a.innerHTML=top+`<div class="mid"><div class="st">${err||T.conn}</div><div class="sub">${T.code}: <b>${esc(ROOM)}</b></div></div>`;return}
+ if(!m){if(S.ph!=='lobby'){a.innerHTML=top+`<div class="mid"><div class="st">${T.started}</div></div>`;return}
+  if(S.P.length>=6){a.innerHTML=top+`<div class="mid"><div class="st">${T.full}</div></div>`;return}
+  const taken=S.P.map(p=>p.c);if(myCol<0||taken.indexOf(myCol)>=0)myCol=COLS.findIndex((c,i)=>taken.indexOf(i)<0);
+  a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><label><p style="margin-bottom:8px">${T.name}</p><input id="nm" maxlength="14" autocomplete="nickname" placeholder="${T.nameP}" value="${esc(myName)}"></label><div><p style="margin-bottom:10px">${T.color}</p><div class="cols">${COLS.map((c,i)=>`<div class="col${i===myCol?' sel':''}${taken.indexOf(i)>=0?' tk':''}" data-i="${i}" style="background:${c}"></div>`).join('')}</div></div><div class="err">${esc(err)}</div><button class="btn" id="jn">${T.join}</button></div>`;
+  a.querySelectorAll('.col').forEach(el=>el.onclick=()=>{if(el.classList.contains('tk'))return;myCol=+el.dataset.i;myName=$('#nm').value;draw()});
+  $('#jn').onclick=()=>{const n=$('#nm').value.replace(/\s+/g,' ').trim();if(!n){$('#nm').focus();return}myName=n;ls('rg-elmas-name',n);send({t:'join',name:n,col:myCol});$('#jn').disabled=true};return}
+ if(S.ph==='lobby'){a.innerHTML=top+`<div class="mid"><div style="transform:scale(1.6);margin-bottom:22px">${av(m)}</div><div class="st">${T.joined}</div><div class="sub">${T.waitStart}</div><div class="pl">${S.P.map(p=>`<span>${av(p)}${esc(p.n)}</span>`).join('')}</div><button class="lnk" id="lv">${T.leave}</button></div>`;
+  $('#lv').onclick=()=>{send({t:'leave'});S.P=S.P.filter(p=>p.id!==PID);draw()};return}
+ const wallet=`<div class="me">${av(m)}<b>${esc(m.n)}</b>${m.rl?`<span class="rl"><i>${egUse('relic')}</i>${m.rl}</span>`:''}</div><div class="wallet"><div class="wb"><small>${T.carry}</small><div class="n">${m.cy}</div>${gems(m.cy)}</div><div class="wb"><small>${T.tent}</small><div class="n">${m.tn}</div>${gems(m.tn)}</div></div>`;
+ if(S.ph==='end'){const rk=S.rank||[],pos=rk.findIndex(r=>r.id===PID)+1;a.innerHTML=top+wallet+`<div class="mid"><div class="st">${pos===1?T.youWon:T.end}</div>${pos>1?`<div class="sub">${pos}. ${T.place}</div>`:''}<div class="rk">${rk.map((r,i)=>`<div class="${r.id===PID?'me2':''}"><b>${i+1}</b>${av(r)}${esc(r.n)}<em>${r.tn}</em></div>`).join('')}</div></div>`;return}
+ const inC=!!m.i,C=S.P.filter(p=>p.i),dn=C.filter(p=>p.d).length,last=S.path[S.path.length-1];
+ let st='',sub='',extra='';
+ if(last&&(S.ph==='turn'||S.ph==='draw'||S.ph==='reveal')){
+  if(last.k==='t')extra=`<div class="lastc"><i>${egUse('red')}</i><span>${T.treasure} <b>${last.v}</b>${last.m?` · ${last.m} ${T.left}`:''}</span></div>`;
+  else if(last.k==='a')extra=`<div class="lastc"><i>${egUse('relic')}</i><span><b>${T.relic}</b> · ${T.relicS}</span></div>`;
+  else if(last.k==='h'&&!last.b)extra=`<div class="lastc"><i>${egUse(last.h)}</i><span><b>${T.hazard}</b> ${HZ[last.h]?HZ[last.h][L]:''} · ${T.hazardS}</span></div>`}
+ if(S.ph==='round'){const bm=S.ev==='boom';st=bm?T.boom:T.roundEnd;sub=bm?(m.lo?T.boomLost+' (−'+m.lo+')':T.boomSafe):(m.rc?T.gained+': +'+m.rc:'')+'';if(!bm&&!m.rc)sub=T.nextRound;if(bm&&last&&last.k==='h')extra=`<div class="lastc"><i>${egUse(last.h)}</i><span>${HZ[last.h]?HZ[last.h][L]:''}</span></div>`}
+ else if(!inC){st=T.inCamp;sub=T.inCampS}
+ else if(S.ph==='turn'){st=myDec?`${T.decided} ${myDec==='g'?T.torch:T.camp}`:T.decide;sub=myDec?T.change:'';extra+=`<div class="cnt"><b>${dn}/${C.length}</b> ${T.others}</div>`}
+ else if(S.ph==='reveal'){st=T.reveal}
+ else if(S.ph==='draw'){st=T.next}
+ const can=inC&&S.ph==='turn';
+ a.innerHTML=top+wallet+`<div class="mid"><div class="st">${st}</div>${sub?`<div class="sub">${sub}</div>`:''}${extra}</div><div class="cards"><button class="cd g${myDec==='g'?' sel':myDec?' dim':''}" id="dg" ${can?'':'disabled'}><i>${egUse('torch')}</i>${T.torch}<small>${T.torchS}</small></button><button class="cd c${myDec==='c'?' sel':myDec?' dim':''}" id="dc" ${can?'':'disabled'}><i>${egUse('tent')}</i>${T.camp}<small>${T.campS}</small></button></div>`;
+ if(can){$('#dg').onclick=()=>choose('g');$('#dc').onclick=()=>choose('c')}}
+function choose(d){if(!S||S.ph!=='turn')return;myDec=d;vib(15);send({t:'dec',d});draw()}
+if(ROOM)start();draw();
+</script>
+</body></html>
