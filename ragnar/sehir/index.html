@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1a4f96">
+<title>Şehir Kralı</title>
+<link rel="icon" href="/ragnar/helmet.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(/ragnar/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/ragnar/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(/ragnar/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:500 800;font-display:swap;src:url(/ragnar/fonts/manrope-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#123a76;color:#fff;font-family:Manrope,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(ellipse at 50% 20%,#2d7fd1 0%,#1a4f96 45%,#0f2d5c 85%,#0a1c3c 100%)}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);max-width:520px;margin:0 auto}
+.top{display:flex;align-items:center;gap:10px;flex:none}
+.logo{font-weight:900;font-size:19px;color:#ffe25a;text-transform:uppercase;letter-spacing:.5px;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.rnd{margin-left:auto;font-size:14px;color:#dbe9ff;background:rgba(255,255,255,.14);padding:3px 10px;border-radius:10px}.rnd b{color:#fff}
+.net{width:9px;height:9px;border-radius:5px;background:#ff5a6a;margin-left:8px}.net.ok{background:#4be08f}
+.av{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:900;font-size:18px;color:#160f08;flex:none;background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%);box-shadow:0 0 0 2px #fff}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;padding:8px 0}
+.st{font-size:22px;font-weight:800;line-height:1.25}.sub{margin-top:6px;color:#dbe9ff;font-size:15px;line-height:1.4}
+.form{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}.form h1{margin:0;font-size:28px}.form p{margin:0;color:#dbe9ff;font-size:15px;line-height:1.45}
+input{width:100%;height:54px;border-radius:14px;border:2px solid #4d8ee0;background:#123a76;color:#fff;font:inherit;font-size:19px;padding:0 14px;outline:none;-webkit-user-select:text;user-select:text}input:focus{border-color:#ffe25a}
+.cols{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.col{aspect-ratio:1;border-radius:50%;border:3px solid transparent;cursor:pointer}.col.sel{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}.col.tk{opacity:.18;cursor:default}
+.btn{height:54px;border-radius:16px;border:0;background:#ffe25a;color:#1d2a44;font:inherit;font-weight:900;font-size:18px;cursor:pointer;padding:0 16px;box-shadow:0 4px 0 rgba(0,0,0,.25)}.btn:disabled{opacity:.4}.btn.w{background:#fff}.btn.g{background:#2ecc71;color:#fff}.btn.red{background:#e5322d;color:#fff}.btn.sm{height:40px;font-size:15px;border-radius:12px}
+.lnk{background:none;border:0;color:#dbe9ff;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:10px}
+.pl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.pl span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px 4px 4px;font-size:15px}.pl .av{width:28px;height:28px;font-size:14px}
+.err{color:#ff8a7a;font-size:14px;min-height:18px}
+.me{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:18px;background:#fff;color:#1d2a44;box-shadow:0 5px 0 rgba(0,0,0,.2);flex:none}.me .av{box-shadow:0 0 0 2px #1d2a44}.me>div{flex:1;min-width:0}.me b{font-size:18px;font-weight:900}.me small{display:block;font-size:13px;color:#4b5a76;margin-top:2px}.me .money{font-size:28px;font-weight:900;color:#0f8a45}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}.tag{font-size:11px;font-weight:900;padding:2px 7px;border-radius:7px;background:#f39c3d;color:#1d2a44}.tag.w{background:#e7eefb}
+.ops{display:flex;gap:7px;overflow-x:auto;padding:10px 2px 2px;flex:none;scrollbar-width:none}.ops::-webkit-scrollbar{display:none}
+.op{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:18px;background:rgba(255,255,255,.14);font-size:13px;white-space:nowrap;flex:none}.op .av{width:26px;height:26px;font-size:12px}.op b{font-weight:800}.op i{font-style:normal;color:#aef5c4;font-weight:800}.op.on{background:linear-gradient(90deg,rgba(255,226,90,.55),rgba(255,226,90,.2));box-shadow:inset 0 0 0 2px #ffe25a}.op.out{opacity:.35}
+.main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:12px 0}
+.turn{font-size:24px;font-weight:900;text-align:center}.turn.mine{color:#ffe25a}.tsub{font-size:15px;color:#dbe9ff;text-align:center;line-height:1.4}
+.big{height:84px;font-size:26px;border-radius:22px}
+.row{display:flex;gap:10px}.row .btn{flex:1}
+.ev{margin:0 auto;padding:8px 14px;border-radius:14px;background:rgba(0,0,0,.22);font-size:15px;text-align:center;max-width:100%}
+.card{margin:0 auto;width:min(86vw,320px);padding:14px 16px;border-radius:16px;text-align:center;box-shadow:0 0 0 3px #fff,0 8px 18px rgba(0,0,0,.3)}.card.c{background:linear-gradient(160deg,#ffb347,#f0641a)}.card.s{background:linear-gradient(160deg,#5fe0c8,#0d8f86)}.card span{display:block;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:2px;opacity:.9}.card b{display:block;margin-top:6px;font-size:18px;line-height:1.3}
+.deed{margin:0 auto;width:220px;border-radius:12px;background:#fff;color:#1d2a44;overflow:hidden;box-shadow:0 0 0 2px #1d2a44,0 8px 18px rgba(0,0,0,.3)}.deed .dh{padding:10px;text-align:center;font-weight:900;font-size:17px;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}.deed .dh.dk{background:#1d2a44}.deed .db{padding:8px 14px}.deed p{display:flex;justify-content:space-between;margin:0;font-size:13px;line-height:20px}.deed p b{font-weight:800}.deed .dp{text-align:center;font-size:18px;font-weight:900;padding:4px 0 10px}
+.debt{margin:0 auto;padding:12px 16px;border-radius:16px;background:#fff;color:#1d2a44;text-align:center;box-shadow:inset 0 0 0 3px #e5322d}.debt b{display:block;font-size:30px;color:#e5322d;font-weight:900}
+.sheet{position:fixed;left:0;right:0;bottom:0;top:0;z-index:30;background:rgba(8,24,52,.72);display:flex;flex-direction:column;justify-content:flex-end}
+.sheet>div{max-height:86vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#1f5aa8,#123a76);border-radius:24px 24px 0 0;padding:16px 14px calc(env(safe-area-inset-bottom,0px) + 14px);box-shadow:0 -10px 30px rgba(0,0,0,.4)}
+.sheet h3{margin:0 0 10px;font-size:20px;display:flex;align-items:center}.sheet h3 .x{margin-left:auto;background:rgba(255,255,255,.15);border:0;color:#fff;font:inherit;font-size:15px;font-weight:800;border-radius:12px;padding:6px 12px}
+.list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:6px;-webkit-overflow-scrolling:touch}
+.pr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:14px;background:#fff;color:#1d2a44}.pr .cb{width:10px;align-self:stretch;border-radius:5px;flex:none}.pr .pn{flex:1;min-width:0}.pr .pn b{display:block;font-size:15px;font-weight:900}.pr .pn small{font-size:12px;color:#4b5a76}.pr{flex-wrap:wrap}.pr .acts{flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;padding-left:20px}.pr .acts:empty{display:none}.pr .acts button{border:0;border-radius:10px;font:inherit;font-size:12px;font-weight:900;padding:7px 9px;background:#e7eefb;color:#1d2a44}.pr .acts button.g{background:#2ecc71;color:#fff}.pr .acts button:disabled{opacity:.35}.pr.mg{opacity:.75;background:repeating-linear-gradient(45deg,#fff 0 8px,#eef2f8 8px 16px)}.pr.sel{box-shadow:0 0 0 3px #ffe25a}
+.hs{display:inline-flex;gap:2px;margin-left:6px;vertical-align:1px}.hs i{width:8px;height:8px;background:#2ecc71;border:1px solid #0d5e2e;border-radius:1px}.hs i.h{width:18px;background:#e5322d;border-color:#7a0f0c}
+.grp{font-size:13px;font-weight:800;color:#dbe9ff;margin:6px 2px 0}
+.amt{display:flex;align-items:center;justify-content:center;gap:8px;margin:12px 0}.amt b{font-size:30px;font-weight:900;min-width:120px;text-align:center}.amt button{border:0;border-radius:12px;font:inherit;font-weight:900;font-size:15px;padding:10px 12px;background:rgba(255,255,255,.18);color:#fff}
+.modal{position:fixed;left:0;top:0;right:0;bottom:0;z-index:40;background:rgba(8,24,52,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;text-align:center}.modal .st{font-size:21px}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);z-index:50;padding:10px 18px;border-radius:14px;background:rgba(0,0,0,.85);font-size:15px;font-weight:700;white-space:nowrap}
+.rk{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:16px}.rk div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 12px;font-size:16px}.rk div.me2{outline:2px solid #ffe25a}.rk em{margin-left:auto;font-style:normal;font-weight:900;color:#aef5c4}.rk .av{width:30px;height:30px;font-size:14px}
+.flash{animation:fl .6s}@keyframes fl{0%{background-color:rgba(255,60,80,.35)}100%{background-color:transparent}}
+</style>
+</head><body><div id="app"></div>
+<script>
+/* Ragnar · Şehir Kralı: telefon tarafı. TV oyunun hakemidir; bu sayfa yalnız katılır, oyuncunun parasını ve mülklerini gösterir, hamle gönderir.
+   Haberleşme: Supabase canlı yayın (anlık) + Supabase fonksiyonları (yedek). Mesajlar mid ile tekilleşir.
+   Tahta ve kart tanımları TV'deki sehir.js ile aynıdır. */
+const SB_URL='https://kuuwdpzyeovkfjoradwq.supabase.co';
+const SB_KEY='sb_publishable_M-QnplymNuUQVcbHQr0_RQ_wLh2YFOp';
+const PC=['#e5484d','#3e8ef7','#30a46c','#f5c518','#a46be0','#f7862a'];
+const GC=['#8b5a2b','#6fcdf2','#e05aa8','#f7931e','#e5322d','#f2cf1d','#1fa35b','#2350c8'];
+const B=[
+ {t:'go',n:'Başlangıç'},
+ {t:'prop',n:'Kahire',g:0,p:60,h:50,r:[2,10,30,90,160,250]},{t:'chest',n:'Sürpriz'},{t:'prop',n:'Bakü',g:0,p:60,h:50,r:[4,20,60,180,320,450]},{t:'tax',n:'Gelir vergisi',a:200},
+ {t:'air',n:'İstanbul Havalimanı',p:200},{t:'prop',n:'Bangkok',g:1,p:100,h:50,r:[6,30,90,270,400,550]},{t:'chance',n:'Şans'},{t:'prop',n:'Manila',g:1,p:100,h:50,r:[6,30,90,270,400,550]},{t:'prop',n:'Cakarta',g:1,p:120,h:50,r:[8,40,100,300,450,600]},
+ {t:'jail',n:'Hapis'},
+ {t:'prop',n:'Atina',g:2,p:140,h:100,r:[10,50,150,450,625,750]},{t:'util',n:'Elektrik Şirketi',p:150},{t:'prop',n:'Lizbon',g:2,p:140,h:100,r:[10,50,150,450,625,750]},{t:'prop',n:'Prag',g:2,p:160,h:100,r:[12,60,180,500,700,900]},
+ {t:'air',n:'Dubai Havalimanı',p:200},{t:'prop',n:'Rio de Janeiro',g:3,p:180,h:100,r:[14,70,200,550,750,950]},{t:'chest',n:'Sürpriz'},{t:'prop',n:'Buenos Aires',g:3,p:180,h:100,r:[14,70,200,550,750,950]},{t:'prop',n:'Meksiko',g:3,p:200,h:100,r:[16,80,220,600,800,1000]},
+ {t:'park',n:'Mola'},
+ {t:'prop',n:'Berlin',g:4,p:220,h:150,r:[18,90,250,700,875,1050]},{t:'chance',n:'Şans'},{t:'prop',n:'Amsterdam',g:4,p:220,h:150,r:[18,90,250,700,875,1050]},{t:'prop',n:'Barselona',g:4,p:240,h:150,r:[20,100,300,750,925,1100]},
+ {t:'air',n:'Frankfurt Havalimanı',p:200},{t:'prop',n:'Roma',g:5,p:260,h:150,r:[22,110,330,800,975,1150]},{t:'prop',n:'Sidney',g:5,p:260,h:150,r:[22,110,330,800,975,1150]},{t:'util',n:'Su İdaresi',p:150},{t:'prop',n:'Seul',g:5,p:280,h:150,r:[24,120,360,850,1025,1200]},
+ {t:'gojail',n:'Hapse gir'},
+ {t:'prop',n:'Singapur',g:6,p:300,h:200,r:[26,130,390,900,1100,1275]},{t:'prop',n:'Hong Kong',g:6,p:300,h:200,r:[26,130,390,900,1100,1275]},{t:'chest',n:'Sürpriz'},{t:'prop',n:'Tokyo',g:6,p:320,h:200,r:[28,150,450,1000,1200,1400]},
+ {t:'air',n:'Londra Havalimanı',p:200},{t:'chance',n:'Şans'},{t:'prop',n:'Paris',g:7,p:350,h:200,r:[35,175,500,1100,1300,1500]},{t:'tax',n:'Lüks vergisi',a:100},{t:'prop',n:'New York',g:7,p:400,h:200,r:[50,200,600,1400,1700,2000]}];
+const CARDS={c:[
+ {t:'go',to:0,x:'Başlangıca ilerle, $200 al'},{t:'go',to:39,x:'New York\'a uç'},{t:'go',to:24,x:'Barselona\'ya git'},{t:'go',to:11,x:'Atina\'ya git'},
+ {t:'air',x:'En yakın havalimanına git'},{t:'back',n:3,x:'3 kare geri git'},{t:'jail',x:'Pasaport sorunu! Hapse gir'},{t:'get',n:50,x:'Döviz kuru lehine: $50 al'},
+ {t:'pay',n:15,x:'Hız cezası: $15 öde'},{t:'free',x:'Hapisten çıkış kartı'},{t:'payall',n:50,x:'Tur rehberi oldun: her oyuncuya $50 öde'},
+ {t:'rep',h:25,o:100,x:'Bina bakımı: ev başına $25, otel başına $100 öde'},{t:'get',n:150,x:'Yatırımın kazandırdı: $150 al'}],
+ s:[{t:'go',to:0,x:'Başlangıca ilerle, $200 al'},{t:'get',n:200,x:'Banka hatası lehine: $200 al'},{t:'pay',n:50,x:'Vize ücreti: $50 öde'},{t:'get',n:50,x:'Hisse satışı: $50 al'},
+ {t:'free',x:'Hapisten çıkış kartı'},{t:'jail',x:'Gümrükte yakalandın! Hapse gir'},{t:'getall',n:10,x:'Doğum günün! Her oyuncu sana $10 verir'},{t:'get',n:20,x:'Vergi iadesi: $20 al'},
+ {t:'pay',n:100,x:'Kayıp bavul: $100 öde'},{t:'pay',n:50,x:'Dil kursu: $50 öde'},{t:'get',n:25,x:'Rehberlik ücreti: $25 al'},{t:'get',n:100,x:'Miras kaldı: $100 al'},
+ {t:'get',n:10,x:'Fotoğraf yarışması: $10 al'},{t:'rep',h:40,o:115,x:'Yol tamiri: ev başına $40, otel başına $115 öde'}]};
+
+const LANG=(new URLSearchParams(location.search).get('lang')||navigator.language||'tr').slice(0,2).toLowerCase();
+const L=LANG==='de'?'de':LANG==='tr'?'tr':'en';
+const CN={en:{'Başlangıç':'Start','Kahire':'Cairo','Sürpriz':'Surprise','Bakü':'Baku','Gelir vergisi':'Income tax','İstanbul Havalimanı':'Istanbul Airport','Şans':'Chance','Cakarta':'Jakarta','Hapis':'Jail','Atina':'Athens','Elektrik Şirketi':'Electric Company','Lizbon':'Lisbon','Prag':'Prague','Dubai Havalimanı':'Dubai Airport','Meksiko':'Mexico City','Mola':'Rest stop','Barselona':'Barcelona','Frankfurt Havalimanı':'Frankfurt Airport','Roma':'Rome','Sidney':'Sydney','Su İdaresi':'Water Works','Seul':'Seoul','Hapse gir':'Go to jail','Singapur':'Singapore','Londra Havalimanı':'London Airport','Lüks vergisi':'Luxury tax'},
+ de:{'Başlangıç':'Start','Kahire':'Kairo','Sürpriz':'Überraschung','Bakü':'Baku','Gelir vergisi':'Einkommensteuer','İstanbul Havalimanı':'Flughafen Istanbul','Şans':'Glück','Cakarta':'Jakarta','Hapis':'Gefängnis','Atina':'Athen','Elektrik Şirketi':'Elektrizitätswerk','Lizbon':'Lissabon','Prag':'Prag','Dubai Havalimanı':'Flughafen Dubai','Meksiko':'Mexiko-Stadt','Mola':'Rastplatz','Barselona':'Barcelona','Frankfurt Havalimanı':'Flughafen Frankfurt','Roma':'Rom','Sidney':'Sydney','Su İdaresi':'Wasserwerk','Seul':'Seoul','Hapse gir':'Ins Gefängnis','Singapur':'Singapur','Tokyo':'Tokio','Londra Havalimanı':'Flughafen London','Lüks vergisi':'Luxussteuer'}};
+const nm=i=>{const n=B[i].n;return L==='tr'?n:(CN[L][n]||n)};
+const CX={en:{c:['Advance to Start, collect $200','Fly to New York','Go to Barcelona','Go to Athens','Go to the nearest airport','Go back 3 spaces','Passport trouble! Go to jail','Exchange rate in your favour: collect $50','Speeding fine: pay $15','Get out of jail free','You became a tour guide: pay each player $50','Building upkeep: pay $25 per house, $100 per hotel','Your investment paid off: collect $150'],
+  s:['Advance to Start, collect $200','Bank error in your favour: collect $200','Visa fee: pay $50','Share sale: collect $50','Get out of jail free','Caught at customs! Go to jail','It\'s your birthday! Each player gives you $10','Tax refund: collect $20','Lost luggage: pay $100','Language course: pay $50','Guiding fee: collect $25','You inherit $100','Photo contest: collect $10','Road repairs: pay $40 per house, $115 per hotel']},
+ de:{c:['Gehe auf Start, ziehe $200 ein','Fliege nach New York','Gehe nach Barcelona','Gehe nach Athen','Gehe zum nächsten Flughafen','Gehe 3 Felder zurück','Passproblem! Gehe ins Gefängnis','Wechselkurs zu deinen Gunsten: $50','Strafzettel: zahle $15','Du kommst aus dem Gefängnis frei','Du bist Reiseleiter: zahle jedem Spieler $50','Gebäudepflege: $25 pro Haus, $100 pro Hotel','Deine Investition lohnt sich: $150'],
+  s:['Gehe auf Start, ziehe $200 ein','Bankfehler zu deinen Gunsten: $200','Visagebühr: zahle $50','Aktienverkauf: $50','Du kommst aus dem Gefängnis frei','Beim Zoll erwischt! Gehe ins Gefängnis','Du hast Geburtstag! Jeder gibt dir $10','Steuerrückzahlung: $20','Verlorenes Gepäck: zahle $100','Sprachkurs: zahle $50','Reiseführer-Honorar: $25','Du erbst $100','Fotowettbewerb: $10','Straßenreparatur: $40 pro Haus, $115 pro Hotel']}};
+const cardText=(k,i)=>L==='tr'?CARDS[k][i].x:CX[L][k][i];
+const T={
+ tr:{title:'Şehir Kralı',code:'Oda kodu',codeP:'TV ekranındaki 4 harfli kod',go:'Devam',name:'Adın',nameP:'Adını yaz',color:'Rengini seç',join:'Katıl',joining:'Katılınıyor…',conn:'TV\'ye bağlanılıyor…',notv:'TV bulunamadı. Kodu kontrol et ve TV\'de oyunun açık olduğundan emin ol.',joined:'Katıldın!',waitStart:'Oyunun TV\'den başlatılmasını bekle',leave:'Ayrıl',full:'Oyun dolu (6 oyuncu).',started:'Oyun başladı. Bir sonraki oyunu bekle.',closed:'TV oyunu kapattı.',left:'Kalan',
+  at:'Konumun',jail:'Hapiste',jcard:'Çıkış kartı',yourTurn:'Sıra sende!',turnOf:'Sıra:',roll:'Zar at',rollAgain:'Çift attın, tekrar at!',jailTry:'Çift için zar at',jailPay:'$50 öde',jailUse:'Kartı kullan',jailInfo:'Hapistesin. Çift atarsan çıkarsın; üçüncü denemede $50 ödersin.',
+  buy:'Satın al',pass:'Geç',noMoney:'Paran yetmiyor; ipotek edip para bulabilirsin',end:'Turu bitir',mine:'Mülklerim',offer:'Teklif ver',debt:'Borcun',debtTo:'kime',bank:'Banka',bust:'İflas et',bustSure:'Emin misin? Bütün mülklerin gider.',yes:'Evet, iflas et',no:'Vazgeç',
+  rent:'Kira',house:'Ev',hotel:'Otel',mort:'İpotek',unmort:'İpoteği kaldır',sellH:'Ev sat',addH:'Ev',hcost:'Ev fiyatı',mortgaged:'İpotekli',noProps:'Henüz mülkün yok',close:'Kapat',
+  offerPick:'Almak istediğin yeri seç',offerSend:'Teklifi gönder',offerWait:'Teklifin yanıt bekliyor…',offerFor:'için',offerIn:'teklif ediyor',accept:'Kabul et',reject:'Reddet',noneToBuy:'Teklif verilebilecek yer yok',price:'Fiyat',
+  ev:{roll:'attı',buy:'aldı',rent:'kira ödedi',pay:'ödedi',get:'aldı',jail:'hapse girdi',deal:'anlaştı',nodeal:'teklif reddedildi',bankrupt:'iflas etti',build:'ev kurdu'},
+  endT:'Oyun bitti',youWon:'Şehir Kralı sensin!',place:'sıradasın',worth:'Servet',out:'İflas etti',air:'Havalimanı',util:'Şirket',dice:'zar'},
+ en:{title:'City Tycoon',code:'Room code',codeP:'The 4-letter code on the TV',go:'Continue',name:'Your name',nameP:'Type your name',color:'Pick your color',join:'Join',joining:'Joining…',conn:'Connecting to the TV…',notv:'TV not found. Check the code and make sure the game is open on the TV.',joined:'You\'re in!',waitStart:'Wait for the game to start on the TV',leave:'Leave',full:'The game is full (6 players).',started:'The game has started. Wait for the next one.',closed:'The TV closed the game.',left:'Left',
+  at:'You are at',jail:'In jail',jcard:'Jail card',yourTurn:'Your turn!',turnOf:'Turn:',roll:'Roll the dice',rollAgain:'Doubles, roll again!',jailTry:'Roll for doubles',jailPay:'Pay $50',jailUse:'Use the card',jailInfo:'You\'re in jail. Roll doubles to get out; on the third try you pay $50.',
+  buy:'Buy',pass:'Pass',noMoney:'Not enough money; you can mortgage to raise it',end:'End turn',mine:'My properties',offer:'Make an offer',debt:'You owe',debtTo:'to',bank:'Bank',bust:'Go bankrupt',bustSure:'Are you sure? You lose all your properties.',yes:'Yes, go bankrupt',no:'Cancel',
+  rent:'Rent',house:'House',hotel:'Hotel',mort:'Mortgage',unmort:'Unmortgage',sellH:'Sell house',addH:'House',hcost:'House cost',mortgaged:'Mortgaged',noProps:'You don\'t own anything yet',close:'Close',
+  offerPick:'Pick the place you want to buy',offerSend:'Send the offer',offerWait:'Your offer is waiting for an answer…',offerFor:'for',offerIn:'offers',accept:'Accept',reject:'Reject',noneToBuy:'Nothing available to make an offer on',price:'Price',
+  ev:{roll:'rolled',buy:'bought',rent:'paid rent',pay:'paid',get:'got',jail:'went to jail',deal:'made a deal',nodeal:'offer rejected',bankrupt:'went bankrupt',build:'built a house'},
+  endT:'Game over',youWon:'You are the City Tycoon!',place:'place',worth:'Worth',out:'Bankrupt',air:'Airport',util:'Company',dice:'dice'},
+ de:{title:'Städte-Tycoon',code:'Raumcode',codeP:'Der 4-stellige Code auf dem Fernseher',go:'Weiter',name:'Dein Name',nameP:'Name eingeben',color:'Wähle deine Farbe',join:'Beitreten',joining:'Trete bei…',conn:'Verbinde mit dem Fernseher…',notv:'Fernseher nicht gefunden. Prüfe den Code und ob das Spiel am Fernseher offen ist.',joined:'Du bist dabei!',waitStart:'Warte, bis das Spiel am Fernseher startet',leave:'Verlassen',full:'Das Spiel ist voll (6 Spieler).',started:'Das Spiel läuft schon. Warte auf das nächste.',closed:'Der Fernseher hat das Spiel beendet.',left:'Rest',
+  at:'Du bist auf',jail:'Im Gefängnis',jcard:'Freikarte',yourTurn:'Du bist dran!',turnOf:'Dran:',roll:'Würfeln',rollAgain:'Pasch, würfle noch mal!',jailTry:'Auf Pasch würfeln',jailPay:'$50 zahlen',jailUse:'Karte nutzen',jailInfo:'Du bist im Gefängnis. Mit einem Pasch kommst du raus; beim dritten Versuch zahlst du $50.',
+  buy:'Kaufen',pass:'Passen',noMoney:'Nicht genug Geld; du kannst Hypotheken aufnehmen',end:'Zug beenden',mine:'Meine Orte',offer:'Angebot machen',debt:'Du schuldest',debtTo:'an',bank:'Bank',bust:'Bankrott erklären',bustSure:'Sicher? Du verlierst alle Orte.',yes:'Ja, Bankrott',no:'Abbrechen',
+  rent:'Miete',house:'Haus',hotel:'Hotel',mort:'Hypothek',unmort:'Hypothek lösen',sellH:'Haus verkaufen',addH:'Haus',hcost:'Hauspreis',mortgaged:'Hypothek',noProps:'Du besitzt noch nichts',close:'Schließen',
+  offerPick:'Wähle den Ort, den du kaufen willst',offerSend:'Angebot senden',offerWait:'Dein Angebot wartet auf Antwort…',offerFor:'für',offerIn:'bietet',accept:'Annehmen',reject:'Ablehnen',noneToBuy:'Kein Ort für ein Angebot verfügbar',price:'Preis',
+  ev:{roll:'hat gewürfelt',buy:'hat gekauft',rent:'hat Miete gezahlt',pay:'hat gezahlt',get:'hat bekommen',jail:'ist im Gefängnis',deal:'hat gehandelt',nodeal:'Angebot abgelehnt',bankrupt:'ist bankrott',build:'hat gebaut'},
+  endT:'Spiel vorbei',youWon:'Du bist der Städte-Tycoon!',place:'Platz',worth:'Vermögen',out:'Bankrott',air:'Flughafen',util:'Werk',dice:'Würfel'}
+}[L];
+document.documentElement.lang=L;document.title=T.title;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const money=n=>{n=Math.round(n||0);return (n<0?'−':'')+'$'+String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,',')};
+let PID=ls('rg-sehir-pid');if(!PID){PID=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);ls('rg-sehir-pid',PID)}
+let ROOM=(new URLSearchParams(location.search).get('r')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+let S=null,lastQ=0,myCol=+(ls('rg-sehir-col')||-1),myName=ls('rg-sehir-name')||ls('rg-kart-name')||ls('rg-elmas-name')||'',err='',net=null,pend=0,pendT=null,sheet=null,offSq=-1,offAmt=0,bustAsk=false,toastT=null,gotAt=0;
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const av=p=>`<span class="av" style="background-color:${PC[p.c]||'#888'}">${esc((p.n||'?').trim().charAt(0).toLocaleUpperCase(L))}</span>`;
+const own=i=>B[i].t==='prop'||B[i].t==='air'||B[i].t==='util';
+const grp=g=>B.map((b,i)=>b.t==='prop'&&b.g===g?i:-1).filter(i=>i>=0);
+const gHouses=g=>grp(g).reduce((a,i)=>a+S.H[i],0);
+const hasG=(pi,g)=>grp(g).every(i=>S.O[i]===pi);
+function rentNow(i){const b=B[i],o=S.O[i];if(o<0||S.M[i])return 0;if(b.t==='air')return 25*Math.pow(2,S.O.filter((x,k)=>x===o&&B[k].t==='air').length-1);if(b.t==='util')return -1;const h=S.H[i];return h>0?b.r[h]:b.r[0]*(hasG(o,b.g)?2:1)}
+function canBuild(pi,i){const b=B[i];if(b.t!=='prop'||S.O[i]!==pi||!hasG(pi,b.g)||S.H[i]>=5||S.P[pi].m<b.h)return false;const gs=grp(b.g);if(gs.some(k=>S.M[k]))return false;return S.H[i]===Math.min(...gs.map(k=>S.H[k]))}
+function canSell(pi,i){const b=B[i];if(b.t!=='prop'||S.O[i]!==pi||S.H[i]<=0)return false;return S.H[i]===Math.max(...grp(b.g).map(k=>S.H[k]))}
+function canMort(pi,i){return S.O[i]===pi&&!S.M[i]&&!(B[i].t==='prop'&&gHouses(B[i].g)>0)}
+const unCost=i=>Math.ceil(B[i].p*0.55);
+
+/* ---------- haberleşme ---------- */
+function RTC(room,onMsg,onSt){const wsu=SB_URL.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0',topic='realtime:'+room;
+ let ws=null,ref=0,jref=null,hb=null,alive=false,retry=0,q=[];
+ const send=o=>{try{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}catch(e){}};
+ function later(){setTimeout(open,Math.min(8000,700*Math.pow(2,retry++)))}
+ function open(){try{ws=new WebSocket(wsu)}catch(e){return later()}
+  ws.onopen=()=>{retry=0;jref=String(++ref);send({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}},ref:jref,join_ref:jref});clearInterval(hb);hb=setInterval(()=>send({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)}),25000)};
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+   if(m.event==='phx_reply'&&m.ref===jref){alive=!!(m.payload&&m.payload.status==='ok');onSt(alive);if(alive){const Q=q;q=[];Q.forEach(pub)}}
+   else if(m.event==='broadcast'&&m.payload&&m.payload.event==='m')onMsg(m.payload.payload)};
+  ws.onclose=()=>{alive=false;clearInterval(hb);onSt(false);later()};ws.onerror=()=>{}}
+ function pub(p){if(!alive){if(q.length<10)q.push(p);return}send({topic,event:'broadcast',payload:{type:'broadcast',event:'m',payload:p},ref:String(++ref),join_ref:jref})}
+ open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ws&&ws.readyState>1){clearTimeout(open._t);open._t=setTimeout(open,100)}});
+ return {pub,get ok(){return alive}}}
+async function rpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:await r.json()}finally{clearTimeout(t)}}
+let MID=0,dbV=0,dbOk=false,rtOk=false,lastRtAt=0,lastSig='',joinT=null,WL=null;
+async function wake(){try{if('wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
+function send(m){m.pid=PID;m.mid=PID+'-'+(++MID);net.pub(m);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:m}).then(()=>{dbOk=true},()=>{})}
+function onState(m){if(!m||m.t!=='st'||!m.s)return;if(m.s.ph==='closed'){S={ph:'closed'};draw();return}if(m.q&&m.q<=lastQ)return;lastQ=m.q||lastQ;const old=S;S=m.s;gotAt=Date.now();react(old,S);draw()}
+async function poll(){const need=Date.now()-lastRtAt>2500;if(ROOM&&need){try{const r=await rpc('ragnar_game_get',{p_room:ROOM,p_v:dbV});dbOk=true;if(r&&r[0]){dbV=r[0].v;onState(r[0].state)}}catch(e){}}
+ setTimeout(poll,need?700:1500)}
+function start(){net=RTC('rg-sehir-'+ROOM,m=>{if(m&&m.t==='st'){lastRtAt=Date.now();onState(m)}},ok=>{rtOk=ok;if(ok)send({t:'hello'});draw()});
+ send({t:'hello'});poll();
+ setInterval(()=>{if(!me())return;const h={t:'hb',pid:PID,mid:PID+'-h'+Date.now()};net.pub(h);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:h}).catch(()=>{})},5000);
+ setInterval(()=>{const el=$('#lft');if(el&&S&&S.left>0)el.textContent=clock(Math.max(0,S.left-(Date.now()-gotAt)))},1000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastRtAt=0;wake();send({t:'hello'})}});
+ setTimeout(()=>{if(!S){err=T.notv;draw()}},12000)}
+const clock=ms=>{const t=Math.ceil(ms/1000),m=Math.floor(t/60),s=t%60;return m+':'+(s<10?'0':'')+s};
+const me=()=>S&&S.P?S.P.find(p=>p.id===PID):null;
+const myIdx=()=>S&&S.P?S.P.findIndex(p=>p.id===PID):-1;
+function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2000)}
+function react(o,s){const i=myIdx(),m=s.P&&s.P[i],om=o&&o.P&&o.P[i];if(!o||o.tk!==s.tk)pend=0;
+ if(s.ph==='play'&&s.cur===i&&(!o||o.cur!==i||o.ph!=='play'))vib([40,60,40]);
+ if(s.offer&&s.offer.t===i&&(!o||!o.offer))vib([60,40,60]);
+ if(m&&om&&m.m<om.m-20){vib(80);document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash')}
+ if(m&&typeof m.c==='number'&&m.c>=0){myCol=m.c;ls('rg-sehir-col',m.c)}
+ if(s.ph!=='play'){sheet=null;bustAsk=false}}
+function act(m,withKey){if(pend)return;if(withKey){m.k=S.tk;pend=S.tk;clearTimeout(pendT);pendT=setTimeout(()=>{pend=0;draw()},3000)}wake();vib(15);send(m);draw()}
+function deed(i){const b=B[i];const head=b.t==='prop'?`<div class="dh" style="background:${GC[b.g]}">${esc(nm(i))}</div>`:`<div class="dh dk">${esc(nm(i))}</div>`;
+ const body=b.t==='prop'?[T.rent,'1 '+T.house,'2 '+T.house,'3 '+T.house,'4 '+T.house,T.hotel].map((l,k)=>`<p><span>${l}</span><b>${money(b.r[k])}</b></p>`).join('')+`<p><span>${T.hcost}</span><b>${money(b.h)}</b></p>`:
+  b.t==='air'?[1,2,3,4].map(k=>`<p><span>${k} ${T.air}</span><b>${money(25*Math.pow(2,k-1))}</b></p>`).join(''):`<p><span>1 ${T.util}</span><b>4 × ${T.dice}</b></p><p><span>2 ${T.util}</span><b>10 × ${T.dice}</b></p>`;
+ return `<div class="deed">${head}<div class="db">${body}</div><div class="dp">${money(b.p)}</div></div>`}
+function evLine(s){const ev=(s.ev||[]).filter(e=>['roll','buy','rent','pay','get','jail','deal','nodeal','bankrupt','build'].indexOf(e.t)>=0).pop();if(!ev)return '';const p=s.P[ev.p]||{};
+ let x=`<b>${esc(p.n)}</b> ${T.ev[ev.t]||''}`;if(ev.t==='roll'&&ev.d)x+=` ${ev.d[0]}+${ev.d[1]}`;if(ev.t==='buy'||ev.t==='build'||ev.t==='deal')x+=` · ${esc(nm(ev.sq))}`;if(ev.n)x+=` · ${money(ev.n)}`;if(ev.t==='rent'&&s.P[ev.to])x+=` → ${esc(s.P[ev.to].n)}`;return `<div class="ev">${x}</div>`}
+
+/* ---------- ekranlar ---------- */
+function draw(){const a=$('#app');const sig=JSON.stringify([ROOM,S,err,rtOk||dbOk,myCol,pend,sheet,offSq,offAmt,bustAsk]);if(sig===lastSig&&a.firstChild)return;lastSig=sig;
+ const inG=S&&(S.ph==='play'||S.ph==='end');
+ const top=`<div class="top"><div class="logo">${T.title}</div>${inG&&S.left>=0?`<div class="rnd">${T.left} <b id="lft">${clock(S.left)}</b></div>`:'<div class="rnd" style="visibility:hidden"></div>'}<div class="net${rtOk||dbOk?' ok':''}"></div></div>`;
+ if(!ROOM){a.dataset.v='';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><p>${T.codeP}</p><input id="rc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:8px;font-weight:800;text-align:center;font-size:28px"><button class="btn" id="rg">${T.go}</button></div>`;
+  $('#rg').onclick=()=>{const v=$('#rc').value.toUpperCase().replace(/[^A-Z]/g,'');if(v.length===4){ROOM=v;history.replaceState(null,'','?r='+v);start();draw()}};return}
+ if(S&&S.ph==='closed'){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.closed}</div></div>`;return}
+ const m=me();
+ if(!S){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${err||T.conn}</div><div class="sub">${T.code}: <b>${esc(ROOM)}</b></div></div>`;return}
+ if(!m){if(S.ph!=='lobby'){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.started}</div></div>`;return}
+  if(S.P.length>=6){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.full}</div></div>`;return}
+  const taken=S.P.map(p=>p.c);if(myCol<0||taken.indexOf(myCol)>=0)myCol=PC.findIndex((c,i)=>taken.indexOf(i)<0);
+  if(a.dataset.v==='join'){a.querySelectorAll('.col').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('tk',taken.indexOf(i)>=0);el.classList.toggle('sel',i===myCol)});const e=a.querySelector('.err');if(e)e.textContent=err;return}
+  a.dataset.v='join';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><label><p style="margin-bottom:8px">${T.name}</p><input id="nm" maxlength="14" autocomplete="nickname" placeholder="${T.nameP}" value="${esc(myName)}"></label><div><p style="margin-bottom:10px">${T.color}</p><div class="cols">${PC.map((c,i)=>`<div class="col${i===myCol?' sel':''}${taken.indexOf(i)>=0?' tk':''}" data-i="${i}" style="background:${c}"></div>`).join('')}</div></div><div class="err">${esc(err)}</div><button class="btn" id="jn">${T.join}</button></div>`;
+  $('#nm').oninput=e=>{myName=e.target.value};
+  a.querySelectorAll('.col').forEach(el=>el.onclick=()=>{if(el.classList.contains('tk'))return;myCol=+el.dataset.i;a.querySelectorAll('.col').forEach(x=>x.classList.toggle('sel',x===el))});
+  $('#jn').onclick=()=>{const n=$('#nm').value.replace(/\s+/g,' ').trim();if(!n){$('#nm').focus();return}myName=n;ls('rg-sehir-name',n);wake();const b=$('#jn');b.disabled=true;b.textContent=T.joining;
+   const go=()=>send({t:'join',name:n,col:myCol});go();clearInterval(joinT);let tries=0;joinT=setInterval(()=>{if(me()||++tries>6){clearInterval(joinT);const bb=$('#jn');if(bb&&!me()){bb.disabled=false;bb.textContent=T.join}return}go()},2500)};return}
+ a.dataset.v='';
+ if(S.ph==='lobby'){a.innerHTML=top+`<div class="mid"><div style="transform:scale(1.6);margin-bottom:22px">${av(m)}</div><div class="st">${T.joined}</div><div class="sub">${T.waitStart}</div><div class="pl">${S.P.map(p=>`<span>${av(p)}${esc(p.n)}</span>`).join('')}</div><button class="lnk" id="lv">${T.leave}</button></div>`;
+  $('#lv').onclick=()=>{send({t:'leave'});S.P=S.P.filter(p=>p.id!==PID);draw()};return}
+ const mi=myIdx();
+ if(S.ph==='end'){const rk=S.rank||[],pos=rk.findIndex(r=>r.i===mi)+1;a.innerHTML=top+`<div class="mid"><div class="st">${pos===1?T.youWon:T.endT}</div>${pos>1?`<div class="sub">${pos}. ${T.place}</div>`:''}<div class="rk">${rk.map((r,k)=>{const p=S.P[r.i]||{};return `<div class="${r.i===mi?'me2':''}"><b>${k+1}</b>${av(p)}<span>${esc(p.n)}</span><em>${p.out?T.out:money(r.w)}</em></div>`}).join('')}</div></div>`;return}
+ /* oyun */
+ const mine=S.cur===mi&&!m.out,cp=S.P[S.cur]||{};
+ const tags=(m.j>=0?`<span class="tag">${T.jail}</span>`:'')+(m.jc?`<span class="tag w">${T.jcard} ×${m.jc}</span>`:'');
+ let h=top+`<div class="me">${av(m)}<div><b>${esc(m.n)}</b><small>${T.at}: ${esc(nm(m.pos))}</small>${tags?`<div class="tags">${tags}</div>`:''}</div><span class="money">${money(m.m)}</span></div>`;
+ h+=`<div class="ops">${S.P.map((p,i)=>`<span class="op${i===S.cur?' on':''}${p.out?' out':''}">${av(p)}<b>${esc(p.n)}</b><i>${p.out?'—':money(p.m)}</i></span>`).join('')}</div><div class="main">`;
+ const cardMine=S.card&&S.card.p===mi?`<div class="card ${S.card.k}"><span>${S.card.k==='c'?nm(7):nm(2)}</span><b>${esc(cardText(S.card.k,S.card.i))}</b></div>`:'';
+ if(m.out){h+=`<div class="turn">${T.out}</div>${evLine(S)}`}
+ else if(!mine){h+=`<div class="turn">${T.turnOf} ${esc(cp.n)}</div>${evLine(S)}`;if(S.offer&&S.offer.f===mi)h+=`<div class="tsub">${T.offerWait}</div>`}
+ else if(S.offer&&S.offer.f===mi){h+=`<div class="turn mine">${T.yourTurn}</div><div class="tsub">${T.offerWait}</div>`}
+ else if(S.step==='roll'){const again=S.d&&S.d[0]&&S.d[0]===S.d[1]&&m.j<0;
+  if(m.j>=0)h+=`<div class="turn mine">${T.yourTurn}</div><div class="tsub">${T.jailInfo}</div><button class="btn big" id="rl"${pend?' disabled':''}>${T.jailTry}</button><div class="row"><button class="btn w sm" id="jp"${m.m<50?' disabled':''}>${T.jailPay}</button>${m.jc?`<button class="btn w sm" id="jc">${T.jailUse}</button>`:''}</div>`;
+  else h+=`<div class="turn mine">${again?T.rollAgain:T.yourTurn}</div>${cardMine}<button class="btn big" id="rl"${pend?' disabled':''}>🎲 ${T.roll}</button>`;
+  h+=`<div class="row"><button class="btn w sm" id="my">${T.mine}</button><button class="btn w sm" id="of">${T.offer}</button></div>`}
+ else if(S.step==='buy'&&S.buy>=0){const pr=B[S.buy].p;h+=`${cardMine}${deed(S.buy)}<div class="row"><button class="btn g" id="by"${m.m<pr||pend?' disabled':''}>${T.buy} ${money(pr)}</button><button class="btn w" id="sk"${pend?' disabled':''}>${T.pass}</button></div>${m.m<pr?`<div class="tsub">${T.noMoney}</div>`:''}<div class="row"><button class="btn w sm" id="my">${T.mine}</button></div>`}
+ else if(S.step==='end'){h+=`${cardMine||evLine(S)}<button class="btn big" id="en"${pend?' disabled':''}>${T.end}</button><div class="row"><button class="btn w sm" id="my">${T.mine}</button><button class="btn w sm" id="of">${T.offer}</button></div>`}
+ else if(S.step==='debt'&&S.debt){const to=S.debt.to>=0?S.P[S.debt.to]:null;h+=`${cardMine}<div class="debt">${T.debt}<b>${money(S.debt.n)}</b><small>${T.debtTo}: ${to?esc(to.n):T.bank}</small></div><div class="row"><button class="btn w" id="my">${T.mine}</button></div><button class="lnk" id="bu">${T.bust}</button>`}
+ h+='</div>';
+ /* gelen teklif */
+ if(S.offer&&S.offer.t===mi){const o=S.offer,f=S.P[o.f]||{};h+=`<div class="modal">${av(f)}<div class="st">${esc(f.n)} ${esc(nm(o.sq))} ${T.offerFor} ${money(o.n)} ${T.offerIn}</div>${deed(o.sq)}<div class="row" style="width:100%;max-width:360px"><button class="btn g" id="ok">${T.accept}</button><button class="btn w" id="no">${T.reject}</button></div></div>`}
+ if(bustAsk)h+=`<div class="modal"><div class="st">${T.bustSure}</div><div class="row" style="width:100%;max-width:360px"><button class="btn red" id="by2">${T.yes}</button><button class="btn w" id="bn">${T.no}</button></div></div>`;
+ /* mülklerim */
+ if(sheet==='mine'){const L2=B.map((b,i)=>i).filter(i=>S.O[i]===mi);let lst='';
+  if(!L2.length)lst=`<div class="tsub">${T.noProps}</div>`;
+  else{const canAct=mine;lst=L2.map(i=>{const b=B[i],hs=S.H[i]||0,r=rentNow(i);return `<div class="pr${S.M[i]?' mg':''}"><i class="cb" style="background:${b.t==='prop'?GC[b.g]:'#1d2a44'}"></i><div class="pn"><b>${esc(nm(i))}${hs?`<span class="hs">${hs===5?'<i class="h"></i>':'<i></i>'.repeat(hs)}</span>`:''}</b><small>${S.M[i]?T.mortgaged:r>=0?T.rent+' '+money(r):'4×/10× '+T.dice}</small></div><div class="acts">`+
+   (b.t==='prop'?`<button data-a="build" data-i="${i}" class="g"${canAct&&S.step!=='buy'&&S.step!=='debt'&&canBuild(mi,i)?'':' disabled'}>+${T.addH} ${money(b.h)}</button>`:'')+
+   (hs?`<button data-a="sell" data-i="${i}"${canAct&&canSell(mi,i)?'':' disabled'}>${T.sellH} +${money(b.h/2)}</button>`:'')+
+   (S.M[i]?`<button data-a="unmort" data-i="${i}"${canAct&&S.step!=='debt'&&m.m>=unCost(i)?'':' disabled'}>${T.unmort} −${money(unCost(i))}</button>`:`<button data-a="mort" data-i="${i}"${canAct&&canMort(mi,i)?'':' disabled'}>${T.mort} +${money(b.p/2)}</button>`)+`</div></div>`}).join('')}
+  h+=`<div class="sheet"><div><h3>${T.mine}<button class="x" id="cx">${T.close}</button></h3><div class="list">${lst}</div></div></div>`}
+ /* teklif ver */
+ if(sheet==='offer'){const C=B.map((b,i)=>i).filter(i=>own(i)&&S.O[i]>=0&&S.O[i]!==mi&&!S.P[S.O[i]].out&&!(B[i].t==='prop'&&gHouses(B[i].g)>0));let lst='';
+  if(!C.length)lst=`<div class="tsub">${T.noneToBuy}</div>`;
+  else{let last=-2;lst=`<div class="tsub" style="text-align:left">${T.offerPick}</div>`+C.map(i=>{const o=S.O[i],b=B[i];const head=o!==last?`<div class="grp">${esc(S.P[o].n)}</div>`:'';last=o;return head+`<div class="pr${offSq===i?' sel':''}" data-s="${i}"><i class="cb" style="background:${b.t==='prop'?GC[b.g]:'#1d2a44'}"></i><div class="pn"><b>${esc(nm(i))}</b><small>${T.price} ${money(b.p)}${S.M[i]?' · '+T.mortgaged:''}</small></div></div>`}).join('')}
+  const amtH=offSq>=0?`<div class="amt"><button data-d="-50">−50</button><button data-d="-10">−10</button><b>${money(offAmt)}</b><button data-d="10">+10</button><button data-d="50">+50</button></div><button class="btn" id="os"${offAmt<1||offAmt>m.m?' disabled':''}>${T.offerSend}</button>`:'';
+  h+=`<div class="sheet"><div><h3>${T.offer}<button class="x" id="cx">${T.close}</button></h3><div class="list">${lst}</div>${amtH}</div></div>`}
+ a.innerHTML=h;
+ const on=(id,f)=>{const el=$('#'+id);if(el)el.onclick=f};
+ on('rl',()=>act({t:'roll'},true));on('jp',()=>act({t:'jpay'}));on('jc',()=>act({t:'jcard'}));on('by',()=>act({t:'buy'},true));on('sk',()=>act({t:'skip'},true));on('en',()=>act({t:'end'},true));
+ on('my',()=>{sheet='mine';draw()});on('of',()=>{sheet='offer';offSq=-1;draw()});on('cx',()=>{sheet=null;draw()});
+ on('ok',()=>act({t:'ans',ok:1}));on('no',()=>act({t:'ans',ok:0}));on('bu',()=>{bustAsk=true;draw()});on('bn',()=>{bustAsk=false;draw()});on('by2',()=>{bustAsk=false;act({t:'bust'})});
+ a.querySelectorAll('.acts button[data-a]').forEach(b=>b.onclick=()=>{vib(12);send({t:b.dataset.a,sq:+b.dataset.i})});
+ a.querySelectorAll('.pr[data-s]').forEach(el=>el.onclick=()=>{offSq=+el.dataset.s;offAmt=Math.min(m.m,B[offSq].p);draw()});
+ a.querySelectorAll('.amt button').forEach(b=>b.onclick=()=>{offAmt=Math.max(0,Math.min(m.m,offAmt+(+b.dataset.d)));draw()});
+ on('os',()=>{send({t:'offer',sq:offSq,n:offAmt});sheet=null;offSq=-1;vib(20);draw()})}
+if(ROOM)start();draw();
+</script>
+</body></html>
