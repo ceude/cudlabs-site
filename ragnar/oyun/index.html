@@ -14,7 +14,7 @@
 html,body{margin:0;height:100%;background:#120e0a;color:#f3ead8;font-family:Manrope,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none}
 body{background:radial-gradient(ellipse at 50% 0%,#2a2118 0%,#120e0a 60%,#070605 100%)}
 #app{height:100%;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) 16px calc(env(safe-area-inset-bottom,0px) + 14px);max-width:520px;margin:0 auto}
-svg{display:block;width:100%;height:100%}
+svg{display:block;width:100%;height:100%}img.eg-im{display:block;width:100%;height:100%;object-fit:contain}
 .top{display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}.logo i{width:22px;height:22px}
 .rnd{margin-left:auto;font-size:14px;color:#c9b99a}.rnd b{color:#f3ead8;font-size:16px}
@@ -25,15 +25,15 @@ svg{display:block;width:100%;height:100%}
 .wb{background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);border-radius:16px;padding:10px 12px;min-height:88px}
 .wb small{display:block;color:#c9b99a;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;margin-bottom:6px}
 .wb .n{font-size:26px;font-weight:800;color:#ffd36a;line-height:1;margin-bottom:6px}
-.gs{display:flex;flex-wrap:wrap;gap:2px;align-items:center}.gi{width:24px;height:24px;display:inline-block;margin:0 -2px}.gm{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:14px}.gm i{width:20px;height:20px}
+.gs{display:flex;flex-wrap:wrap;gap:2px;align-items:center}.gi{width:26px;height:26px;display:inline-block;margin:0 -3px}.gm{display:inline-flex;align-items:center;gap:2px;font-weight:800;font-size:14px}.gm i{width:20px;height:20px}
 .rl{display:inline-flex;align-items:center;gap:3px;margin-left:6px;font-size:13px;color:#ffd36a}.rl i{width:18px;height:18px}
 .mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;padding:8px 0}
 .st{font-size:22px;font-weight:800;line-height:1.25}.sub{margin-top:6px;color:#c9b99a;font-size:15px;line-height:1.4}
 .cnt{margin-top:10px;font-size:15px;color:#c9b99a}.cnt b{color:#f5c518;font-size:18px}
-.lastc{margin-top:12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:8px 12px;font-size:15px}.lastc i{width:40px;height:40px;flex:none}
+.lastc{margin-top:12px;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border-radius:14px;padding:8px 12px;font-size:15px}.lastc i{width:48px;height:48px;flex:none}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;height:min(38vh,260px)}
 .cd{border:0;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font:inherit;font-weight:800;font-size:20px;color:#120e0a;cursor:pointer;position:relative;transition:transform .12s,box-shadow .12s,opacity .2s}
-.cd i{width:46%;max-width:110px;aspect-ratio:1}.cd svg{overflow:visible}
+.cd i{width:58%;max-width:130px;aspect-ratio:1}.cd svg{overflow:visible}
 .cd.g{background:radial-gradient(circle at 50% 28%,#6b4519 0%,#2a190a 70%,#160d05 100%);color:#ffe3a0;box-shadow:inset 0 0 0 2px rgba(255,214,130,.65),inset 0 0 0 7px rgba(0,0,0,.3),0 12px 26px rgba(0,0,0,.55)}.cd.c{background:radial-gradient(circle at 50% 28%,#236a50 0%,#0c2e22 70%,#06170f 100%);color:#c9f3de;box-shadow:inset 0 0 0 2px rgba(150,235,195,.6),inset 0 0 0 7px rgba(0,0,0,.3),0 12px 26px rgba(0,0,0,.55)}.cd:before{content:'';position:absolute;left:0;top:0;right:0;bottom:0;border-radius:22px;background:linear-gradient(120deg,rgba(255,255,255,.18),rgba(255,255,255,0) 35%);pointer-events:none}
 .cd small{font-weight:600;font-size:13px;opacity:.75}
 .cd.sel{transform:translateY(-6px) scale(1.02)}.cd.g.sel{box-shadow:0 0 0 3px #f5c518,0 0 30px rgba(245,197,24,.55),inset 0 0 0 2px rgba(255,214,130,.65)}.cd.c.sel{box-shadow:0 0 0 3px #6fe0ad,0 0 30px rgba(111,224,173,.5),inset 0 0 0 2px rgba(150,235,195,.6)}
@@ -160,16 +160,19 @@ const EG_DEFS='<svg id="eg-defs" width="0" height="0" style="position:absolute;w
 '<symbol id="eg-back" viewBox="0 0 100 140"><rect width="100" height="140" fill="url(#egLat)"/><rect x="8" y="8" width="84" height="124" rx="8" fill="none" stroke="#c9a45a" stroke-opacity=".55" stroke-width="1.4"/>'+
 '<circle cx="50" cy="70" r="24" fill="#1c140b" stroke="#c9a45a" stroke-width="1.6"/><use href="#eg-white" x="32" y="52" width="36" height="36"/></symbol>'+
 '</defs></svg>';
-function egUse(id,cls){return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100"><use href="#eg-'+id+'"/></svg>'}
+/* 3B çizimler (Blender): img/*.webp */
+const IMGF={red:'gem_red',white:'gem_white',orumcek:'spider',yilan:'snake',ates:'fire',kaya:'rocks',mumya:'mummy',relic:'relic',torch:'torch',tent:'tent',pile:'pile'};
+function egUse(id,cls){if(IMGF[id])return '<img class="eg-im '+(cls||'')+'" src="img/'+IMGF[id]+'.webp" alt="">';return '<svg class="'+(cls||'')+'" viewBox="0 0 100 100"><use href="#eg-'+id+'"/></svg>'}
+Object.keys(IMGF).forEach(k=>{const im=new Image();im.src='img/'+IMGF[k]+'.webp'});
 
 document.body.insertAdjacentHTML('afterbegin',EG_DEFS);
 const HZ={orumcek:{tr:'Örümcekler',en:'Spiders',de:'Spinnen'},yilan:{tr:'Yılanlar',en:'Snakes',de:'Schlangen'},ates:{tr:'Ateş',en:'Fire',de:'Feuer'},kaya:{tr:'Kaya düşmesi',en:'Rockfall',de:'Steinschlag'},mumya:{tr:'Mumya',en:'Mummy',de:'Mumie'}};
 const LANG=(new URLSearchParams(location.search).get('lang')||navigator.language||'tr').slice(0,2).toLowerCase();
 const L=LANG==='de'?'de':LANG==='tr'?'tr':'en';
 const T={
- tr:{title:'Elmas Avı',code:'Oda kodu',codeP:'TV ekranındaki 4 harfli kod',go:'Devam',name:'Adın',nameP:'Adını yaz',color:'Rengini seç',join:'Katıl',conn:'TV\'ye bağlanılıyor…',notv:'TV bulunamadı. Kodu kontrol et ve TV\'de oyunun açık olduğundan emin ol.',joined:'Katıldın!',waitStart:'Oyunun TV\'den başlatılmasını bekle',leave:'Ayrıl',full:'Oyun dolu (6 oyuncu).',started:'Oyun başladı. Bir sonraki oyunu bekle.',round:'Tur',carry:'Bu tur taşıdığın',tent:'Kampındaki',torch:'Meşale',torchS:'Devam et',camp:'Kamp',campS:'Kampa dön',decide:'Karar ver',decided:'Kararın:',others:'karar verdi',change:'Diğerleri karar verene kadar değiştirebilirsin',reveal:'Kararlar açılıyor…',next:'Sıradaki kart…',inCamp:'Kamptasın',inCampS:'Elmasların güvende. Bu turun bitmesini bekle.',boom:'Mağara çöktü!',boomLost:'Bu tur taşıdıklarını kaybettin',boomSafe:'Kampta olduğun için elmasların güvende',roundEnd:'Tur bitti',nextRound:'Sıradaki tur TV\'den başlatılacak',end:'Oyun bitti',youWon:'Kazandın!',place:'sıradasın',closed:'TV oyunu kapattı.',treasure:'Hazine',share:'sana',left:'kartta kaldı',relic:'Kalıntı',relicS:'Tek başına kampa dönen alır',hazard:'Tehlike!',hazardS:'Aynısı bir daha gelirse mağara çöker',auto:'Bağlantın koptuğu için kampa döndün',gained:'Kampa getirdin'},
- en:{title:'Gem Hunt',code:'Room code',codeP:'The 4-letter code on the TV',go:'Continue',name:'Your name',nameP:'Type your name',color:'Pick your color',join:'Join',conn:'Connecting to the TV…',notv:'TV not found. Check the code and make sure the game is open on the TV.',joined:'You\'re in!',waitStart:'Wait for the game to start on the TV',leave:'Leave',full:'The game is full (6 players).',started:'The game has started. Wait for the next one.',round:'Round',carry:'Carrying this round',tent:'In your camp',torch:'Torch',torchS:'Keep going',camp:'Camp',campS:'Go back',decide:'Make your choice',decided:'Your choice:',others:'decided',change:'You can change it until everyone has decided',reveal:'Revealing choices…',next:'Next card…',inCamp:'You\'re at camp',inCampS:'Your gems are safe. Wait for the round to end.',boom:'The cave collapsed!',boomLost:'You lost what you carried this round',boomSafe:'You were at camp, your gems are safe',roundEnd:'Round over',nextRound:'The next round starts on the TV',end:'Game over',youWon:'You won!',place:'place',closed:'The TV closed the game.',treasure:'Treasure',share:'you get',left:'left on the card',relic:'Relic',relicS:'Taken only by a player returning alone',hazard:'Danger!',hazardS:'If the same one appears again, the cave collapses',auto:'You lost connection, so you went back to camp',gained:'Brought to camp'},
- de:{title:'Edelsteinjagd',code:'Raumcode',codeP:'Der 4-stellige Code auf dem Fernseher',go:'Weiter',name:'Dein Name',nameP:'Name eingeben',color:'Wähle deine Farbe',join:'Beitreten',conn:'Verbinde mit dem Fernseher…',notv:'Fernseher nicht gefunden. Prüfe den Code und ob das Spiel am Fernseher offen ist.',joined:'Du bist dabei!',waitStart:'Warte, bis das Spiel am Fernseher startet',leave:'Verlassen',full:'Das Spiel ist voll (6 Spieler).',started:'Das Spiel läuft schon. Warte auf das nächste.',round:'Runde',carry:'Diese Runde dabei',tent:'In deinem Lager',torch:'Fackel',torchS:'Weitergehen',camp:'Lager',campS:'Zurückkehren',decide:'Entscheide dich',decided:'Deine Wahl:',others:'entschieden',change:'Du kannst sie ändern, bis alle entschieden haben',reveal:'Entscheidungen werden aufgedeckt…',next:'Nächste Karte…',inCamp:'Du bist im Lager',inCampS:'Deine Steine sind sicher. Warte auf das Rundenende.',boom:'Die Höhle ist eingestürzt!',boomLost:'Du hast verloren, was du diese Runde getragen hast',boomSafe:'Du warst im Lager, deine Steine sind sicher',roundEnd:'Runde vorbei',nextRound:'Die nächste Runde startet am Fernseher',end:'Spiel vorbei',youWon:'Gewonnen!',place:'Platz',closed:'Der Fernseher hat das Spiel beendet.',treasure:'Schatz',share:'für dich',left:'bleiben auf der Karte',relic:'Relikt',relicS:'Nur wer allein zurückkehrt, bekommt es',hazard:'Gefahr!',hazardS:'Kommt dieselbe noch einmal, stürzt die Höhle ein',auto:'Verbindung verloren, du bist ins Lager zurückgekehrt',gained:'Ins Lager gebracht'}
+ tr:{title:'Elmas Avı',code:'Oda kodu',codeP:'TV ekranındaki 4 harfli kod',go:'Devam',name:'Adın',nameP:'Adını yaz',color:'Rengini seç',join:'Katıl',joining:'Katılınıyor…',conn:'TV\'ye bağlanılıyor…',notv:'TV bulunamadı. Kodu kontrol et ve TV\'de oyunun açık olduğundan emin ol.',joined:'Katıldın!',waitStart:'Oyunun TV\'den başlatılmasını bekle',leave:'Ayrıl',full:'Oyun dolu (6 oyuncu).',started:'Oyun başladı. Bir sonraki oyunu bekle.',round:'Tur',carry:'Bu tur taşıdığın',tent:'Kampındaki',torch:'Meşale',torchS:'Devam et',camp:'Kamp',campS:'Kampa dön',decide:'Karar ver',decided:'Kararın:',others:'karar verdi',change:'Diğerleri karar verene kadar değiştirebilirsin',reveal:'Kararlar açılıyor…',next:'Sıradaki kart…',inCamp:'Kamptasın',inCampS:'Elmasların güvende. Bu turun bitmesini bekle.',boom:'Mağara çöktü!',boomLost:'Bu tur taşıdıklarını kaybettin',boomSafe:'Kampta olduğun için elmasların güvende',roundEnd:'Tur bitti',nextRound:'Sıradaki tur TV\'den başlatılacak',end:'Oyun bitti',youWon:'Kazandın!',place:'sıradasın',closed:'TV oyunu kapattı.',treasure:'Hazine',ground:'Yerde toplam',share:'sana',left:'kartta kaldı',relic:'Kalıntı',relicS:'Tek başına kampa dönen alır',hazard:'Tehlike!',hazardS:'Aynısı bir daha gelirse mağara çöker',auto:'Bağlantın koptuğu için kampa döndün',gained:'Kampa getirdin'},
+ en:{title:'Gem Hunt',code:'Room code',codeP:'The 4-letter code on the TV',go:'Continue',name:'Your name',nameP:'Type your name',color:'Pick your color',join:'Join',joining:'Joining…',conn:'Connecting to the TV…',notv:'TV not found. Check the code and make sure the game is open on the TV.',joined:'You\'re in!',waitStart:'Wait for the game to start on the TV',leave:'Leave',full:'The game is full (6 players).',started:'The game has started. Wait for the next one.',round:'Round',carry:'Carrying this round',tent:'In your camp',torch:'Torch',torchS:'Keep going',camp:'Camp',campS:'Go back',decide:'Make your choice',decided:'Your choice:',others:'decided',change:'You can change it until everyone has decided',reveal:'Revealing choices…',next:'Next card…',inCamp:'You\'re at camp',inCampS:'Your gems are safe. Wait for the round to end.',boom:'The cave collapsed!',boomLost:'You lost what you carried this round',boomSafe:'You were at camp, your gems are safe',roundEnd:'Round over',nextRound:'The next round starts on the TV',end:'Game over',youWon:'You won!',place:'place',closed:'The TV closed the game.',treasure:'Treasure',ground:'On the ground',share:'you get',left:'left on the card',relic:'Relic',relicS:'Taken only by a player returning alone',hazard:'Danger!',hazardS:'If the same one appears again, the cave collapses',auto:'You lost connection, so you went back to camp',gained:'Brought to camp'},
+ de:{title:'Edelsteinjagd',code:'Raumcode',codeP:'Der 4-stellige Code auf dem Fernseher',go:'Weiter',name:'Dein Name',nameP:'Name eingeben',color:'Wähle deine Farbe',join:'Beitreten',joining:'Trete bei…',conn:'Verbinde mit dem Fernseher…',notv:'Fernseher nicht gefunden. Prüfe den Code und ob das Spiel am Fernseher offen ist.',joined:'Du bist dabei!',waitStart:'Warte, bis das Spiel am Fernseher startet',leave:'Verlassen',full:'Das Spiel ist voll (6 Spieler).',started:'Das Spiel läuft schon. Warte auf das nächste.',round:'Runde',carry:'Diese Runde dabei',tent:'In deinem Lager',torch:'Fackel',torchS:'Weitergehen',camp:'Lager',campS:'Zurückkehren',decide:'Entscheide dich',decided:'Deine Wahl:',others:'entschieden',change:'Du kannst sie ändern, bis alle entschieden haben',reveal:'Entscheidungen werden aufgedeckt…',next:'Nächste Karte…',inCamp:'Du bist im Lager',inCampS:'Deine Steine sind sicher. Warte auf das Rundenende.',boom:'Die Höhle ist eingestürzt!',boomLost:'Du hast verloren, was du diese Runde getragen hast',boomSafe:'Du warst im Lager, deine Steine sind sicher',roundEnd:'Runde vorbei',nextRound:'Die nächste Runde startet am Fernseher',end:'Spiel vorbei',youWon:'Gewonnen!',place:'Platz',closed:'Der Fernseher hat das Spiel beendet.',treasure:'Schatz',ground:'Am Boden',share:'für dich',left:'bleiben auf der Karte',relic:'Relikt',relicS:'Nur wer allein zurückkehrt, bekommt es',hazard:'Gefahr!',hazardS:'Kommt dieselbe noch einmal, stürzt die Höhle ein',auto:'Verbindung verloren, du bist ins Lager zurückgekehrt',gained:'Ins Lager gebracht'}
 }[L];
 document.documentElement.lang=L;document.title=T.title;
 const $=s=>document.querySelector(s);
@@ -197,15 +200,19 @@ function RTC(room,onMsg,onSt){const wsu=SB_URL.replace(/^http/,'ws')+'/realtime/
  open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ws&&ws.readyState>1){clearTimeout(open._t);open._t=setTimeout(open,100)}});
  return {pub,get ok(){return alive}}}
 async function rpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:await r.json()}finally{clearTimeout(t)}}
-let MID=0,dbV=0,dbOk=false,rtOk=false;
+let MID=0,dbV=0,dbOk=false,rtOk=false,lastRtAt=0,lastSig='',joinT=null,WL=null;
+/* ekran kilitlenmesin (iOS 16.4+, Android Chrome) */
+async function wake(){try{if('wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
 function send(m){m.pid=PID;m.mid=PID+'-'+(++MID);net.pub(m);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:m}).then(()=>{dbOk=true},()=>{})}
 function onState(m){if(!m||m.t!=='st'||!m.s)return;if(m.s.ph==='closed'){S={ph:'closed'};draw();return}if(m.q&&m.q<=lastQ)return;lastQ=m.q||lastQ;lastStAt=Date.now();const old=S;S=m.s;react(old,S);draw()}
-async function poll(){/* canlı yayından 5 sn durum gelmediyse yedek yoldan oku */
- if(ROOM&&Date.now()-lastStAt>5000){try{const r=await rpc('ragnar_game_get',{p_room:ROOM,p_v:dbV});dbOk=true;if(r&&r[0]){dbV=r[0].v;onState(r[0].state)}}catch(e){}}
- setTimeout(poll,Date.now()-lastStAt>5000?700:2000)}
-function start(){net=RTC('rg-elmas-'+ROOM,m=>{if(m&&m.t==='st')onState(m)},ok=>{rtOk=ok;if(ok)send({t:'hello'});draw()});
- send({t:'hello'});poll();setInterval(()=>{if(me())net.pub({t:'hb',pid:PID,mid:PID+'-h'+Date.now()})},5000);
- setInterval(()=>{if(me()&&Date.now()-lastStAt>5000)rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:{t:'hb',pid:PID,mid:PID+'-d'+Date.now()}}).catch(()=>{})},10000);
+async function poll(){/* canlı yayından son 2,5 sn'de durum gelmediyse yedek yoldan 0,7 sn'de bir oku */
+ const need=Date.now()-lastRtAt>2500;if(ROOM&&need){try{const r=await rpc('ragnar_game_get',{p_room:ROOM,p_v:dbV});dbOk=true;if(r&&r[0]){dbV=r[0].v;onState(r[0].state)}}catch(e){}}
+ setTimeout(poll,need?700:1500)}
+function start(){net=RTC('rg-elmas-'+ROOM,m=>{if(m&&m.t==='st'){lastRtAt=Date.now();onState(m)}},ok=>{rtOk=ok;if(ok)send({t:'hello'});draw()});
+ send({t:'hello'});poll();
+ /* buradayım sinyali: iki yoldan da, 5 sn'de bir (TV bağlantısı kopan oyuncuyu böyle anlar) */
+ setInterval(()=>{if(!me())return;const h={t:'hb',pid:PID,mid:PID+'-h'+Date.now()};net.pub(h);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:h}).catch(()=>{})},5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastRtAt=0;wake();send({t:'hello'})}});
  setTimeout(()=>{if(!S){err=T.notv;draw()}},12000)}
 const me=()=>S&&S.P?S.P.find(p=>p.id===PID):null;
 
@@ -217,18 +224,22 @@ function react(o,s){const m=s.P&&s.P.find(p=>p.id===PID),om=o&&o.P&&o.P.find(p=>
  if(m&&typeof m.c==='number'&&m.c>=0){myCol=m.c;ls('rg-elmas-col',m.c)}}
 
 /* ---------- ekranlar ---------- */
-function draw(){const a=$('#app');const top=`<div class="top"><div class="logo"><i>${egUse('white')}</i>${T.title}</div>${S&&S.r&&S.ph!=='lobby'?`<div class="rnd">${T.round} <b>${S.r}/${S.R||5}</b></div>`:'<div class="rnd"></div>'}<div class="net${rtOk||dbOk?' ok':''}"></div></div>`;
- if(!ROOM){a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><p>${T.codeP}</p><input id="rc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:8px;font-weight:800;text-align:center;font-size:28px"><button class="btn" id="rg">${T.go}</button></div>`;
+function draw(){const a=$('#app');const sig=JSON.stringify([ROOM,S,myDec,err,rtOk||dbOk,myCol]);if(sig===lastSig&&a.firstChild)return;lastSig=sig;const top=`<div class="top"><div class="logo"><i>${egUse('white')}</i>${T.title}</div>${S&&S.r&&S.ph!=='lobby'?`<div class="rnd">${T.round} <b>${S.r}/${S.R||5}</b></div>`:'<div class="rnd"></div>'}<div class="net${rtOk||dbOk?' ok':''}"></div></div>`;
+ if(!ROOM){a.dataset.v='';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><p>${T.codeP}</p><input id="rc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:8px;font-weight:800;text-align:center;font-size:28px"><button class="btn" id="rg">${T.go}</button></div>`;
   $('#rg').onclick=()=>{const v=$('#rc').value.toUpperCase().replace(/[^A-Z]/g,'');if(v.length===4){ROOM=v;history.replaceState(null,'','?r='+v);start();draw()}};return}
- if(S&&S.ph==='closed'){a.innerHTML=top+`<div class="mid"><div class="st">${T.closed}</div></div>`;return}
+ if(S&&S.ph==='closed'){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.closed}</div></div>`;return}
  const m=me();
- if(!S){a.innerHTML=top+`<div class="mid"><div class="st">${err||T.conn}</div><div class="sub">${T.code}: <b>${esc(ROOM)}</b></div></div>`;return}
- if(!m){if(S.ph!=='lobby'){a.innerHTML=top+`<div class="mid"><div class="st">${T.started}</div></div>`;return}
-  if(S.P.length>=6){a.innerHTML=top+`<div class="mid"><div class="st">${T.full}</div></div>`;return}
+ if(!S){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${err||T.conn}</div><div class="sub">${T.code}: <b>${esc(ROOM)}</b></div></div>`;return}
+ if(!m){if(S.ph!=='lobby'){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.started}</div></div>`;return}
+  if(S.P.length>=6){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.full}</div></div>`;return}
   const taken=S.P.map(p=>p.c);if(myCol<0||taken.indexOf(myCol)>=0)myCol=COLS.findIndex((c,i)=>taken.indexOf(i)<0);
-  a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><label><p style="margin-bottom:8px">${T.name}</p><input id="nm" maxlength="14" autocomplete="nickname" placeholder="${T.nameP}" value="${esc(myName)}"></label><div><p style="margin-bottom:10px">${T.color}</p><div class="cols">${COLS.map((c,i)=>`<div class="col${i===myCol?' sel':''}${taken.indexOf(i)>=0?' tk':''}" data-i="${i}" style="background:${c}"></div>`).join('')}</div></div><div class="err">${esc(err)}</div><button class="btn" id="jn">${T.join}</button></div>`;
-  a.querySelectorAll('.col').forEach(el=>el.onclick=()=>{if(el.classList.contains('tk'))return;myCol=+el.dataset.i;myName=$('#nm').value;draw()});
-  $('#jn').onclick=()=>{const n=$('#nm').value.replace(/\s+/g,' ').trim();if(!n){$('#nm').focus();return}myName=n;ls('rg-elmas-name',n);send({t:'join',name:n,col:myCol});$('#jn').disabled=true};return}
+  if(a.dataset.v==='join'){a.querySelectorAll('.col').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('tk',taken.indexOf(i)>=0);el.classList.toggle('sel',i===myCol)});const e=a.querySelector('.err');if(e)e.textContent=err;return}
+  a.dataset.v='join';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><label><p style="margin-bottom:8px">${T.name}</p><input id="nm" maxlength="14" autocomplete="nickname" placeholder="${T.nameP}" value="${esc(myName)}"></label><div><p style="margin-bottom:10px">${T.color}</p><div class="cols">${COLS.map((c,i)=>`<div class="col${i===myCol?' sel':''}${taken.indexOf(i)>=0?' tk':''}" data-i="${i}" style="background:${c}"></div>`).join('')}</div></div><div class="err">${esc(err)}</div><button class="btn" id="jn">${T.join}</button></div>`;
+  $('#nm').oninput=e=>{myName=e.target.value};
+  a.querySelectorAll('.col').forEach(el=>el.onclick=()=>{if(el.classList.contains('tk'))return;myCol=+el.dataset.i;a.querySelectorAll('.col').forEach(x=>x.classList.toggle('sel',x===el))});
+  $('#jn').onclick=()=>{const n=$('#nm').value.replace(/\s+/g,' ').trim();if(!n){$('#nm').focus();return}myName=n;ls('rg-elmas-name',n);wake();const b=$('#jn');b.disabled=true;b.textContent=T.joining;
+   const go=()=>send({t:'join',name:n,col:myCol});go();clearInterval(joinT);let tries=0;joinT=setInterval(()=>{if(me()||++tries>6){clearInterval(joinT);const bb=$('#jn');if(bb&&!me()){bb.disabled=false;bb.textContent=T.join}return}go()},2500)};return}
+ a.dataset.v='';
  if(S.ph==='lobby'){a.innerHTML=top+`<div class="mid"><div style="transform:scale(1.6);margin-bottom:22px">${av(m)}</div><div class="st">${T.joined}</div><div class="sub">${T.waitStart}</div><div class="pl">${S.P.map(p=>`<span>${av(p)}${esc(p.n)}</span>`).join('')}</div><button class="lnk" id="lv">${T.leave}</button></div>`;
   $('#lv').onclick=()=>{send({t:'leave'});S.P=S.P.filter(p=>p.id!==PID);draw()};return}
  const wallet=`<div class="me">${av(m)}<b>${esc(m.n)}</b>${m.rl?`<span class="rl"><i>${egUse('relic')}</i>${m.rl}</span>`:''}</div><div class="wallet"><div class="wb"><small>${T.carry}</small><div class="n">${m.cy}</div>${gems(m.cy)}</div><div class="wb"><small>${T.tent}</small><div class="n">${m.tn}</div>${gems(m.tn)}</div></div>`;
@@ -241,13 +252,13 @@ function draw(){const a=$('#app');const top=`<div class="top"><div class="logo">
   else if(last.k==='h'&&!last.b)extra=`<div class="lastc"><i>${egUse(last.h)}</i><span><b>${T.hazard}</b> ${HZ[last.h]?HZ[last.h][L]:''} · ${T.hazardS}</span></div>`}
  if(S.ph==='round'){const bm=S.ev==='boom';st=bm?T.boom:T.roundEnd;sub=bm?(m.lo?T.boomLost+' (−'+m.lo+')':T.boomSafe):(m.rc?T.gained+': +'+m.rc:'')+'';if(!bm&&!m.rc)sub=T.nextRound;if(bm&&last&&last.k==='h')extra=`<div class="lastc"><i>${egUse(last.h)}</i><span>${HZ[last.h]?HZ[last.h][L]:''}</span></div>`}
  else if(!inC){st=T.inCamp;sub=T.inCampS}
- else if(S.ph==='turn'){st=myDec?`${T.decided} ${myDec==='g'?T.torch:T.camp}`:T.decide;sub=myDec?T.change:'';extra+=`<div class="cnt"><b>${dn}/${C.length}</b> ${T.others}</div>`}
+ else if(S.ph==='turn'){st=myDec?`${T.decided} ${myDec==='g'?T.torch:T.camp}`:T.decide;sub=myDec?T.change:'';const gr=S.path.reduce((a,c)=>a+(c.k==='t'?(c.m||0):0),0);extra+=`<div class="cnt">${T.ground}: <b>${gr}</b> · <b>${dn}/${C.length}</b> ${T.others}</div>`}
  else if(S.ph==='reveal'){st=T.reveal}
  else if(S.ph==='draw'){st=T.next}
  const can=inC&&S.ph==='turn';
  a.innerHTML=top+wallet+`<div class="mid"><div class="st">${st}</div>${sub?`<div class="sub">${sub}</div>`:''}${extra}</div><div class="cards"><button class="cd g${myDec==='g'?' sel':myDec?' dim':''}" id="dg" ${can?'':'disabled'}><i>${egUse('torch')}</i>${T.torch}<small>${T.torchS}</small></button><button class="cd c${myDec==='c'?' sel':myDec?' dim':''}" id="dc" ${can?'':'disabled'}><i>${egUse('tent')}</i>${T.camp}<small>${T.campS}</small></button></div>`;
  if(can){$('#dg').onclick=()=>choose('g');$('#dc').onclick=()=>choose('c')}}
-function choose(d){if(!S||S.ph!=='turn')return;myDec=d;vib(15);send({t:'dec',d});draw()}
+function choose(d){if(!S||S.ph!=='turn')return;myDec=d;vib(15);wake();send({t:'dec',d,k:S.r+'-'+S.path.length});draw()}
 if(ROOM)start();draw();
 </script>
 </body></html>
