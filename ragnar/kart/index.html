@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#3a1480">
+<title>Son Kart</title>
+<link rel="icon" href="/ragnar/helmet.svg" type="image/svg+xml">
+<style>
+@font-face{font-family:Manrope;font-weight:500;font-display:swap;src:url(/ragnar/fonts/manrope-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:700;font-display:swap;src:url(/ragnar/fonts/manrope-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:800;font-display:swap;src:url(/ragnar/fonts/manrope-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:Manrope;font-weight:500 800;font-display:swap;src:url(/ragnar/fonts/manrope-latin-ext-700-normal.woff2) format('woff2');unicode-range:U+0100-02AF,U+1E00-1EFF}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#24106a;color:#f4efe6;font-family:Manrope,system-ui,-apple-system,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+body{background:radial-gradient(ellipse at 50% 25%,#7a35d0 0%,#4a1a9e 45%,#24106a 80%,#140838 100%)}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 12px) 14px calc(env(safe-area-inset-bottom,0px) + 12px);max-width:520px;margin:0 auto}
+svg{display:block}
+.top{display:flex;align-items:center;gap:10px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;font-size:19px}.logo span{background:linear-gradient(90deg,#ff6b70,#ffd33d 35%,#4be08f 65%,#5cb1ff);-webkit-background-clip:text;background-clip:text;color:transparent}.logo .c{width:20px;height:28px;border-radius:4px;box-shadow:0 0 0 1.5px #fff}.logo .c:before,.logo .c .tl,.logo .c .br{display:none}.logo .c .wq{width:14px;height:14px;margin:-7px 0 0 -7px;box-shadow:0 0 0 1.5px #fff}
+.rnd{margin-left:auto;font-size:14px;color:#e7dcff;background:rgba(255,255,255,.12);padding:3px 10px;border-radius:10px}.rnd b{color:#f4efe6;font-size:16px}
+.net{width:9px;height:9px;border-radius:5px;background:#e5484d;margin-left:8px}.net.ok{background:#30a46c}
+.av{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;font-weight:800;font-size:18px;color:#160f08;flex:none;background-image:radial-gradient(circle at 34% 28%,rgba(255,255,255,.55),rgba(255,255,255,0) 45%),linear-gradient(180deg,rgba(255,255,255,0),rgba(0,0,0,.18));box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:0;padding:8px 0}
+.st{font-size:22px;font-weight:800;line-height:1.25}.sub{margin-top:6px;color:#e7dcff;font-size:15px;line-height:1.4}
+.form{flex:1;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.form h1{margin:0;font-size:28px}.form p{margin:0;color:#e7dcff;font-size:15px;line-height:1.45}
+input{width:100%;height:54px;border-radius:14px;border:2px solid #7a4ad8;background:#2a0f6e;color:#f4efe6;font:inherit;font-size:19px;padding:0 14px;outline:none;-webkit-user-select:text;user-select:text}input:focus{border-color:#f5c518}
+.cols{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.col{aspect-ratio:1;border-radius:50%;border:3px solid transparent;cursor:pointer}.col.sel{border-color:#f4efe6;box-shadow:0 0 0 3px rgba(244,239,230,.25)}.col.tk{opacity:.18;cursor:default}
+.btn{height:54px;border-radius:16px;border:0;background:#f5c518;color:#120e0a;font:inherit;font-weight:800;font-size:18px;cursor:pointer;padding:0 18px}.btn:disabled{opacity:.4}
+.btn.dk{background:#fff;color:#2a0f5e;box-shadow:0 4px 0 rgba(0,0,0,.25)}.btn.red{background:linear-gradient(180deg,#ff5a6a,#c61f36);color:#fff}
+.lnk{background:none;border:0;color:#e7dcff;font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:10px}
+.pl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.pl span{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.07);border-radius:20px;padding:4px 12px 4px 4px;font-size:15px}.pl .av{width:28px;height:28px;font-size:14px}
+.err{color:#ff8a7a;font-size:14px;min-height:18px}
+/* kart */
+.c{position:relative;width:62px;height:92px;border-radius:9px;overflow:hidden;color:#fff;font-weight:900;box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 6px 14px rgba(0,0,0,.45);flex:none}
+.c:before{content:"";position:absolute;left:4px;top:4px;right:4px;bottom:4px;border-radius:6px;border:1.5px solid rgba(255,255,255,.42);z-index:1}
+.c:after{content:"";position:absolute;left:0;top:0;right:0;bottom:0;background:linear-gradient(125deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 38%);z-index:3;pointer-events:none}
+.c.cr{background:linear-gradient(155deg,#ff7a7e 0%,#e23b43 46%,#a3152a 100%)}.c.cy{background:linear-gradient(155deg,#ffe07a 0%,#f2b705 46%,#b27a00 100%)}.c.cg{background:linear-gradient(155deg,#5fd896 0%,#27a05f 46%,#116637 100%)}.c.cb{background:linear-gradient(155deg,#79b2ff 0%,#2f7fe8 46%,#174aa3 100%)}.c.ck{background:linear-gradient(155deg,#3d3d52 0%,#1d1d2a 50%,#0b0b12 100%)}.c.bk{background:linear-gradient(155deg,#2c3652 0%,#141a2c 58%,#0a0d18 100%)}
+.dm{position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:10px;background:rgba(255,255,255,.95);transform:rotate(45deg);box-shadow:0 3px 7px rgba(0,0,0,.28);z-index:1}
+.v{position:absolute;left:0;right:0;top:50%;height:40px;margin-top:-20px;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;z-index:2}.v.d2{font-size:23px;letter-spacing:-1px}.v svg{width:27px;height:27px}
+.cr .v{color:#d4303a}.cy .v{color:#d99a00}.cg .v{color:#1f8b51}.cb .v{color:#2569cf}
+.tl,.br{position:absolute;font-size:12px;line-height:1;z-index:2;text-shadow:0 1px 0 rgba(0,0,0,.3)}.tl{left:7px;top:7px}.br{right:7px;bottom:7px;transform:rotate(180deg)}.tl svg,.br svg{width:12px;height:12px}
+.wq{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:conic-gradient(#e23b43 0 25%,#f2b705 0 50%,#27a05f 0 75%,#2f7fe8 0);box-shadow:0 0 0 2.5px #fff,0 4px 9px rgba(0,0,0,.45);z-index:2}
+.p4{position:absolute;left:0;right:0;top:50%;margin-top:-14px;text-align:center;font-size:24px;line-height:28px;z-index:2;color:#fff;text-shadow:0 0 5px rgba(0,0,0,.9),0 1px 0 #000}
+.band{position:absolute;left:-40%;right:-40%;top:50%;height:22px;margin-top:-11px;transform:rotate(-28deg);background:linear-gradient(90deg,#e23b43 0 25%,#f2b705 25% 50%,#27a05f 50% 75%,#2f7fe8 75% 100%);z-index:2;box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.c.md{width:96px;height:140px;border-radius:13px}.c.md:before{left:6px;top:6px;right:6px;bottom:6px;border-radius:9px}.c.md .dm{width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:15px}.c.md .v{font-size:46px;height:60px;margin-top:-30px}.c.md .v.d2{font-size:36px}.c.md .v svg{width:42px;height:42px}.c.md .tl,.c.md .br{font-size:17px}.c.md .tl{left:10px;top:9px}.c.md .br{right:10px;bottom:9px}.c.md .tl svg,.c.md .br svg{width:16px;height:16px}.c.md .wq{width:66px;height:66px;margin:-33px 0 0 -33px;box-shadow:0 0 0 3.5px #fff}.c.md .p4{font-size:36px;margin-top:-21px;line-height:42px}
+.c.pick-r{box-shadow:0 0 0 2px #fff,0 0 0 7px #e23b43,0 0 26px #e23b43}.c.pick-y{box-shadow:0 0 0 2px #fff,0 0 0 7px #f2b705,0 0 26px #f2b705}.c.pick-g{box-shadow:0 0 0 2px #fff,0 0 0 7px #27a05f,0 0 26px #27a05f}.c.pick-b{box-shadow:0 0 0 2px #fff,0 0 0 7px #2f7fe8,0 0 26px #2f7fe8}
+/* oyun ekranı */
+.opp{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;margin:0 -2px;flex:none;scrollbar-width:none}.opp::-webkit-scrollbar{display:none}
+.op{display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:20px;background:rgba(255,255,255,.13);font-size:14px;white-space:nowrap;flex:none}.op .av{width:28px;height:28px;font-size:13px}.op b{font-weight:800}.op i{font-style:normal;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#fff;color:#2a0f5e;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+.op.on{background:linear-gradient(180deg,rgba(255,226,90,.55),rgba(255,160,30,.3));box-shadow:inset 0 0 0 2px #ffe25a}.op.one i{background:#f5c518;color:#120e0a}.op.off{opacity:.45}.op.me{outline:1.5px dashed rgba(255,255,255,.35)}
+.tbl{display:flex;align-items:center;gap:16px;padding:12px 4px 6px;flex:none}
+.tinfo{flex:1;min-width:0}.turn{font-size:22px;font-weight:800;line-height:1.2}.turn.mine{color:#ffe25a;animation:glow 1.2s ease-in-out infinite}@keyframes glow{50%{text-shadow:0 0 18px rgba(255,216,74,.8)}}
+.tsub{margin-top:5px;font-size:14px;color:#efe6ff;line-height:1.35}.chip{display:inline-block;padding:2px 10px;border-radius:9px;color:#fff;font-weight:800;font-size:13px;box-shadow:0 0 0 1.5px #fff;margin-top:6px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.stk{display:inline-flex;align-items:baseline;gap:6px;margin-top:8px;padding:4px 12px;border-radius:12px;background:linear-gradient(180deg,#3a0a12,#1c0408);box-shadow:inset 0 0 0 1.5px #ff6a7e}.stk b{font-size:24px;color:#fff}.stk span{font-size:13px;color:#ffb3bf;font-weight:700}
+.dir{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-left:6px;opacity:.8}.dir.ccw{transform:scaleX(-1)}
+.acts{display:flex;gap:10px;padding:6px 0 8px;flex:none;min-height:62px;align-items:center}.acts .btn{flex:1}
+.hand{flex:1;min-height:0;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;gap:10px 8px;padding:14px 2px 10px;-webkit-overflow-scrolling:touch}
+.hc{position:relative;transition:transform .14s,opacity .2s;cursor:pointer}.hc.no{opacity:.38}.hc.sel{transform:translateY(-12px) scale(1.06)}.hc.sel .c{box-shadow:0 0 0 2px #fff,0 0 0 5px #f5c518,0 10px 22px rgba(0,0,0,.55)}.hc.nw .c{box-shadow:0 0 0 2px #fff,0 0 0 5px #6fe0ad,0 0 20px rgba(111,224,173,.6)}
+.hc.shake{animation:shk .35s}@keyframes shk{20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.hint{flex:none;text-align:center;font-size:13px;color:#e7dcff;min-height:18px}
+.skb{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 110px);transform:translateX(-50%);z-index:20;border:0;border-radius:24px;padding:16px 30px;font:inherit;font-size:26px;font-weight:900;color:#1a1204;background:linear-gradient(180deg,#ffe27a,#f5c518);box-shadow:0 0 0 3px #fff,0 0 40px rgba(245,197,24,.8),0 14px 30px rgba(0,0,0,.5);animation:skp .7s ease-in-out infinite;white-space:nowrap}
+.skb.soft{font-size:18px;padding:10px 20px;animation:none;bottom:calc(env(safe-area-inset-bottom,0px) + 120px);box-shadow:0 0 0 2px #fff,0 10px 24px rgba(0,0,0,.5)}@keyframes skp{50%{transform:translateX(-50%) scale(1.08)}}
+.skd{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 124px);transform:translateX(-50%);z-index:20;padding:6px 14px;border-radius:14px;background:rgba(0,0,0,.6);font-size:14px;color:#ffe27a;font-weight:800;white-space:nowrap}
+.pick{position:fixed;left:0;top:0;right:0;bottom:0;z-index:30;background:rgba(30,8,80,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+.pick h3{margin:0;font-size:22px}.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(80vw,320px)}.pgrid button{height:110px;border:0;border-radius:22px;font:inherit;font-weight:900;font-size:20px;color:#fff;box-shadow:0 0 0 3px #fff,0 12px 24px rgba(0,0,0,.5);text-shadow:0 1px 3px rgba(0,0,0,.5);cursor:pointer}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);z-index:40;padding:10px 18px;border-radius:14px;background:rgba(0,0,0,.82);font-size:15px;font-weight:700;white-space:nowrap;box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.rk{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:16px}.rk div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.13);border-radius:14px;padding:8px 12px;font-size:16px}.rk div.me2{outline:2px solid #f5c518}.rk em{margin-left:auto;font-style:normal;font-weight:800;color:#ffd36a}.rk small{color:#e7dcff;font-size:12px}.rk .av{width:30px;height:30px;font-size:14px}.rk .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.rk .bar i{display:block;height:100%}
+.big{font-size:46px;font-weight:900;background:linear-gradient(180deg,#fff3c0,#f5c518 60%,#b07a0a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.flash{animation:fl .6s}@keyframes fl{0%{background-color:rgba(255,60,80,.35)}100%{background-color:transparent}}
+</style>
+</head><body><div id="app"></div>
+<script>
+/* Ragnar · Son Kart: telefon tarafı. TV oyunun hakemidir; bu sayfa yalnız katılır, elini gösterir ve hamle gönderir.
+   Haberleşme: Supabase canlı yayın (anlık) + Supabase fonksiyonları (yedek). Mesajlar mid ile tekilleşir. */
+const SB_URL='https://kuuwdpzyeovkfjoradwq.supabase.co';
+const SB_KEY='sb_publishable_M-QnplymNuUQVcbHQr0_RQ_wLh2YFOp';
+const PC=['#e5484d','#3e8ef7','#30a46c','#f5c518','#a46be0','#f7862a','#2ec4c4','#e85aa8'];
+const KCOL=['r','y','g','b'],KC={r:'#e23b43',y:'#f2b705',g:'#27a05f',b:'#2f7fe8'};
+const LANG=(new URLSearchParams(location.search).get('lang')||navigator.language||'tr').slice(0,2).toLowerCase();
+const L=LANG==='de'?'de':LANG==='tr'?'tr':'en';
+const T={
+ tr:{title:'Son Kart',code:'Oda kodu',codeP:'TV ekranındaki 4 harfli kod',go:'Devam',name:'Adın',nameP:'Adını yaz',color:'Rengini seç',join:'Katıl',joining:'Katılınıyor…',conn:'TV\'ye bağlanılıyor…',notv:'TV bulunamadı. Kodu kontrol et ve TV\'de oyunun açık olduğundan emin ol.',joined:'Katıldın!',waitStart:'Oyunun TV\'den başlatılmasını bekle',leave:'Ayrıl',full:'Oyun dolu (8 oyuncu).',started:'Oyun başladı. Bir sonraki oyunu bekle.',hand:'El',target:'Hedef',closed:'TV oyunu kapattı.',
+  you:'Sen',yourTurn:'Sıra sende!',turnOf:'Sıra:',drawBtn:'Kart çek',take:'kart çek',pass:'Pas',stacked:'birikti',stackYouD:'+2 ya da +4 at, yoksa hepsini çekersin',stackYouF:'+4 at, yoksa hepsini çekersin',drew:'Çektiğin kartı atabilir ya da pas geçebilirsin',
+  tapTwice:'Atmak için karta iki kez dokun',notTurn:'Sıra sende değil',cantPlay:'Bu kart uymuyor',onlyDrawn:'Yalnız çektiğin kartı atabilirsin',pickColor:'Renk seç',cancel:'Vazgeç',skNow:'Son kart!',skPre:'Son kart!',skDone:'Son kart dedin',
+  colors:{r:'Kırmızı',y:'Sarı',g:'Yeşil',b:'Mavi'},handWon:'elini bitirdi',youWonHand:'Elini bitirdin!',pts:'puan',cards:'kart',nextHand:'Sıradaki el TV\'den başlatılacak',end:'Oyun bitti',youWon:'Kazandın!',place:'sıradasın',winner:'kazandı',forgot:'Son kart demedin: +2',gotCards:'kart çektin'},
+ en:{title:'Last Card',code:'Room code',codeP:'The 4-letter code on the TV',go:'Continue',name:'Your name',nameP:'Type your name',color:'Pick your color',join:'Join',joining:'Joining…',conn:'Connecting to the TV…',notv:'TV not found. Check the code and make sure the game is open on the TV.',joined:'You\'re in!',waitStart:'Wait for the game to start on the TV',leave:'Leave',full:'The game is full (8 players).',started:'The game has started. Wait for the next one.',hand:'Hand',target:'Target',closed:'The TV closed the game.',
+  you:'You',yourTurn:'Your turn!',turnOf:'Turn:',drawBtn:'Draw a card',take:'draw',pass:'Pass',stacked:'stacked',stackYouD:'Play a +2 or +4, or draw them all',stackYouF:'Play a +4, or draw them all',drew:'You can play the card you drew or pass',
+  tapTwice:'Tap a card twice to play it',notTurn:'It\'s not your turn',cantPlay:'This card doesn\'t match',onlyDrawn:'You can only play the card you drew',pickColor:'Pick a color',cancel:'Cancel',skNow:'Last card!',skPre:'Last card!',skDone:'You called last card',
+  colors:{r:'Red',y:'Yellow',g:'Green',b:'Blue'},handWon:'finished the hand',youWonHand:'You finished the hand!',pts:'pts',cards:'cards',nextHand:'The next hand starts on the TV',end:'Game over',youWon:'You won!',place:'place',winner:'won',forgot:'You forgot last card: +2',gotCards:'cards drawn'},
+ de:{title:'Letzte Karte',code:'Raumcode',codeP:'Der 4-stellige Code auf dem Fernseher',go:'Weiter',name:'Dein Name',nameP:'Name eingeben',color:'Wähle deine Farbe',join:'Beitreten',joining:'Trete bei…',conn:'Verbinde mit dem Fernseher…',notv:'Fernseher nicht gefunden. Prüfe den Code und ob das Spiel am Fernseher offen ist.',joined:'Du bist dabei!',waitStart:'Warte, bis das Spiel am Fernseher startet',leave:'Verlassen',full:'Das Spiel ist voll (8 Spieler).',started:'Das Spiel läuft schon. Warte auf das nächste.',hand:'Runde',target:'Ziel',closed:'Der Fernseher hat das Spiel beendet.',
+  you:'Du',yourTurn:'Du bist dran!',turnOf:'Dran:',drawBtn:'Karte ziehen',take:'ziehen',pass:'Passen',stacked:'gestapelt',stackYouD:'Lege +2 oder +4, sonst ziehst du alle',stackYouF:'Lege +4, sonst ziehst du alle',drew:'Du kannst die gezogene Karte legen oder passen',
+  tapTwice:'Tippe zweimal auf eine Karte, um sie zu legen',notTurn:'Du bist nicht dran',cantPlay:'Diese Karte passt nicht',onlyDrawn:'Du kannst nur die gezogene Karte legen',pickColor:'Farbe wählen',cancel:'Abbrechen',skNow:'Letzte Karte!',skPre:'Letzte Karte!',skDone:'Letzte Karte angesagt',
+  colors:{r:'Rot',y:'Gelb',g:'Grün',b:'Blau'},handWon:'hat die Runde beendet',youWonHand:'Du hast die Runde beendet!',pts:'Pkt.',cards:'Karten',nextHand:'Die nächste Runde startet am Fernseher',end:'Spiel vorbei',youWon:'Gewonnen!',place:'Platz',winner:'hat gewonnen',forgot:'Letzte Karte vergessen: +2',gotCards:'Karten gezogen'}
+}[L];
+document.documentElement.lang=L;document.title=T.title;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+let PID=ls('rg-kart-pid');if(!PID){PID=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);ls('rg-kart-pid',PID)}
+let ROOM=(new URLSearchParams(location.search).get('r')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
+let S=null,lastQ=0,myCol=+(ls('rg-kart-col')||-1),myName=ls('rg-kart-name')||ls('rg-elmas-name')||'',err='',net=null,sel=null,pend=0,pendT=null,picker=null,toastT=null,nw=null;
+const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+
+/* ---------- kartlar ---------- */
+const SYM={S:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="currentColor" stroke-width="5.5"/><path d="M10 30 30 10" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/></svg>',
+ R:'<svg viewBox="0 0 40 40"><path d="M9 17a11 11 0 0 1 19-6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M31 4v10h-10z" fill="currentColor"/><path d="M31 23a11 11 0 0 1-19 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M9 36V26h10z" fill="currentColor"/></svg>'};
+const isWild=c=>c==='W'||c==='F';
+const face=v=>v==='S'||v==='R'?SYM[v]:v==='D'?'+2':v;
+function card(c,cls='',pick=''){if(!c)return `<div class="c bk ${cls}"><i class="band"></i></div>`;
+ if(isWild(c))return `<div class="c ck ${cls}${pick?' pick-'+pick:''}"><i class="wq"></i>${c==='F'?'<b class="p4">+4</b>':''}<b class="tl">${c==='F'?'+4':'★'}</b><b class="br">${c==='F'?'+4':'★'}</b></div>`;
+ const col=c[0],v=c[1],f=face(v);return `<div class="c c${col} ${cls}"><i class="dm"></i><b class="v${v==='D'?' d2':''}">${f}</b><b class="tl">${f}</b><b class="br">${f}</b></div>`}
+function canPlay(c,s){if(!c)return false;if(s.st>0)return s.stT==='D'?(c==='F'||c[1]==='D'):c==='F';if(isWild(c))return true;return c[0]===s.col||(!isWild(s.top)&&c[1]===s.top[1])}
+const ORD='0123456789SRD';
+function sorted(h){return h.map((c,i)=>({c,i})).sort((a,b)=>{const ka=isWild(a.c)?9:KCOL.indexOf(a.c[0]),kb=isWild(b.c)?9:KCOL.indexOf(b.c[0]);if(ka!==kb)return ka-kb;if(isWild(a.c)||isWild(b.c))return a.c<b.c?-1:a.c>b.c?1:0;return ORD.indexOf(a.c[1])-ORD.indexOf(b.c[1])})}
+const av=p=>`<span class="av" style="background-color:${PC[p.c]||'#888'}">${esc((p.n||'?').trim().charAt(0).toLocaleUpperCase(L))}</span>`;
+const DIR='<svg class="dir" viewBox="0 0 24 24"><path d="M5 12a7 7 0 0 1 12-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M18 3v5h-5z" fill="currentColor"/><path d="M19 12a7 7 0 0 1-12 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M6 21v-5h5z" fill="currentColor"/></svg>';
+
+/* ---------- haberleşme ---------- */
+function RTC(room,onMsg,onSt){const wsu=SB_URL.replace(/^http/,'ws')+'/realtime/v1/websocket?apikey='+encodeURIComponent(SB_KEY)+'&vsn=1.0.0',topic='realtime:'+room;
+ let ws=null,ref=0,jref=null,hb=null,alive=false,retry=0,q=[];
+ const send=o=>{try{if(ws&&ws.readyState===1)ws.send(JSON.stringify(o))}catch(e){}};
+ function later(){setTimeout(open,Math.min(8000,700*Math.pow(2,retry++)))}
+ function open(){try{ws=new WebSocket(wsu)}catch(e){return later()}
+  ws.onopen=()=>{retry=0;jref=String(++ref);send({topic,event:'phx_join',payload:{config:{broadcast:{self:false,ack:false},presence:{key:''},postgres_changes:[],private:false}},ref:jref,join_ref:jref});clearInterval(hb);hb=setInterval(()=>send({topic:'phoenix',event:'heartbeat',payload:{},ref:String(++ref)}),25000)};
+  ws.onmessage=ev=>{let m;try{m=JSON.parse(ev.data)}catch(e){return}
+   if(m.event==='phx_reply'&&m.ref===jref){alive=!!(m.payload&&m.payload.status==='ok');onSt(alive);if(alive){const Q=q;q=[];Q.forEach(pub)}}
+   else if(m.event==='broadcast'&&m.payload&&m.payload.event==='m')onMsg(m.payload.payload)};
+  ws.onclose=()=>{alive=false;clearInterval(hb);onSt(false);later()};ws.onerror=()=>{}}
+ function pub(p){if(!alive){if(q.length<10)q.push(p);return}send({topic,event:'broadcast',payload:{type:'broadcast',event:'m',payload:p},ref:String(++ref),join_ref:jref})}
+ open();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ws&&ws.readyState>1){clearTimeout(open._t);open._t=setTimeout(open,100)}});
+ return {pub,get ok(){return alive}}}
+async function rpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{const r=await fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error('HTTP '+r.status);return r.status===204?null:await r.json()}finally{clearTimeout(t)}}
+let MID=0,dbV=0,dbOk=false,rtOk=false,lastRtAt=0,lastSig='',joinT=null,WL=null;
+async function wake(){try{if('wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
+function send(m){m.pid=PID;m.mid=PID+'-'+(++MID);net.pub(m);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:m}).then(()=>{dbOk=true},()=>{})}
+function onState(m){if(!m||m.t!=='st'||!m.s)return;if(m.s.ph==='closed'){S={ph:'closed'};draw();return}if(m.q&&m.q<=lastQ)return;lastQ=m.q||lastQ;const old=S;S=m.s;react(old,S);draw()}
+async function poll(){const need=Date.now()-lastRtAt>2500;if(ROOM&&need){try{const r=await rpc('ragnar_game_get',{p_room:ROOM,p_v:dbV});dbOk=true;if(r&&r[0]){dbV=r[0].v;onState(r[0].state)}}catch(e){}}
+ setTimeout(poll,need?700:1500)}
+function start(){net=RTC('rg-kart-'+ROOM,m=>{if(m&&m.t==='st'){lastRtAt=Date.now();onState(m)}},ok=>{rtOk=ok;if(ok)send({t:'hello'});draw()});
+ send({t:'hello'});poll();
+ setInterval(()=>{if(!me())return;const h={t:'hb',pid:PID,mid:PID+'-h'+Date.now()};net.pub(h);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:h}).catch(()=>{})},5000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastRtAt=0;wake();send({t:'hello'})}});
+ setTimeout(()=>{if(!S){err=T.notv;draw()}},12000)}
+const me=()=>S&&S.P?S.P.find(p=>p.id===PID):null;
+const myIdx=()=>S&&S.P?S.P.findIndex(p=>p.id===PID):-1;
+const hand=()=>S&&S.H&&S.H[PID]||[];
+const myTurn=()=>S&&S.ph==='play'&&S.cur===myIdx();
+function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),1800)}
+
+/* yeni durumda küçük tepkiler */
+function react(o,s){const i=myIdx(),m=s.P&&s.P[i],om=o&&o.P&&o.P.find(p=>p.id===PID);
+ if(!o||o.tk!==s.tk){sel=null;pend=0}
+ if(s.ph==='play'&&s.cur===i&&(!o||o.cur!==i||o.ph!=='play'||o.hn!==s.hn))vib([40,60,40]);
+ if(m&&om&&s.ph==='play'&&o.ph==='play'&&o.hn===s.hn&&m.k>om.k){const d=m.k-om.k;const oh=(o.H&&o.H[PID])||[],nh=(s.H&&s.H[PID])||[];nw=nh.slice(oh.length>0?0:0).filter((c,ix)=>ix>=oh.length);
+  const ev=(s.ev||[]).filter(e=>e.i>((o.ev||[]).reduce((a,e)=>Math.max(a,e.i),0)));
+  if(ev.some(e=>e.t==='forgot'&&e.p===i))toast(T.forgot);else if(d>=2)toast('+'+d+' '+T.gotCards);
+  if(d>=2){vib([200,80,200]);document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash')}}
+ else if(!o||o.tk!==s.tk)nw=null;
+ if(m&&typeof m.c==='number'&&m.c>=0){myCol=m.c;ls('rg-kart-col',m.c)}}
+
+function act(m){if(pend)return;pend=S.tk;clearTimeout(pendT);pendT=setTimeout(()=>{pend=0;draw()},3000);wake();send(m);draw()}
+function tapCard(i){const h=hand(),c=h[i];if(!c)return;
+ if(!myTurn()){toast(T.notTurn);return}
+ if(S.dr&&c!==S.dr){toast(T.onlyDrawn);return}
+ if(!canPlay(c,S)){const el=document.querySelector(`.hc[data-i="${i}"]`);if(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}vib(30);toast(T.cantPlay);return}
+ if(sel!==i){sel=i;vib(10);draw();return}
+ if(isWild(c)){picker=c;draw();return}
+ act({t:'play',c,k:S.tk})}
+
+/* ---------- ekranlar ---------- */
+function draw(){const a=$('#app');const sig=JSON.stringify([ROOM,S,err,rtOk||dbOk,myCol,sel,pend,picker,nw]);if(sig===lastSig&&a.firstChild)return;lastSig=sig;
+ const inG=S&&(S.ph==='play'||S.ph==='hand'||S.ph==='end');
+ const top=`<div class="top"><div class="logo">${card('W')}<span>${T.title}</span></div>${inG?`<div class="rnd">${T.hand} <b>${S.hn}</b> · ${T.target} <b>${S.tg}</b></div>`:'<div class="rnd"></div>'}<div class="net${rtOk||dbOk?' ok':''}"></div></div>`;
+ if(!ROOM){a.dataset.v='';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><p>${T.codeP}</p><input id="rc" maxlength="4" autocapitalize="characters" autocomplete="off" placeholder="ABCD" style="text-transform:uppercase;letter-spacing:8px;font-weight:800;text-align:center;font-size:28px"><button class="btn" id="rg">${T.go}</button></div>`;
+  $('#rg').onclick=()=>{const v=$('#rc').value.toUpperCase().replace(/[^A-Z]/g,'');if(v.length===4){ROOM=v;history.replaceState(null,'','?r='+v);start();draw()}};return}
+ if(S&&S.ph==='closed'){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.closed}</div></div>`;return}
+ const m=me();
+ if(!S){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${err||T.conn}</div><div class="sub">${T.code}: <b>${esc(ROOM)}</b></div></div>`;return}
+ if(!m){if(S.ph!=='lobby'){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.started}</div></div>`;return}
+  if(S.P.length>=8){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.full}</div></div>`;return}
+  const taken=S.P.map(p=>p.c);if(myCol<0||taken.indexOf(myCol)>=0)myCol=PC.findIndex((c,i)=>taken.indexOf(i)<0);
+  if(a.dataset.v==='join'){a.querySelectorAll('.col').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('tk',taken.indexOf(i)>=0);el.classList.toggle('sel',i===myCol)});const e=a.querySelector('.err');if(e)e.textContent=err;return}
+  a.dataset.v='join';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><label><p style="margin-bottom:8px">${T.name}</p><input id="nm" maxlength="14" autocomplete="nickname" placeholder="${T.nameP}" value="${esc(myName)}"></label><div><p style="margin-bottom:10px">${T.color}</p><div class="cols">${PC.map((c,i)=>`<div class="col${i===myCol?' sel':''}${taken.indexOf(i)>=0?' tk':''}" data-i="${i}" style="background:${c}"></div>`).join('')}</div></div><div class="err">${esc(err)}</div><button class="btn" id="jn">${T.join}</button></div>`;
+  $('#nm').oninput=e=>{myName=e.target.value};
+  a.querySelectorAll('.col').forEach(el=>el.onclick=()=>{if(el.classList.contains('tk'))return;myCol=+el.dataset.i;a.querySelectorAll('.col').forEach(x=>x.classList.toggle('sel',x===el))});
+  $('#jn').onclick=()=>{const n=$('#nm').value.replace(/\s+/g,' ').trim();if(!n){$('#nm').focus();return}myName=n;ls('rg-kart-name',n);wake();const b=$('#jn');b.disabled=true;b.textContent=T.joining;
+   const go=()=>send({t:'join',name:n,col:myCol});go();clearInterval(joinT);let tries=0;joinT=setInterval(()=>{if(me()||++tries>6){clearInterval(joinT);const bb=$('#jn');if(bb&&!me()){bb.disabled=false;bb.textContent=T.join}return}go()},2500)};return}
+ a.dataset.v='';
+ if(S.ph==='lobby'){a.innerHTML=top+`<div class="mid"><div style="transform:scale(1.6);margin-bottom:22px">${av(m)}</div><div class="st">${T.joined}</div><div class="sub">${T.waitStart}</div><div class="pl">${S.P.map(p=>`<span>${av(p)}${esc(p.n)}</span>`).join('')}</div><button class="lnk" id="lv">${T.leave}</button></div>`;
+  $('#lv').onclick=()=>{send({t:'leave'});S.P=S.P.filter(p=>p.id!==PID);draw()};return}
+ const mi=myIdx();
+ if(S.ph==='hand'||S.ph==='end'){const L2=S.last||{},w=S.P[L2.w]||{},rows=(S.ph==='end'&&S.rank?S.rank.map(r=>S.P[r.i]||r):S.P.slice().sort((x,y)=>y.sc-x.sc));
+  const pos=rows.findIndex(p=>p.id===PID)+1,iw=w.id===PID;
+  const head=S.ph==='end'?`<div class="st">${pos===1?T.youWon:T.end}</div>${pos>1?`<div class="sub">${pos}. ${T.place} · ${esc(w.n)} ${T.winner}</div>`:''}`:`<div class="st">${iw?T.youWonHand:esc(w.n)+' '+T.handWon}</div><div class="big">+${L2.pts||0}</div>`;
+  a.innerHTML=top+`<div class="mid">${head}<div class="rk">${rows.map((p,i)=>{const d=(L2.det||[]).find(x=>S.P[x.i]&&S.P[x.i].id===p.id);return `<div class="${p.id===PID?'me2':''}">${S.ph==='end'?`<b>${i+1}</b>`:''}${av(p)}<span>${esc(p.n)}${d?`<br><small>${d.k} ${T.cards} · ${d.s} ${T.pts}</small>`:''}</span><span class="bar"><i style="width:${Math.min(100,Math.round((p.sc||0)*100/S.tg))}%;background:${PC[p.c]||'#888'}"></i></span><em>${p.sc||0}</em></div>`}).join('')}</div>${S.ph==='hand'?`<div class="sub" style="margin-top:14px">${T.nextHand}</div>`:''}</div>`;return}
+ /* oyun */
+ const h=hand(),mine=myTurn(),cp=S.P[S.cur]||{},sp=sorted(h);
+ let info=mine?`<div class="turn mine">${T.yourTurn}</div>`:`<div class="turn">${T.turnOf} ${esc(cp.n)}${DIR.replace('class="dir"','class="dir'+(S.dir<0?' ccw':'')+'"')}</div>`;
+ if(S.st>0)info+=`<div class="stk"><b>+${S.st}</b><span>${T.stacked}</span></div>${mine?`<div class="tsub">${S.stT==='F'?T.stackYouF:T.stackYouD}</div>`:''}`;
+ else if(mine&&S.dr)info+=`<div class="tsub">${T.drew}</div>`;
+ if(isWild(S.top))info+=`<div><span class="chip" style="background:${KC[S.col]}">${T.colors[S.col]||''}</span></div>`;
+ let acts='';if(mine&&!S.dr)acts=S.st>0?`<button class="btn red" id="dw"${pend?' disabled':''}>+${S.st} ${T.take}</button>`:`<button class="btn dk" id="dw"${pend?' disabled':''}>${T.drawBtn}</button>`;
+ else if(mine&&S.dr)acts=`<button class="btn dk" id="ps"${pend?' disabled':''}>${T.pass}</button>`;
+ const showSk=m.w||(mine&&h.length===2&&!m.pre&&!S.dr&&S.st===0&&h.some(c=>canPlay(c,S)));
+ const hc=sp.map(({c,i})=>{const ok=mine&&(!S.dr||c===S.dr)&&canPlay(c,S);return `<div class="hc${mine&&!ok?' no':''}${sel===i?' sel':''}${S.dr&&c===S.dr&&mine?' nw':''}" data-i="${i}">${card(c)}</div>`}).join('');
+ a.innerHTML=top+`<div class="opp">${S.P.map((p,i)=>`<span class="op${i===S.cur?' on':''}${p.k===1?' one':''}${p.of?' off':''}${p.id===PID?' me':''}">${av(p)}<b>${p.id===PID?T.you:esc(p.n)}</b><i>${p.k}</i></span>`).join('')}</div>`+
+  `<div class="tbl">${card(S.top,'md',isWild(S.top)?S.col:'')}<div class="tinfo">${info}</div></div><div class="acts">${acts}</div><div class="hand">${hc}</div><div class="hint">${mine?T.tapTwice:''}</div>`+
+  (showSk?`<button class="skb${m.w?'':' soft'}" id="sk">${m.w?T.skNow:T.skPre}</button>`:m.pre&&mine?`<div class="skd">${T.skDone} ✓</div>`:'')+
+  (picker?`<div class="pick"><h3>${T.pickColor}</h3><div class="pgrid">${KCOL.map(k=>`<button data-k="${k}" style="background:${KC[k]}">${T.colors[k]}</button>`).join('')}</div><button class="lnk" id="pc">${T.cancel}</button></div>`:'');
+ a.querySelectorAll('.hc').forEach(el=>el.onclick=()=>tapCard(+el.dataset.i));
+ const dw=$('#dw');if(dw)dw.onclick=()=>{vib(15);act({t:'draw',k:S.tk})};
+ const ps=$('#ps');if(ps)ps.onclick=()=>{vib(15);act({t:'pass',k:S.tk})};
+ const sk=$('#sk');if(sk)sk.onclick=()=>{vib([30,40,30]);send({t:'sk'});if(m.w)m.w=0;else m.pre=1;lastSig='';draw()};
+ if(picker){a.querySelectorAll('.pgrid button').forEach(b=>b.onclick=()=>{const c=picker;picker=null;act({t:'play',c,col:b.dataset.k,k:S.tk})});$('#pc').onclick=()=>{picker=null;draw()}}}
+if(ROOM)start();draw();
+</script>
+</body></html>
