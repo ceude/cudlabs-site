@@ -204,15 +204,17 @@ async function rpc(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abo
 let MID=0,dbV=0,dbOk=false,rtOk=false,lastRtAt=0,lastSig='',joinT=null,WL=null;
 /* ekran kilitlenmesin (iOS 16.4+, Android Chrome) */
 async function wake(){try{if('wakeLock' in navigator&&!WL){WL=await navigator.wakeLock.request('screen');WL.addEventListener('release',()=>{WL=null})}}catch(e){}}
-function send(m){m.pid=PID;m.mid=PID+'-'+(++MID);net.pub(m);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:m}).then(()=>{dbOk=true},()=>{})}
-function onState(m){if(!m||m.t!=='st'||!m.s)return;if(m.s.ph==='closed'){S={ph:'closed'};draw();return}if(m.q&&m.q<=lastQ)return;lastQ=m.q||lastQ;lastStAt=Date.now();const old=S;S=m.s;react(old,S);draw()}
+function send(m){m.g='elmas';m.pid=PID;m.mid=PID+'-'+(++MID);net.pub(m);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:m}).then(()=>{dbOk=true},()=>{})}
+const GURL={elmas:'/ragnar/oyun/',kart:'/ragnar/kart/',sehir:'/ragnar/sehir/'};
+/* kod başka bir oyunun odasıysa o oyunun sayfasına geç */
+function onState(m){if(!m||m.t!=='st'||!m.s)return;if(m.s.ph==='closed'){S={ph:'closed'};draw();return}if(m.s.g&&m.s.g!=='elmas'&&GURL[m.s.g]){const lq=new URLSearchParams(location.search).get('lang');location.replace(GURL[m.s.g]+'?r='+ROOM+(lq?'&lang='+lq:''));return}if(m.q&&m.q<=lastQ)return;lastQ=m.q||lastQ;lastStAt=Date.now();const old=S;S=m.s;react(old,S);draw()}
 async function poll(){/* canlı yayından son 2,5 sn'de durum gelmediyse yedek yoldan 0,7 sn'de bir oku */
  const need=Date.now()-lastRtAt>2500;if(ROOM&&need){try{const r=await rpc('ragnar_game_get',{p_room:ROOM,p_v:dbV});dbOk=true;if(r&&r[0]){dbV=r[0].v;onState(r[0].state)}}catch(e){}}
  setTimeout(poll,need?700:1500)}
 function start(){net=RTC('rg-elmas-'+ROOM,m=>{if(m&&m.t==='st'){lastRtAt=Date.now();onState(m)}},ok=>{rtOk=ok;if(ok)send({t:'hello'});draw()});
  send({t:'hello'});poll();
  /* buradayım sinyali: iki yoldan da, 5 sn'de bir (TV bağlantısı kopan oyuncuyu böyle anlar) */
- setInterval(()=>{if(!me())return;const h={t:'hb',pid:PID,mid:PID+'-h'+Date.now()};net.pub(h);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:h}).catch(()=>{})},5000);
+ setInterval(()=>{if(!me())return;const h={t:'hb',g:'elmas',pid:PID,mid:PID+'-h'+Date.now()};net.pub(h);rpc('ragnar_game_send',{p_room:ROOM,p_pid:PID,p_body:h}).catch(()=>{})},5000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastRtAt=0;wake();send({t:'hello'})}});
  setTimeout(()=>{if(!S){err=T.notv;draw()}},12000)}
 const me=()=>S&&S.P?S.P.find(p=>p.id===PID):null;
