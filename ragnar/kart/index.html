@@ -69,6 +69,14 @@ input{width:100%;height:54px;border-radius:14px;border:2px solid #7a4ad8;backgro
 .rk{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:16px}.rk div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.13);border-radius:14px;padding:8px 12px;font-size:16px}.rk div.me2{outline:2px solid #f5c518}.rk em{margin-left:auto;font-style:normal;font-weight:800;color:#ffd36a}.rk small{color:#e7dcff;font-size:12px}.rk .av{width:30px;height:30px;font-size:14px}.rk .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}.rk .bar i{display:block;height:100%}
 .big{font-size:46px;font-weight:900;background:linear-gradient(180deg,#fff3c0,#f5c518 60%,#b07a0a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .flash{animation:fl .6s}@keyframes fl{0%{background-color:rgba(255,60,80,.35)}100%{background-color:transparent}}
+
+/* kart zeminleri: TV ile aynı 3B çizimler */
+.c{background-color:transparent!important;background-size:104.5% 104.5%!important;background-position:center!important;background-repeat:no-repeat!important;box-shadow:0 6px 14px rgba(20,0,60,.5)}.c:before,.c:after{display:none}
+.c.cr{background-image:url(img/card_r.webp)}.c.cy{background-image:url(img/card_y.webp)}.c.cg{background-image:url(img/card_g.webp)}.c.cb{background-image:url(img/card_b.webp)}.c.ck{background-image:url(img/card_w.webp)}.c.bk{background-image:url(img/card_k.webp)}
+.v{text-shadow:0 1px 0 rgba(255,255,255,.9),0 -1px 0 rgba(0,0,0,.18)}.tl,.br{text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.c.pick-r{box-shadow:0 0 0 3px #e23b43,0 0 22px #e23b43}.c.pick-y{box-shadow:0 0 0 3px #f2b705,0 0 22px #f2b705}.c.pick-g{box-shadow:0 0 0 3px #27a05f,0 0 22px #27a05f}.c.pick-b{box-shadow:0 0 0 3px #2f7fe8,0 0 22px #2f7fe8}
+.hc.sel .c{box-shadow:0 0 0 3px #ffe25a,0 10px 22px rgba(0,0,0,.55)}.hc.nw .c{box-shadow:0 0 0 3px #6fe0ad,0 0 20px rgba(111,224,173,.6)}
+.tbl .c.hot{box-shadow:0 0 0 4px #ffe25a,0 0 34px #ffe25a}
 </style>
 </head><body><div id="app"></div>
 <script>
@@ -108,9 +116,9 @@ const SYM={S:'<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none
  R:'<svg viewBox="0 0 40 40"><path d="M9 17a11 11 0 0 1 19-6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M31 4v10h-10z" fill="currentColor"/><path d="M31 23a11 11 0 0 1-19 6" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M9 36V26h10z" fill="currentColor"/></svg>'};
 const isWild=c=>c==='W'||c==='F';
 const face=v=>v==='S'||v==='R'?SYM[v]:v==='D'?'+2':v;
-function card(c,cls='',pick=''){if(!c)return `<div class="c bk ${cls}"><i class="band"></i></div>`;
- if(isWild(c))return `<div class="c ck ${cls}${pick?' pick-'+pick:''}"><i class="wq"></i>${c==='F'?'<b class="p4">+4</b>':''}<b class="tl">${c==='F'?'+4':'★'}</b><b class="br">${c==='F'?'+4':'★'}</b></div>`;
- const col=c[0],v=c[1],f=face(v);return `<div class="c c${col} ${cls}"><i class="dm"></i><b class="v${v==='D'?' d2':''}">${f}</b><b class="tl">${f}</b><b class="br">${f}</b></div>`}
+function card(c,cls='',pick=''){if(!c)return `<div class="c bk ${cls}"></div>`;
+ if(isWild(c))return `<div class="c ck ${cls}${pick?' pick-'+pick:''}">${c==='F'?'<b class="p4">+4</b>':''}<b class="tl">${c==='F'?'+4':'★'}</b><b class="br">${c==='F'?'+4':'★'}</b></div>`;
+ const col=c[0],v=c[1],f=face(v);return `<div class="c c${col} ${cls}"><b class="v${v==='D'?' d2':''}">${f}</b><b class="tl">${f}</b><b class="br">${f}</b></div>`}
 function canPlay(c,s){if(!c)return false;if(s.st>0)return s.stT==='D'?(c==='F'||c[1]==='D'):c==='F';if(isWild(c))return true;return c[0]===s.col||(!isWild(s.top)&&c[1]===s.top[1])}
 const ORD='0123456789SRD';
 function sorted(h){return h.map((c,i)=>({c,i})).sort((a,b)=>{const ka=isWild(a.c)?9:KCOL.indexOf(a.c[0]),kb=isWild(b.c)?9:KCOL.indexOf(b.c[0]);if(ka!==kb)return ka-kb;if(isWild(a.c)||isWild(b.c))return a.c<b.c?-1:a.c>b.c?1:0;return ORD.indexOf(a.c[1])-ORD.indexOf(b.c[1])})}

@@ -52,6 +52,17 @@ input{width:100%;height:54px;border-radius:14px;border:2px solid #4d8ee0;backgro
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 60px);transform:translateX(-50%);z-index:50;padding:10px 18px;border-radius:14px;background:rgba(0,0,0,.85);font-size:15px;font-weight:700;white-space:nowrap}
 .rk{width:100%;display:flex;flex-direction:column;gap:8px;margin-top:16px}.rk div{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.14);border-radius:14px;padding:8px 12px;font-size:16px}.rk div.me2{outline:2px solid #ffe25a}.rk em{margin-left:auto;font-style:normal;font-weight:900;color:#aef5c4}.rk .av{width:30px;height:30px;font-size:14px}
 .flash{animation:fl .6s}@keyframes fl{0%{background-color:rgba(255,60,80,.35)}100%{background-color:transparent}}
+body{background:#143767 url(/ragnar/sehir/img/felt.webp) center/cover no-repeat fixed}body:before{content:"";position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse at 50% 28%,rgba(255,236,200,.1),rgba(255,236,200,0) 50%,rgba(4,14,34,.38) 100%)}#app{position:relative}
+.pw{display:inline-block;width:40px;height:54px;background:center/100% 100% no-repeat;flex:none;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}.pw.big{width:78px;height:105px}.me .pw{margin:-8px 0 -6px}
+.wpn{position:relative;display:flex;justify-content:center;margin-bottom:10px}.wpn:before{content:"";position:absolute;left:50%;top:50%;width:230px;height:230px;margin:-115px 0 0 -115px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,74,.3) 0 10deg,rgba(255,214,74,0) 10deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 70%);mask-image:radial-gradient(circle,#000 25%,transparent 70%);animation:rays 14s linear infinite}@keyframes rays{to{transform:rotate(360deg)}}.wpn .pw{position:relative}
+.dice{display:flex;justify-content:center;gap:20px;margin:0 auto 2px;height:74px;align-items:flex-end}.dice span{position:relative;width:58px;height:66px}.dice img{position:relative;display:block;width:58px;height:66px}.dice i{position:absolute;left:4px;right:4px;bottom:-5px;height:14px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.dice.rol img{animation:dr .85s cubic-bezier(.25,.75,.35,1) both}.dice.rol i{animation:ds .85s ease-out both}@keyframes dr{0%{transform:translate(-130px,-170px) rotate(-430deg) scale(.6)}50%{transform:translate(0,6px) rotate(12deg) scale(1.05,.95)}66%{transform:translate(4px,-14px) rotate(-5deg)}82%{transform:translate(1px,2px)}100%{transform:none}}@keyframes ds{0%{opacity:0;transform:scale(.3)}50%{opacity:1;transform:none}66%{transform:scale(.8)}100%{transform:none}}
+.btn .di{width:30px;height:34px;vertical-align:-8px;margin-right:8px}
+.card{background:center/103.5% 103% no-repeat!important;box-shadow:0 12px 24px rgba(0,0,0,.4)!important;border-radius:16px;aspect-ratio:5/3;display:flex;flex-direction:column;justify-content:center;text-align:left!important;padding:14px 27% 14px 22px!important}.card.c{background-image:url(/ragnar/sehir/img/card_c.webp)!important}.card.s{background-image:url(/ragnar/sehir/img/card_s.webp)!important}.card.new{animation:cflip .7s ease-out}@keyframes cflip{0%{transform:perspective(700px) rotateY(90deg) scale(.7);opacity:0}60%{transform:perspective(700px) rotateY(-8deg) scale(1.03);opacity:1}100%{transform:none}}
+.hs i{width:12px;height:12px;border:0;border-radius:0;background:url(/ragnar/sehir/img/house.webp) center/100% 100% no-repeat}.hs i.h{width:20px;height:14px;background-image:url(/ragnar/sehir/img/hotel.webp)}
+.col{display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12)!important}.col img{width:64%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.35))}.col.sel{background:rgba(255,255,255,.3)!important;border-color:#ffe25a!important}
+.coin{position:fixed;left:0;top:0;width:28px;height:20px;margin:-10px 0 0 -14px;background:url(/ragnar/sehir/img/coin.webp) center/100% 100% no-repeat;z-index:60;pointer-events:none}
+.me,.deed{box-shadow:0 8px 18px rgba(4,14,34,.35)!important}.me .money{text-shadow:0 1px 0 #fff}
 </style>
 </head><body><div id="app"></div>
 <script>
@@ -127,6 +138,14 @@ let PID=ls('rg-sehir-pid');if(!PID){PID=Math.random().toString(36).slice(2,10)+D
 let ROOM=(new URLSearchParams(location.search).get('r')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
 let S=null,lastQ=0,myCol=+(ls('rg-sehir-col')||-1),myName=ls('rg-sehir-name')||ls('rg-kart-name')||ls('rg-elmas-name')||'',err='',net=null,pend=0,pendT=null,sheet=null,offSq=-1,offAmt=0,bustAsk=false,toastT=null,gotAt=0;
 const vib=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const IMG='/ragnar/sehir/img/';
+const pawn=(p,cls)=>`<span class="pw ${cls||''}" style="background-image:url(${IMG}pawn_${(p.c|0)%6}.webp)"></span>`;
+let rollAt=0,lastRoll=-1,cardAt=0,lastCard=-1,diceT=null;
+function diceBox(){if(!(S.d&&S.d[0]))return '';const el=Date.now()-rollAt,r=el<850;return `<div class="dice${r?' rol':''}" id="dc">${[0,1].map(k=>{const dl=r?` style="animation-delay:${k*60-el}ms"`:'';return `<span><i${dl}></i><img${dl} alt="" src="${IMG}die_${r?1+Math.floor(Math.random()*6):S.d[k]}.webp"></span>`}).join('')}</div>`}
+function diceSpin(){clearInterval(diceT);diceT=setInterval(()=>{const im=document.querySelectorAll('#dc img'),done=Date.now()-rollAt>690;for(let k=0;k<im.length;k++)im[k].src=IMG+'die_'+(done&&S&&S.d?S.d[k]:1+Math.floor(Math.random()*6))+'.webp';if(done)clearInterval(diceT)},70)}
+function coinFx(gain,n){const t=document.querySelector('.me .money');if(!t||!t.animate)return;const r=t.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;n=Math.max(3,Math.min(10,n));
+ for(let i=0;i<n;i++){const el=document.createElement('i');el.className='coin';document.body.appendChild(el);const ox=(Math.random()-.5)*160,oy=-70-Math.random()*90,a=gain?[ox+cx,oy+cy+260]:[cx,cy],b=gain?[cx,cy]:[cx+ox,cy+oy],m=[(a[0]+b[0])/2+(Math.random()-.5)*60,Math.min(a[1],b[1])-60];
+  const an=el.animate([{transform:`translate(${a[0]}px,${a[1]}px) scale(.6) rotateY(0)`,opacity:0},{transform:`translate(${m[0]}px,${m[1]}px) scale(1) rotateY(540deg)`,opacity:1,offset:.5},{transform:`translate(${b[0]}px,${b[1]}px) scale(.8) rotateY(1080deg)`,opacity:gain?.9:0}],{duration:750+Math.random()*250,delay:i*60,easing:'ease-in-out',fill:'both'});an.onfinish=()=>el.remove()}}
 const av=p=>`<span class="av" style="background-color:${PC[p.c]||'#888'}">${esc((p.n||'?').trim().charAt(0).toLocaleUpperCase(L))}</span>`;
 const own=i=>B[i].t==='prop'||B[i].t==='air'||B[i].t==='util';
 const grp=g=>B.map((b,i)=>b.t==='prop'&&b.g===g?i:-1).filter(i=>i>=0);
@@ -172,6 +191,10 @@ const me=()=>S&&S.P?S.P.find(p=>p.id===PID):null;
 const myIdx=()=>S&&S.P?S.P.findIndex(p=>p.id===PID):-1;
 function toast(t){let el=$('.toast');if(!el){el=document.createElement('div');el.className='toast';document.body.appendChild(el)}el.textContent=t;clearTimeout(toastT);toastT=setTimeout(()=>el.remove(),2000)}
 function react(o,s){const i=myIdx(),m=s.P&&s.P[i],om=o&&o.P&&o.P[i];if(!o||o.tk!==s.tk)pend=0;
+ const rv=(s.ev||[]).filter(e=>e.t==='roll').pop(),cv=(s.ev||[]).filter(e=>e.t==='card'&&e.p===i).pop();
+ if(rv){if(o&&lastRoll>=0&&rv.i>lastRoll){rollAt=Date.now();setTimeout(diceSpin,20)}lastRoll=rv.i}
+ if(cv){if(o&&lastCard>=0&&cv.i>lastCard)cardAt=Date.now();lastCard=cv.i}else if(lastCard<0)lastCard=0;if(lastRoll<0)lastRoll=0;
+ if(m&&om&&s.ph==='play'&&Math.abs(m.m-om.m)>=10){const g=m.m>om.m,d=Math.abs(m.m-om.m);setTimeout(()=>coinFx(g,2+Math.round(Math.sqrt(d/12))),60)}
  if(s.ph==='play'&&s.cur===i&&(!o||o.cur!==i||o.ph!=='play'))vib([40,60,40]);
  if(s.offer&&s.offer.t===i&&(!o||!o.offer))vib([60,40,60]);
  if(m&&om&&m.m<om.m-20){vib(80);document.body.classList.remove('flash');void document.body.offsetWidth;document.body.classList.add('flash')}
@@ -198,35 +221,35 @@ function draw(){const a=$('#app');const sig=JSON.stringify([ROOM,S,err,rtOk||dbO
   if(S.P.length>=6){a.dataset.v='';a.innerHTML=top+`<div class="mid"><div class="st">${T.full}</div></div>`;return}
   const taken=S.P.map(p=>p.c);if(myCol<0||taken.indexOf(myCol)>=0)myCol=PC.findIndex((c,i)=>taken.indexOf(i)<0);
   if(a.dataset.v==='join'){a.querySelectorAll('.col').forEach(el=>{const i=+el.dataset.i;el.classList.toggle('tk',taken.indexOf(i)>=0);el.classList.toggle('sel',i===myCol)});const e=a.querySelector('.err');if(e)e.textContent=err;return}
-  a.dataset.v='join';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><label><p style="margin-bottom:8px">${T.name}</p><input id="nm" maxlength="14" autocomplete="nickname" placeholder="${T.nameP}" value="${esc(myName)}"></label><div><p style="margin-bottom:10px">${T.color}</p><div class="cols">${PC.map((c,i)=>`<div class="col${i===myCol?' sel':''}${taken.indexOf(i)>=0?' tk':''}" data-i="${i}" style="background:${c}"></div>`).join('')}</div></div><div class="err">${esc(err)}</div><button class="btn" id="jn">${T.join}</button></div>`;
+  a.dataset.v='join';a.innerHTML=top+`<div class="form"><h1>${T.title}</h1><label><p style="margin-bottom:8px">${T.name}</p><input id="nm" maxlength="14" autocomplete="nickname" placeholder="${T.nameP}" value="${esc(myName)}"></label><div><p style="margin-bottom:10px">${T.color}</p><div class="cols">${PC.map((c,i)=>`<div class="col${i===myCol?' sel':''}${taken.indexOf(i)>=0?' tk':''}" data-i="${i}" style="background:${c}"><img alt="" src="${IMG}pawn_${i}.webp"></div>`).join('')}</div></div><div class="err">${esc(err)}</div><button class="btn" id="jn">${T.join}</button></div>`;
   $('#nm').oninput=e=>{myName=e.target.value};
   a.querySelectorAll('.col').forEach(el=>el.onclick=()=>{if(el.classList.contains('tk'))return;myCol=+el.dataset.i;a.querySelectorAll('.col').forEach(x=>x.classList.toggle('sel',x===el))});
   $('#jn').onclick=()=>{const n=$('#nm').value.replace(/\s+/g,' ').trim();if(!n){$('#nm').focus();return}myName=n;ls('rg-sehir-name',n);wake();const b=$('#jn');b.disabled=true;b.textContent=T.joining;
    const go=()=>send({t:'join',name:n,col:myCol});go();clearInterval(joinT);let tries=0;joinT=setInterval(()=>{if(me()||++tries>6){clearInterval(joinT);const bb=$('#jn');if(bb&&!me()){bb.disabled=false;bb.textContent=T.join}return}go()},2500)};return}
  a.dataset.v='';
- if(S.ph==='lobby'){a.innerHTML=top+`<div class="mid"><div style="transform:scale(1.6);margin-bottom:22px">${av(m)}</div><div class="st">${T.joined}</div><div class="sub">${T.waitStart}</div><div class="pl">${S.P.map(p=>`<span>${av(p)}${esc(p.n)}</span>`).join('')}</div><button class="lnk" id="lv">${T.leave}</button></div>`;
+ if(S.ph==='lobby'){a.innerHTML=top+`<div class="mid"><div style="margin-bottom:14px">${pawn(m,'big')}</div><div class="st">${T.joined}</div><div class="sub">${T.waitStart}</div><div class="pl">${S.P.map(p=>`<span>${av(p)}${esc(p.n)}</span>`).join('')}</div><button class="lnk" id="lv">${T.leave}</button></div>`;
   $('#lv').onclick=()=>{send({t:'leave'});S.P=S.P.filter(p=>p.id!==PID);draw()};return}
  const mi=myIdx();
- if(S.ph==='end'){const rk=S.rank||[],pos=rk.findIndex(r=>r.i===mi)+1;a.innerHTML=top+`<div class="mid"><div class="st">${pos===1?T.youWon:T.endT}</div>${pos>1?`<div class="sub">${pos}. ${T.place}</div>`:''}<div class="rk">${rk.map((r,k)=>{const p=S.P[r.i]||{};return `<div class="${r.i===mi?'me2':''}"><b>${k+1}</b>${av(p)}<span>${esc(p.n)}</span><em>${p.out?T.out:money(r.w)}</em></div>`}).join('')}</div></div>`;return}
+ if(S.ph==='end'){const rk=S.rank||[],pos=rk.findIndex(r=>r.i===mi)+1;a.innerHTML=top+`<div class="mid">${rk[0]&&S.P[rk[0].i]?`<div class="wpn">${pawn(S.P[rk[0].i],'big')}</div>`:''}<div class="st">${pos===1?T.youWon:T.endT}</div>${pos>1?`<div class="sub">${pos}. ${T.place}</div>`:''}<div class="rk">${rk.map((r,k)=>{const p=S.P[r.i]||{};return `<div class="${r.i===mi?'me2':''}"><b>${k+1}</b>${av(p)}<span>${esc(p.n)}</span><em>${p.out?T.out:money(r.w)}</em></div>`}).join('')}</div></div>`;return}
  /* oyun */
  const mine=S.cur===mi&&!m.out,cp=S.P[S.cur]||{};
  const tags=(m.j>=0?`<span class="tag">${T.jail}</span>`:'')+(m.jc?`<span class="tag w">${T.jcard} ×${m.jc}</span>`:'');
- let h=top+`<div class="me">${av(m)}<div><b>${esc(m.n)}</b><small>${T.at}: ${esc(nm(m.pos))}</small>${tags?`<div class="tags">${tags}</div>`:''}</div><span class="money">${money(m.m)}</span></div>`;
+ let h=top+`<div class="me">${pawn(m)}<div><b>${esc(m.n)}</b><small>${T.at}: ${esc(nm(m.pos))}</small>${tags?`<div class="tags">${tags}</div>`:''}</div><span class="money">${money(m.m)}</span></div>`;
  h+=`<div class="ops">${S.P.map((p,i)=>`<span class="op${i===S.cur?' on':''}${p.out?' out':''}">${av(p)}<b>${esc(p.n)}</b><i>${p.out?'—':money(p.m)}</i></span>`).join('')}</div><div class="main">`;
- const cardMine=S.card&&S.card.p===mi?`<div class="card ${S.card.k}"><span>${S.card.k==='c'?nm(7):nm(2)}</span><b>${esc(cardText(S.card.k,S.card.i))}</b></div>`:'';
+ const cardMine=S.card&&S.card.p===mi?`<div class="card ${S.card.k}${Date.now()-cardAt<700?' new':''}"><span>${S.card.k==='c'?nm(7):nm(2)}</span><b>${esc(cardText(S.card.k,S.card.i))}</b></div>`:'';
  if(m.out){h+=`<div class="turn">${T.out}</div>${evLine(S)}`}
- else if(!mine){h+=`<div class="turn">${T.turnOf} ${esc(cp.n)}</div>${evLine(S)}`;if(S.offer&&S.offer.f===mi)h+=`<div class="tsub">${T.offerWait}</div>`}
+ else if(!mine){h+=`${diceBox()}<div class="turn">${T.turnOf} ${esc(cp.n)}</div>${evLine(S)}`;if(S.offer&&S.offer.f===mi)h+=`<div class="tsub">${T.offerWait}</div>`}
  else if(S.offer&&S.offer.f===mi){h+=`<div class="turn mine">${T.yourTurn}</div><div class="tsub">${T.offerWait}</div>`}
  else if(S.step==='roll'){const again=S.d&&S.d[0]&&S.d[0]===S.d[1]&&m.j<0;
   if(m.j>=0)h+=`<div class="turn mine">${T.yourTurn}</div><div class="tsub">${T.jailInfo}</div><button class="btn big" id="rl"${pend?' disabled':''}>${T.jailTry}</button><div class="row"><button class="btn w sm" id="jp"${m.m<50?' disabled':''}>${T.jailPay}</button>${m.jc?`<button class="btn w sm" id="jc">${T.jailUse}</button>`:''}</div>`;
-  else h+=`<div class="turn mine">${again?T.rollAgain:T.yourTurn}</div>${cardMine}<button class="btn big" id="rl"${pend?' disabled':''}>🎲 ${T.roll}</button>`;
+  else h+=`${cardMine?'':diceBox()}<div class="turn mine">${again?T.rollAgain:T.yourTurn}</div>${cardMine}<button class="btn big" id="rl"${pend?' disabled':''}><img class="di" alt="" src="${IMG}die_5.webp">${T.roll}</button>`;
   h+=`<div class="row"><button class="btn w sm" id="my">${T.mine}</button><button class="btn w sm" id="of">${T.offer}</button></div>`}
  else if(S.step==='buy'&&S.buy>=0){const pr=B[S.buy].p;h+=`${cardMine}${deed(S.buy)}<div class="row"><button class="btn g" id="by"${m.m<pr||pend?' disabled':''}>${T.buy} ${money(pr)}</button><button class="btn w" id="sk"${pend?' disabled':''}>${T.pass}</button></div>${m.m<pr?`<div class="tsub">${T.noMoney}</div>`:''}<div class="row"><button class="btn w sm" id="my">${T.mine}</button></div>`}
- else if(S.step==='end'){h+=`${cardMine||evLine(S)}<button class="btn big" id="en"${pend?' disabled':''}>${T.end}</button><div class="row"><button class="btn w sm" id="my">${T.mine}</button><button class="btn w sm" id="of">${T.offer}</button></div>`}
+ else if(S.step==='end'){h+=`${cardMine||diceBox()+evLine(S)}<button class="btn big" id="en"${pend?' disabled':''}>${T.end}</button><div class="row"><button class="btn w sm" id="my">${T.mine}</button><button class="btn w sm" id="of">${T.offer}</button></div>`}
  else if(S.step==='debt'&&S.debt){const to=S.debt.to>=0?S.P[S.debt.to]:null;h+=`${cardMine}<div class="debt">${T.debt}<b>${money(S.debt.n)}</b><small>${T.debtTo}: ${to?esc(to.n):T.bank}</small></div><div class="row"><button class="btn w" id="my">${T.mine}</button></div><button class="lnk" id="bu">${T.bust}</button>`}
  h+='</div>';
  /* gelen teklif */
- if(S.offer&&S.offer.t===mi){const o=S.offer,f=S.P[o.f]||{};h+=`<div class="modal">${av(f)}<div class="st">${esc(f.n)} ${esc(nm(o.sq))} ${T.offerFor} ${money(o.n)} ${T.offerIn}</div>${deed(o.sq)}<div class="row" style="width:100%;max-width:360px"><button class="btn g" id="ok">${T.accept}</button><button class="btn w" id="no">${T.reject}</button></div></div>`}
+ if(S.offer&&S.offer.t===mi){const o=S.offer,f=S.P[o.f]||{};h+=`<div class="modal">${pawn(f,'big')}<div class="st">${esc(f.n)} ${esc(nm(o.sq))} ${T.offerFor} ${money(o.n)} ${T.offerIn}</div>${deed(o.sq)}<div class="row" style="width:100%;max-width:360px"><button class="btn g" id="ok">${T.accept}</button><button class="btn w" id="no">${T.reject}</button></div></div>`}
  if(bustAsk)h+=`<div class="modal"><div class="st">${T.bustSure}</div><div class="row" style="width:100%;max-width:360px"><button class="btn red" id="by2">${T.yes}</button><button class="btn w" id="bn">${T.no}</button></div></div>`;
  /* mülklerim */
  if(sheet==='mine'){const L2=B.map((b,i)=>i).filter(i=>S.O[i]===mi);let lst='';
